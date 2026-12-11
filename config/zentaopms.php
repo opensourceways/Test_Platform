@@ -38,7 +38,7 @@ $config->productCommonList['pt'][0]    = 'produto';
 $config->productCommonList['pt'][1]    = 'projecto';
 
 /* Project common list. */
-$config->projectCommonList['zh-cn'][0] = '项目';
+$config->projectCommonList['zh-cn'][0] = '项目仓库';
 $config->projectCommonList['zh-cn'][1] = '迭代';
 $config->projectCommonList['zh-cn'][2] = '冲刺';
 

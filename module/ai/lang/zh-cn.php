@@ -431,7 +431,7 @@ $lang->ai->moduleList['release']['common']       = '发布';
 $lang->ai->moduleList['charter']['common']       = '立项';
 $lang->ai->moduleList['charter']['name']         = '立项名称';
 $lang->ai->moduleList['charter']['desc']         = '立项描述';
-$lang->ai->moduleList['project']['common']       = '项目';
+$lang->ai->moduleList['project']['common']       = $lang->projectCommon;
 $lang->ai->moduleList['execution']['common']     = '执行';
 $lang->ai->moduleList['build']['common']         = '构建';
 $lang->ai->moduleList['executions']['common']    = '执行列表';
@@ -482,7 +482,7 @@ $lang->ai->targetForm['story']['common']          = $lang->SRCommon;
 $lang->ai->targetForm['productplan']['common']    = '计划';
 $lang->ai->targetForm['release']['common']        = '发布';
 $lang->ai->targetForm['projectrelease']['common'] = '发布';
-$lang->ai->targetForm['project']['common']        = '项目';
+$lang->ai->targetForm['project']['common']        = $lang->projectCommon;
 $lang->ai->targetForm['build']['common']          = '构建';
 $lang->ai->targetForm['execution']['common']      = '执行';
 $lang->ai->targetForm['task']['common']           = '任务';
@@ -537,8 +537,8 @@ $lang->ai->targetForm['projectrelease']['doc/create'] = '创建文档';
 $lang->ai->targetForm['release']['create'] = '创建发布';
 $lang->ai->targetForm['release']['edit']   = '编辑发布';
 
-$lang->ai->targetForm['project']['create']             = '创建项目';
-$lang->ai->targetForm['project']['edit']               = '编辑项目';
+$lang->ai->targetForm['project']['create']             = "创建{$lang->projectCommon}";
+$lang->ai->targetForm['project']['edit']               = "编辑{$lang->projectCommon}";
 $lang->ai->targetForm['project']['programplan/create'] = '设置阶段';
 
 $lang->ai->targetForm['execution']['create'] = '创建执行';
@@ -599,7 +599,7 @@ $lang->ai->featureBar['prompts']['active'] = '已发布';
 
 $lang->ai->prompts->modules = array();
 $lang->ai->prompts->modules['product']       = '产品';
-$lang->ai->prompts->modules['project']       = '项目';
+$lang->ai->prompts->modules['project']       = $lang->projectCommon;
 $lang->ai->prompts->modules['epic']          = $lang->ERCommon;
 $lang->ai->prompts->modules['requirement']   = $lang->URCommon;
 $lang->ai->prompts->modules['story']         = $lang->SRCommon;

@@ -46,7 +46,7 @@ $lang->weekly->exportWeeklyReport = '导出周报';
 
 $lang->weekly->builtInScopes = array();
 $lang->weekly->builtInScopes['rnd']  = array();
-$lang->weekly->builtInScopes['rnd']['project'] = '项目';
+$lang->weekly->builtInScopes['rnd']['project'] = $lang->projectCommon;
 
 $lang->weekly->builtInCategoryList['month']     = '月报';
 $lang->weekly->builtInCategoryList['week']      = '周报';

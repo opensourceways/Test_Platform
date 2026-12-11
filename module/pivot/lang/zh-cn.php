@@ -270,7 +270,7 @@ $lang->pivot->fieldTypeList['datetime'] = '时间';
 $lang->pivot->fieldTypeList['select']   = '下拉菜单';
 
 $lang->pivot->count      = '个数';
-$lang->pivot->project    = '项目名称';
+$lang->pivot->project    = "{$lang->projectCommon}名称";
 $lang->pivot->customer   = '客户名称';
 $lang->pivot->cusBuild   = '客户版本';
 $lang->pivot->period     = '测试周期';
