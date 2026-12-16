@@ -18,6 +18,11 @@ extension/biz/*
 extension/max/*
 extension/xuan/*
 extension/custom/*
+!extension/custom/prodissue/
+!extension/custom/reqtest/
+!extension/custom/common/
+!extension/custom/index/
+!extension/custom/group/
 test/data/sql/
 skills-lock.json
 .agents
