@@ -1453,6 +1453,34 @@ CREATE TABLE IF NOT EXISTS `zt_product` (
 CREATE INDEX `acl`   ON `zt_product` (`acl`);
 CREATE INDEX `order` ON `zt_product` (`order`);
 
+-- DROP TABLE IF EXISTS `zt_prodissue`;
+CREATE TABLE IF NOT EXISTS `zt_prodissue` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `project` int unsigned NOT NULL DEFAULT 0,
+  `title` varchar(255) NOT NULL DEFAULT '',
+  `severity` varchar(30) NOT NULL DEFAULT 'normal',
+  `status` varchar(30) NOT NULL DEFAULT 'open',
+  `foundDate` date DEFAULT NULL,
+  `issue` varchar(100) NOT NULL DEFAULT '',
+  `foundBy` varchar(30) NOT NULL DEFAULT '',
+  `environment` varchar(255) NOT NULL DEFAULT '',
+  `rootCause` text DEFAULT NULL,
+  `solution` text DEFAULT NULL,
+  `prevention` text DEFAULT NULL,
+  `owner` varchar(30) NOT NULL DEFAULT '',
+  `closeDate` date DEFAULT NULL,
+  `linkBug` int unsigned NOT NULL DEFAULT 0,
+  `createdBy` varchar(30) NOT NULL DEFAULT '',
+  `createdDate` datetime DEFAULT NULL,
+  `editedBy` varchar(30) NOT NULL DEFAULT '',
+  `editedDate` datetime DEFAULT NULL,
+  `deleted` tinyint unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+CREATE INDEX `project` ON `zt_prodissue` (`project`);
+CREATE INDEX `status` ON `zt_prodissue` (`status`);
+CREATE INDEX `foundDate` ON `zt_prodissue` (`foundDate`);
+
 -- DROP TABLE IF EXISTS `zt_productplan`;
 CREATE TABLE IF NOT EXISTS `zt_productplan` (
   `id` int unsigned NOT NULL AUTO_INCREMENT,
@@ -1766,6 +1794,26 @@ CREATE TABLE IF NOT EXISTS `zt_releaserelated` (
 CREATE INDEX `objectID` ON `zt_releaserelated` (`objectID`);
 CREATE INDEX `objectType` ON `zt_releaserelated` (`objectType`);
 CREATE UNIQUE INDEX `unique` ON `zt_releaserelated` (`release`, `objectID`, `objectType`);
+
+-- DROP TABLE IF EXISTS `zt_reqtest`;
+CREATE TABLE IF NOT EXISTS `zt_reqtest` (
+  `id` int unsigned NOT NULL AUTO_INCREMENT,
+  `project` int unsigned NOT NULL DEFAULT 0,
+  `issue` varchar(100) NOT NULL DEFAULT '',
+  `title` varchar(255) NOT NULL DEFAULT '',
+  `submitDate` date DEFAULT NULL,
+  `finished` enum('0','1') NOT NULL DEFAULT '0',
+  `finishDate` date DEFAULT NULL,
+  `createdBy` varchar(30) NOT NULL DEFAULT '',
+  `createdDate` datetime DEFAULT NULL,
+  `editedBy` varchar(30) NOT NULL DEFAULT '',
+  `editedDate` datetime DEFAULT NULL,
+  `deleted` tinyint unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB;
+CREATE INDEX `project` ON `zt_reqtest` (`project`);
+CREATE INDEX `submitDate` ON `zt_reqtest` (`submitDate`);
+CREATE INDEX `finished` ON `zt_reqtest` (`finished`);
 
 -- DROP TABLE IF EXISTS `zt_rule`;
 CREATE TABLE IF NOT EXISTS `zt_rule` (
