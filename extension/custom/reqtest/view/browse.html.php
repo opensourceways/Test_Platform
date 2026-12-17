@@ -47,7 +47,12 @@
           <td class='c-actions'>
             <?php
             if(common::hasPriv('reqtest', 'edit')) echo html::a($this->createLink('reqtest', 'edit', "itemID={$item->id}"), $lang->reqtest->edit, '', "class='btn btn-link'");
-            if(common::hasPriv('reqtest', 'delete')) echo html::a($this->createLink('reqtest', 'delete', "itemID={$item->id}&confirm=yes"), $lang->reqtest->delete, '', "class='btn btn-link' onclick=\"return confirm('{$lang->reqtest->confirmDelete}')\"");
+            if(common::hasPriv('reqtest', 'delete'))
+            {
+                /* 删除地址不放在 href 上，只有用户确认后才发起删除请求，避免取消后仍然执行删除。 */
+                $deleteUrl = $this->createLink('reqtest', 'delete', "itemID={$item->id}&confirm=yes");
+                echo html::a('javascript:;', $lang->reqtest->delete, '', "class='btn btn-link' onclick=\"if(confirm('{$lang->reqtest->confirmDelete}')) location.href='{$deleteUrl}';\"");
+            }
             ?>
           </td>
         </tr>
