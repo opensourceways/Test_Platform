@@ -67,7 +67,12 @@
             <?php
             echo html::a($this->createLink('prodissue', 'view', "issueID={$issue->id}"), $lang->prodissue->view, '', "class='btn btn-link'");
             if(common::hasPriv('prodissue', 'edit')) echo html::a($this->createLink('prodissue', 'edit', "issueID={$issue->id}"), $lang->prodissue->edit, '', "class='btn btn-link'");
-            if(common::hasPriv('prodissue', 'delete')) echo html::a($this->createLink('prodissue', 'delete', "issueID={$issue->id}&confirm=yes"), $lang->prodissue->delete, '', "class='btn btn-link' onclick=\"return confirm('{$lang->prodissue->confirmDelete}')\"");
+            if(common::hasPriv('prodissue', 'delete'))
+            {
+                /* 删除地址不放在 href 上，只有用户确认后才发起删除请求，避免取消后仍然执行删除。 */
+                $deleteUrl = $this->createLink('prodissue', 'delete', "issueID={$issue->id}&confirm=yes");
+                echo html::a('javascript:;', $lang->prodissue->delete, '', "class='btn btn-link' onclick=\"if(confirm('{$lang->prodissue->confirmDelete}')) location.href='{$deleteUrl}';\"");
+            }
             ?>
           </td>
         </tr>
