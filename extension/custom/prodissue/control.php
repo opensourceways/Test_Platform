@@ -54,6 +54,7 @@ class prodissue extends control
     {
         $projectID = (int)$projectID;
         $keyword   = trim((string)$keyword);
+        $status    = isset($this->lang->prodissue->statusList[$status]) ? $status : 'all';
 
         $this->app->loadClass('pager', true);
         $recTotal = $this->prodissue->getCount($projectID, $status, $keyword);

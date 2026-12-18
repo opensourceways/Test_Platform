@@ -16,6 +16,7 @@ $lang->prodissue->id           = 'ID';
 $lang->prodissue->title        = '标题';
 $lang->prodissue->project      = '所属项目';
 $lang->prodissue->severity     = '严重程度';
+$lang->prodissue->severityAB   = '级别';
 $lang->prodissue->status       = '状态';
 $lang->prodissue->foundDate    = '发现时间';
 $lang->prodissue->issue        = '关联issue';
