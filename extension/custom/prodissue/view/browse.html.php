@@ -60,6 +60,7 @@ $statusMap   = array('open' => 'status-wait', 'fixing' => 'status-active', 'reso
         <th class='c-severity'><?php echo $lang->prodissue->severityAB;?></th>
         <th class='c-status'><?php echo $lang->prodissue->status;?></th>
         <th class='c-date'><?php echo $lang->prodissue->foundDate;?></th>
+        <th class='c-date'><?php echo $lang->prodissue->duration;?></th>
         <th class='c-name'><?php echo $lang->prodissue->issue;?></th>
         <th class='c-user'><?php echo $lang->prodissue->foundBy;?></th>
         <th class='c-user'><?php echo $lang->prodissue->owner;?></th>
@@ -76,6 +77,7 @@ $statusMap   = array('open' => 'status-wait', 'fixing' => 'status-active', 'reso
         <td class='c-severity'><span class='severity-<?php echo zget($severityMap, $issue->severity, 3);?>'><?php echo zget($lang->prodissue->severityList, $issue->severity, $issue->severity);?></span></td>
         <td class='c-status'><span class='<?php echo zget($statusMap, $issue->status, 'status-wait');?>'><?php echo zget($lang->prodissue->statusList, $issue->status, $issue->status);?></span></td>
         <td><?php echo $issue->foundDate ? $issue->foundDate : '-';?></td>
+        <td><?php echo $issue->duration === null ? '-' : $issue->duration . $lang->prodissue->durationUnit;?></td>
         <td class='c-name' title='<?php echo htmlspecialchars($issue->issue, ENT_QUOTES);?>'><?php echo htmlspecialchars($issue->issue);?></td>
         <td class='c-user' title='<?php echo htmlspecialchars($issue->foundByName, ENT_QUOTES);?>'><?php echo htmlspecialchars($issue->foundByName);?></td>
         <td class='c-user' title='<?php echo htmlspecialchars($issue->ownerName, ENT_QUOTES);?>'><?php echo htmlspecialchars($issue->ownerName);?></td>

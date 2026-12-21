@@ -174,6 +174,44 @@ class prodissue extends control
     }
 
     /**
+     * 发送超期提醒邮件。
+     * Send overdue reminder mails. Can be triggered by the cron job: moduleName=prodissue&methodName=remind.
+     *
+     * @param  int $days
+     * @access public
+     * @return void
+     */
+    public function remind($days = 0)
+    {
+        $days = (int)$days > 0 ? (int)$days : (int)$this->config->prodissue->remindDays;
+        echo $this->prodissue->remind($days);
+    }
+
+    /**
+     * 从 GitHub 同步现网问题。
+     * Sync production issues from GitHub. Can be triggered by the cron job: moduleName=prodissue&methodName=syncGitHub.
+     *
+     * @access public
+     * @return void
+     */
+    public function syncGitHub()
+    {
+        echo $this->prodissue->syncGitHub();
+    }
+
+    /**
+     * 按配置的定时规则创建或更新 GitHub 同步的定时任务。
+     * Create or update the cron job of GitHub sync by the configured expression.
+     *
+     * @access public
+     * @return void
+     */
+    public function initCron()
+    {
+        echo $this->prodissue->initGitHubCron();
+    }
+
+    /**
      * 导出现网问题。
      * Export production issues.
      *
