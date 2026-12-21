@@ -1,0 +1,111 @@
+<?php
+/**
+ * OneID 单点登录控制器。
+ * Control of oidc module.
+ */
+class oidc extends control
+{
+    /**
+     * 跳转到 OneID 授权页。
+     * Locate to the OneID authorize page.
+     *
+     * @param  string $referer
+     * @access public
+     * @return void
+     */
+    public function authorize(string $referer = '')
+    {
+        if(!$this->oidc->isEnabled()) return $this->locate($this->createLink('user', 'login'));
+
+        $redirect = $this->oidc->checkRedirect($referer);
+        if($this->loadModel('user')->isLogon()) return $this->locate($redirect);
+
+        $state = $this->oidc->createState($redirect);
+        if(empty($state)) return $this->showError($this->lang->oidc->stateError);
+
+        return $this->locate($this->oidc->buildAuthorizeURL($state));
+    }
+
+    /**
+     * OneID 授权回调，换取用户信息后登录禅道。
+     * Handle the OneID callback and login the ZenTao user.
+     *
+     * @param  string $code
+     * @param  string $state
+     * @access public
+     * @return void
+     */
+    public function callback(string $code = '', string $state = '')
+    {
+        if(!$this->oidc->isEnabled()) return $this->locate($this->createLink('user', 'login'));
+
+        $redirect = $this->oidc->consumeState($state);
+        if($redirect === false) return $this->showError($this->lang->oidc->stateExpired);
+        if(empty($code)) return $this->showError($this->lang->oidc->codeMissing);
+
+        $result = $this->oidc->exchangeCode($code);
+        if($result['result'] == 'fail') return $this->showError($result['message']);
+
+        $user = $this->oidc->getZenTaoUser($result['username'], $result['email']);
+        if(empty($user)) return $this->showError(sprintf($this->lang->oidc->noAccount, $result['username']));
+
+        /* 记录登录时间与次数后写入登录状态，单点登录不校验禅道密码。 */
+        /* Record the login time and count, then set the login state. */
+        $user->last = date(DT_DATETIME1);
+
+        $this->dao->update(TABLE_USER)
+            ->set('visits = visits + 1')
+            ->set('ip')->eq(helper::getRemoteIp())
+            ->set('last')->eq($user->last)
+            ->where('account')->eq($user->account)
+            ->exec();
+        $this->loadModel('user')->login($user);
+
+        return $this->locate($redirect);
+    }
+
+    /**
+     * 输出当前登录用户信息，供前端判断单点登录状态。
+     * Output the current user info in JSON.
+     *
+     * @access public
+     * @return void
+     */
+    public function me()
+    {
+        $user = $this->app->user ?? null;
+        $data = array
+        (
+            'enabled'  => $this->oidc->isEnabled(),
+            'account'  => '',
+            'realname' => '',
+            'admin'    => false,
+        );
+
+        if(!empty($user->account) && $user->account != 'guest')
+        {
+            $data['account']  = $user->account;
+            $data['realname'] = $user->realname;
+            $data['admin']    = !empty($user->admin);
+        }
+
+        echo json_encode($data);
+    }
+
+    /**
+     * 显示登录错误页。
+     * Show the login error page.
+     *
+     * @param  string $message
+     * @access private
+     * @return void
+     */
+    private function showError(string $message)
+    {
+        $loginLink = $this->createLink('user', 'login', 'local=1');
+
+        ob_start();
+        include $this->app->getModulePath('', 'oidc') . 'view' . DIRECTORY_SEPARATOR . 'error.html.php';
+        helper::end(ob_get_clean());
+    }
+}

@@ -29,6 +29,8 @@ if($expiredPlugins and $expiringPlugins) $pluginTips = $expiredTips . $pluginTip
 $pluginTotal = count($plugins['expired']) + count($plugins['expiring']);
 $expiredCountTips = sprintf($lang->misc->expiredCountTips, $pluginTips, $pluginTotal);
 
+$oidcEnabled = !empty($config->oidc->enabled);
+
 $demoUserItems = array();
 if(!empty($this->config->global->showDemoUsers))
 {
@@ -168,7 +170,8 @@ div
                         set::actions(array
                         (
                             array('text' => $lang->login, 'id' => 'submit', 'class' => 'primary', 'btnType' => 'submit'),
-                            $app->company->guest ? array('text' => $lang->user->asGuest, 'class' => 'w-full not-open-url', 'url' => createLink($config->default->module)) : null
+                            $app->company->guest ? array('text' => $lang->user->asGuest, 'class' => 'w-full not-open-url', 'url' => createLink($config->default->module)) : null,
+                            $oidcEnabled ? array('text' => $lang->user->loginWithOneID, 'class' => 'w-full', 'url' => createLink('oidc', 'authorize', 'referer=' . \helper::safe64Encode((string)$referer))) : null
                         ))
                     )
                 )

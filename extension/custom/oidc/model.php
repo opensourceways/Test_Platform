@@ -1,0 +1,206 @@
+<?php
+/**
+ * OneID 单点登录模型。
+ * Model of oidc module.
+ */
+class oidcModel extends model
+{
+    /**
+     * 是否启用了 OneID 单点登录。
+     * Whether the OneID single sign-on is enabled.
+     *
+     * @access public
+     * @return bool
+     */
+    public function isEnabled(): bool
+    {
+        return !empty($this->config->oidc->enabled);
+    }
+
+    /**
+     * 获取 OIDC 回调地址，未配置时按当前访问地址自动生成。
+     * Get the redirect uri of OIDC.
+     *
+     * @access public
+     * @return string
+     */
+    public function getRedirectURI(): string
+    {
+        if(!empty($this->config->oidc->redirectURI)) return $this->config->oidc->redirectURI;
+        return common::getSysURL() . helper::createLink('oidc', 'callback');
+    }
+
+    /**
+     * 生成 OneID 授权地址。
+     * Build the OneID authorize url.
+     *
+     * @param  string $state
+     * @access public
+     * @return string
+     */
+    public function buildAuthorizeURL(string $state): string
+    {
+        $params = array
+        (
+            'client_id'     => $this->config->oidc->clientID,
+            'redirect_uri'  => $this->getRedirectURI(),
+            'response_type' => 'code',
+            'scope'         => empty($this->config->oidc->scope) ? 'openid profile' : $this->config->oidc->scope,
+            'state'         => $state,
+        );
+
+        return rtrim($this->config->oidc->baseURL, '/') . '/oidc/authorize?' . http_build_query($params);
+    }
+
+    /**
+     * 生成 OneID 登出地址，登出后回到站点首页。
+     * Build the OneID logout url.
+     *
+     * @access public
+     * @return string
+     */
+    public function buildLogoutURL(): string
+    {
+        $baseURL = rtrim($this->config->oidc->baseURL, '/');
+        if(empty($baseURL)) return helper::createLink('user', 'login');
+
+        $params = array
+        (
+            'client_id'    => $this->config->oidc->clientID,
+            'redirect_uri' => common::getSysURL() . '/',
+        );
+
+        return $baseURL . '/logout?' . http_build_query($params);
+    }
+
+    /**
+     * 创建一次性的登录 state，同时记录登录成功后的跳转地址。
+     * Create a one-time state and remember the url to locate after login.
+     *
+     * @param  string $redirect
+     * @access public
+     * @return string
+     */
+    public function createState(string $redirect): string
+    {
+        $this->createStateTable();
+
+        $expired = date('Y-m-d H:i:s', time() - (int)$this->config->oidc->stateTTL);
+        $this->dao->delete()->from(TABLE_OIDC_STATE)->where('createdDate')->lt($expired)->exec();
+
+        $state = bin2hex(random_bytes(16));
+        $this->dao->insert(TABLE_OIDC_STATE)->data(array('state' => $state, 'redirect' => $redirect, 'createdDate' => date('Y-m-d H:i:s')))->exec();
+        if(dao::isError()) return '';
+
+        return $state;
+    }
+
+    /**
+     * 校验并销毁登录 state，返回登录成功后的跳转地址，校验失败返回 false。
+     * Verify and destroy the state, return the redirect url or false.
+     *
+     * @param  string $state
+     * @access public
+     * @return string|bool
+     */
+    public function consumeState(string $state): string|bool
+    {
+        if(!preg_match('/^[a-f0-9]{32}$/', $state)) return false;
+
+        $record = $this->dao->select('*')->from(TABLE_OIDC_STATE)->where('state')->eq($state)->fetch();
+        if(empty($record)) return false;
+
+        $this->dao->delete()->from(TABLE_OIDC_STATE)->where('state')->eq($state)->exec();
+        if(strtotime($record->createdDate) + (int)$this->config->oidc->stateTTL < time()) return false;
+
+        return (string)$record->redirect;
+    }
+
+    /**
+     * 用授权码换取 OneID 用户信息。
+     * Exchange the authorization code for the OneID user.
+     *
+     * @param  string $code
+     * @access public
+     * @return array
+     */
+    public function exchangeCode(string $code): array
+    {
+        $options = array(CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_TIMEOUT => 10);
+        $data    = array
+        (
+            'grant_type'    => 'authorization_code',
+            'code'          => $code,
+            'redirect_uri'  => $this->getRedirectURI(),
+            'client_id'     => $this->config->oidc->clientID,
+            'client_secret' => $this->config->oidc->clientSecret,
+        );
+
+        $token = json_decode((string)common::http(rtrim($this->config->oidc->baseURL, '/') . '/oidc/token', $data, $options, array(), 'data', 'POST', 10));
+        if(!empty($token->error)) return array('result' => 'fail', 'message' => sprintf($this->lang->oidc->tokenMessage, $token->error));
+        if(empty($token->access_token)) return array('result' => 'fail', 'message' => $this->lang->oidc->tokenError);
+
+        $headers = array('Authorization: Bearer ' . $token->access_token);
+        $info    = json_decode((string)common::http(rtrim($this->config->oidc->baseURL, '/') . '/oidc/user', null, $options, $headers, 'data', 'GET', 10));
+        if(empty($info)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
+
+        /* 用户信息有平铺和嵌套 data 两种返回形态，两种都读取。 */
+        /* The user info may be flat or nested in data, read both. */
+        $source = empty($info->username) && !empty($info->data) ? $info->data : $info;
+        $username = !empty($source->username) ? $source->username : (!empty($source->preferred_username) ? $source->preferred_username : '');
+        if(empty($username)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
+
+        return array('result' => 'success', 'username' => (string)$username, 'email' => !empty($source->email) ? (string)$source->email : '');
+    }
+
+    /**
+     * 查找 OneID 账号对应的禅道用户，先按用户名后按邮箱匹配，找不到返回 false。
+     * Find the ZenTao user mapped to the OneID account.
+     *
+     * @param  string $username
+     * @param  string $email
+     * @access public
+     * @return object|bool
+     */
+    public function getZenTaoUser(string $username, string $email = ''): object|bool
+    {
+        $account = strtolower(trim($username));
+        if(validater::checkAccount($account))
+        {
+            $user = $this->dao->select('*')->from(TABLE_USER)->where('account')->eq($account)->andWhere('deleted')->eq('0')->fetch();
+            if($user) return $user;
+        }
+
+        if(!empty($email)) return $this->dao->select('*')->from(TABLE_USER)->where('email')->eq($email)->andWhere('deleted')->eq('0')->fetch();
+
+        return false;
+    }
+
+    /**
+     * 校验登录成功后的跳转地址，只允许跳转到站内地址，防止开放重定向。
+     * Check the redirect url, only the site url is allowed.
+     *
+     * @param  string $referer
+     * @access public
+     * @return string
+     */
+    public function checkRedirect(string $referer): string
+    {
+        $decoded = helper::safe64Decode(trim($referer));
+        if(empty($decoded) || strpos($decoded, '//') === 0 || strpos($decoded, $this->config->webRoot) !== 0) return $this->config->webRoot;
+
+        return (string)$decoded;
+    }
+
+    /**
+     * state 表不存在时自动创建，保证首次使用即可登录。
+     * Create the state table when it does not exist.
+     *
+     * @access protected
+     * @return void
+     */
+    protected function createStateTable(): void
+    {
+        $this->dao->exec("CREATE TABLE IF NOT EXISTS " . TABLE_OIDC_STATE . " (`state` char(64) NOT NULL, `redirect` varchar(255) NOT NULL DEFAULT '', `createdDate` datetime DEFAULT NULL, PRIMARY KEY (`state`), KEY `createdDate` (`createdDate`)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    }
+}

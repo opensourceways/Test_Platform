@@ -406,7 +406,8 @@ class js implements \JsonSerializable, iDirective
     public static function raw(string ...$codes)
     {
         $js = implode('<RAWJS_LINE>', $codes);
-        $js = str_replace(array("\n", '"'), array('<RAWJS_LINE>', '<RAWJS_QUOTE>'), $js);
+        /* 兼容 Windows 的 CRLF / CR 换行，否则 \r 会被 json_encode 转义成字面量 \r 混入 JS 代码导致语法错误。 */
+        $js = str_replace(array("\r\n", "\r", "\n", '"'), array('<RAWJS_LINE>', '<RAWJS_LINE>', '<RAWJS_LINE>', '<RAWJS_QUOTE>'), $js);
         return "RAWJS<$js>RAWJS";
     }
 

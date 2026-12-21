@@ -1,4 +1,5 @@
 config/db.php
+config/oidc.php
 my.php
 www/data/
 www/install.php
@@ -20,6 +21,8 @@ extension/xuan/*
 extension/custom/*
 !extension/custom/prodissue/
 !extension/custom/reqtest/
+!extension/custom/oidc/
+!extension/custom/user/
 !extension/custom/common/
 !extension/custom/index/
 !extension/custom/group/
