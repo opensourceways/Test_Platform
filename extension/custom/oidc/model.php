@@ -150,7 +150,52 @@ class oidcModel extends model
         $username = !empty($source->username) ? $source->username : (!empty($source->preferred_username) ? $source->preferred_username : '');
         if(empty($username)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
 
-        return array('result' => 'success', 'username' => (string)$username, 'email' => !empty($source->email) ? (string)$source->email : '');
+        $githubUsername = $this->extractGithubUsername($source);
+        if($githubUsername === '' && !empty($info->data) && $info->data !== $source) $githubUsername = $this->extractGithubUsername($info->data);
+
+        return array('result' => 'success', 'username' => (string)$username, 'email' => !empty($source->email) ? (string)$source->email : '', 'githubUsername' => $githubUsername);
+    }
+
+    /**
+     * 从用户信息中提取 OneID 关联的 GitHub 账号用户名，兼容 identities 的多种结构。
+     * Extract the GitHub account username linked to the OneID account.
+     *
+     * @param  object $source
+     * @access public
+     * @return string
+     */
+    public function extractGithubUsername(object $source): string
+    {
+        /* 平铺字段直接提供的情况。Flat fields on the user info. */
+        foreach(array('github_username', 'githubUsername', 'githubLogin', 'github') as $field)
+        {
+            if(!empty($source->$field) && is_string($source->$field)) return (string)$source->$field;
+        }
+
+        if(empty($source->identities)) return '';
+        $identities = is_array($source->identities) ? $source->identities : (is_object($source->identities) ? array($source->identities) : array());
+
+        foreach($identities as $identity)
+        {
+            if(!is_object($identity)) continue;
+            if(empty($identity->provider) || stripos((string)$identity->provider, 'github') === false) continue;
+
+            /* 身份提供方原始信息里的用户名，GitHub 的用户名字段是 login。 */
+            foreach(array('userInfoInIdp', 'userInfo', 'profile') as $key)
+            {
+                if(empty($identity->$key) || !is_object($identity->$key)) continue;
+                foreach(array('login', 'username', 'preferred_username', 'nickname') as $field)
+                {
+                    if(!empty($identity->$key->$field)) return (string)$identity->$key->$field;
+                }
+            }
+            foreach(array('username', 'login', 'nickname') as $field)
+            {
+                if(!empty($identity->$field)) return (string)$identity->$field;
+            }
+        }
+
+        return '';
     }
 
     /**
@@ -164,9 +209,9 @@ class oidcModel extends model
      */
     public function getZenTaoUser(string $username, string $email = ''): object|bool
     {
-        $account = strtolower(trim($username));
-        if(validater::checkAccount($account))
+        foreach(array(strtolower(trim($username)), $this->sanitizeAccount($username)) as $account)
         {
+            if(!validater::checkAccount($account)) continue;
             $user = $this->dao->select('*')->from(TABLE_USER)->where('account')->eq($account)->andWhere('deleted')->eq('0')->fetch();
             if($user) return $user;
         }
@@ -174,6 +219,21 @@ class oidcModel extends model
         if(!empty($email)) return $this->dao->select('*')->from(TABLE_USER)->where('email')->eq($email)->andWhere('deleted')->eq('0')->fetch();
 
         return false;
+    }
+
+    /**
+     * 把外部用户名（如 GitHub 用户名）转换成合法的禅道账号名，连字符等非法字符转为下划线。
+     * Sanitize an external username to a valid ZenTao account name.
+     *
+     * @param  string $username
+     * @access public
+     * @return string
+     */
+    public function sanitizeAccount(string $username): string
+    {
+        $account = strtolower(trim($username));
+        $account = (string)preg_replace('/[^a-z0-9_.]/', '_', $account);
+        return str_pad($account, 3, '_');
     }
 
     /**
@@ -189,7 +249,7 @@ class oidcModel extends model
     {
         if(empty($this->config->oidc->autoCreate)) return false;
 
-        $account = strtolower(trim($username));
+        $account = $this->sanitizeAccount($username);
         if(!validater::checkAccount($account)) return false;
 
         /* 并发回调或管理员已手工建号时直接复用。Reuse the account if it already exists. */

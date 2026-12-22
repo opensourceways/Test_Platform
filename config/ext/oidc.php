@@ -12,7 +12,7 @@ $config->oidc->baseURL      = '';               // OneID 服务地址，如 http
 $config->oidc->clientID     = '';               // OneID 分配的客户端 ID。
 $config->oidc->clientSecret = '';               // OneID 分配的客户端密钥。
 $config->oidc->redirectURI  = '';               // 回调地址，留空时按当前访问地址自动生成。
-$config->oidc->scope        = 'openid profile'; // 授权范围。
+$config->oidc->scope        = 'openid profile email identities';  // 授权范围，email 取邮箱，identities 取关联的 GitHub 账号。
 $config->oidc->force        = false;            // 是否强制跳转 OneID 登录，本地登录仍可通过 user-login?local=1 访问。
 $config->oidc->stateTTL     = 600;              // 登录 state 的有效期，单位秒。
 $config->oidc->autoCreate   = false;            // OneID 用户在禅道不存在时是否自动创建账号。

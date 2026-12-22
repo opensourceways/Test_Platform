@@ -46,13 +46,25 @@ class oidc extends control
         $result = $this->oidc->exchangeCode($code);
         if($result['result'] == 'fail') return $this->showError($result['message']);
 
-        $user = $this->oidc->getZenTaoUser($result['username'], $result['email']);
+        /* 优先使用 OneID 关联的 GitHub 账号用户名，没有再退回 OneID 用户名。 */
+        /* Prefer the GitHub username linked to the OneID account. */
+        $loginName = !empty($result['githubUsername']) ? $result['githubUsername'] : $result['username'];
+
+        $user = $this->oidc->getZenTaoUser($loginName, $result['email']);
+        if(empty($user) && $loginName !== $result['username']) $user = $this->oidc->getZenTaoUser($result['username'], $result['email']);
         if(empty($user) && !empty($this->config->oidc->autoCreate))
         {
-            $user = $this->oidc->createZenTaoUser($result['username'], $result['email']);
-            if(empty($user)) return $this->showError(sprintf($this->lang->oidc->createFailed, $result['username']));
+            $user = $this->oidc->createZenTaoUser($loginName, $result['email']);
+            if(empty($user)) return $this->showError(sprintf($this->lang->oidc->createFailed, $loginName));
         }
-        if(empty($user)) return $this->showError(sprintf($this->lang->oidc->noAccount, $result['username']));
+        if(empty($user)) return $this->showError(sprintf($this->lang->oidc->noAccount, $loginName));
+
+        /* 已有账号缺邮箱时回写 OneID 邮箱。Backfill the OneID email for existing accounts. */
+        if(!empty($result['email']) && empty($user->email))
+        {
+            $this->dao->update(TABLE_USER)->set('email')->eq($result['email'])->where('id')->eq($user->id)->exec();
+            $user->email = $result['email'];
+        }
 
         /* 记录登录时间与次数后写入登录状态，单点登录不校验禅道密码。 */
         /* Record the login time and count, then set the login state. */
