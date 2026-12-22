@@ -20,8 +20,16 @@ $config->oidc->defaultGroup = 0;                // 自动创建账号时加入�
 
 /* 密钥相关参数优先读环境变量，其次读 Vault Agent 挂载的密钥文件，避免把密钥写入仓库；已显式配置的字段不覆盖。 */
 $oidcSecretValues = array();
-$oidcSecretFile   = getenv('OIDC_SECRET_FILE') ?: '/vault/secrets/config';
-if(is_file($oidcSecretFile) && is_readable($oidcSecretFile))
+$oidcSecretFile   = (string)getenv('OIDC_SECRET_FILE');
+if($oidcSecretFile === '')
+{
+    /* 依次尝试项目内的 vault 目录（本地调试）与容器挂载点（线上 Vault Agent）。 */
+    foreach(array(dirname(__DIR__, 2) . '/vault/secrets/config', '/vault/secrets/config') as $oidcSecretCandidate)
+    {
+        if(is_file($oidcSecretCandidate)) { $oidcSecretFile = $oidcSecretCandidate; break; }
+    }
+}
+if($oidcSecretFile !== '' && is_readable($oidcSecretFile))
 {
     $oidcSecret = trim((string)file_get_contents($oidcSecretFile));
     if($oidcSecret !== '')
@@ -82,7 +90,7 @@ foreach($oidcSecretMap as $oidcProp => $oidcKeys)
     }
     if($oidcProp === 'defaultGroup') $config->oidc->defaultGroup = (int)$config->oidc->defaultGroup;
 }
-unset($oidcSecretValues, $oidcSecretFile, $oidcSecret, $oidcJson, $oidcSources, $oidcSource, $oidcKey, $oidcValue, $oidcLine, $oidcMatches, $oidcSecretMap, $oidcProp, $oidcKeys, $oidcEnvValue);
+unset($oidcSecretValues, $oidcSecretFile, $oidcSecretCandidate, $oidcSecret, $oidcJson, $oidcSources, $oidcSource, $oidcKey, $oidcValue, $oidcLine, $oidcMatches, $oidcSecretMap, $oidcProp, $oidcKeys, $oidcEnvValue);
 
 /* 密钥参数齐全时自动启用单点登录。 */
 if(!$config->oidc->enabled && !empty($config->oidc->baseURL) && !empty($config->oidc->clientID) && !empty($config->oidc->clientSecret)) $config->oidc->enabled = true;

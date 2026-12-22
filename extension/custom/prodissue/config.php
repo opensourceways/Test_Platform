@@ -19,8 +19,16 @@ $config->prodissue->github->api           = 'https://api.github.com';  // GitHub
 $config->prodissue->github->token         = getenv('PRODISSUE_GITHUB_TOKEN') ?: ''; // GitHub Token 从环境变量读取，读取 GitHub Projects 状态时必须配置。
 
 /* 环境变量未配置时，从 Vault Agent 挂载的密钥文件读取，避免把 token 写入仓库。 */
-$prodissueGithubTokenFile = getenv('PRODISSUE_GITHUB_TOKEN_FILE') ?: '/vault/secrets/config';
-if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile) && is_readable($prodissueGithubTokenFile))
+$prodissueGithubTokenFile = (string)getenv('PRODISSUE_GITHUB_TOKEN_FILE');
+if($prodissueGithubTokenFile === '')
+{
+    /* 依次尝试项目内的 vault 目录（本地调试）与容器挂载点（线上 Vault Agent）。 */
+    foreach(array(dirname(__DIR__, 3) . '/vault/secrets/config', '/vault/secrets/config') as $prodissueGithubTokenCandidate)
+    {
+        if(is_file($prodissueGithubTokenCandidate)) { $prodissueGithubTokenFile = $prodissueGithubTokenCandidate; break; }
+    }
+}
+if($config->prodissue->github->token === '' && $prodissueGithubTokenFile !== '' && is_readable($prodissueGithubTokenFile))
 {
     $prodissueGithubSecret = trim((string)file_get_contents($prodissueGithubTokenFile));
     $prodissueGithubToken  = '';
@@ -56,7 +64,7 @@ if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile
                 $prodissueGithubLine = trim($prodissueGithubLine);
                 if($prodissueGithubLine === '' || $prodissueGithubLine[0] === '#') continue;
                 if(stripos($prodissueGithubLine, 'export ') === 0) $prodissueGithubLine = trim(substr($prodissueGithubLine, 7));
-                if(!preg_match('/^([A-Za-z_][A-Za-z0-9_]*)\s*[:=]\s*(.*)$/', $prodissueGithubLine, $prodissueGithubMatches)) continue;
+                if(!preg_match('/^[\'"]?([A-Za-z_][A-Za-z0-9_]*)[\'"]?\s*[:=]\s*(.*)$/', $prodissueGithubLine, $prodissueGithubMatches)) continue;
 
                 $prodissueGithubKey   = strtoupper($prodissueGithubMatches[1]);
                 $prodissueGithubValue = trim($prodissueGithubMatches[2]);
@@ -71,7 +79,7 @@ if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile
     }
 
     if($prodissueGithubToken !== '') $config->prodissue->github->token = $prodissueGithubToken;
-    unset($prodissueGithubSecret, $prodissueGithubToken, $prodissueGithubJson, $prodissueGithubSources, $prodissueGithubSource, $prodissueGithubKey, $prodissueGithubLine, $prodissueGithubMatches, $prodissueGithubValue);
+    unset($prodissueGithubSecret, $prodissueGithubToken, $prodissueGithubJson, $prodissueGithubSources, $prodissueGithubSource, $prodissueGithubKey, $prodissueGithubLine, $prodissueGithubMatches, $prodissueGithubValue, $prodissueGithubTokenCandidate);
 }
 $config->prodissue->github->label         = 'bug';                     // 只同步带该标签的 issue。
 $config->prodissue->github->repos         = array('opensourceways/backlog');                   // 需要同步的仓库，支持 owner/repo 或仓库 issues 地址，如 array('opensourceways/backlog')。
