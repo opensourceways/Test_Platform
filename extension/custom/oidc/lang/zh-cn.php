@@ -14,3 +14,4 @@ $lang->oidc->tokenError     = '登录失败：无法获取 OneID 访问令牌。
 $lang->oidc->tokenMessage  = '登录失败：OneID 返回错误 %s。';
 $lang->oidc->userError      = '登录失败：无法获取 OneID 用户信息。';
 $lang->oidc->noAccount      = 'OneID 账号 %s 未关联禅道账号，请联系管理员。';
+$lang->oidc->createFailed   = '无法为 OneID 账号 %s 自动创建禅道账号，请联系管理员。';

@@ -177,6 +177,45 @@ class oidcModel extends model
     }
 
     /**
+     * 为 OneID 用户自动创建禅道账号，密码随机生成（仅单点登录使用），加入默认分组。
+     * Create a ZenTao account for the OneID user automatically.
+     *
+     * @param  string $username
+     * @param  string $email
+     * @access public
+     * @return object|bool
+     */
+    public function createZenTaoUser(string $username, string $email = ''): object|bool
+    {
+        if(empty($this->config->oidc->autoCreate)) return false;
+
+        $account = strtolower(trim($username));
+        if(!validater::checkAccount($account)) return false;
+
+        /* 并发回调或管理员已手工建号时直接复用。Reuse the account if it already exists. */
+        $exists = $this->dao->select('*')->from(TABLE_USER)->where('account')->eq($account)->andWhere('deleted')->eq('0')->fetch();
+        if($exists) return $exists;
+
+        $user = new stdclass();
+        $user->account  = $account;
+        $user->password = md5(bin2hex(random_bytes(16)));
+        $user->realname = $account;
+        $user->email    = $email;
+        $user->join     = date(DT_DATE1);
+
+        $this->dao->insert(TABLE_USER)->data($user)->exec();
+        if(dao::isError()) return false;
+
+        $userID = $this->dao->lastInsertID();
+
+        $group = (int)$this->config->oidc->defaultGroup;
+        if($group > 0) $this->loadModel('user')->createUserGroup(array($group), $account);
+        $this->loadModel('action')->create('user', $userID, 'Created');
+
+        return $this->dao->select('*')->from(TABLE_USER)->where('id')->eq($userID)->fetch();
+    }
+
+    /**
      * 校验登录成功后的跳转地址，只允许跳转到站内地址，防止开放重定向。
      * Check the redirect url, only the site url is allowed.
      *

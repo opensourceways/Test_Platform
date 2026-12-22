@@ -15,6 +15,8 @@ $config->oidc->redirectURI  = '';               // 回调地址，留空时按�
 $config->oidc->scope        = 'openid profile'; // 授权范围。
 $config->oidc->force        = false;            // 是否强制跳转 OneID 登录，本地登录仍可通过 user-login?local=1 访问。
 $config->oidc->stateTTL     = 600;              // 登录 state 的有效期，单位秒。
+$config->oidc->autoCreate   = false;            // OneID 用户在禅道不存在时是否自动创建账号。
+$config->oidc->defaultGroup = 0;                // 自动创建账号时加入的权限分组 ID，见 zt_group 表，0 表示不分组。
 
 /* 加载本地配置，覆盖上面的默认值。Include the local config. */
 $localOIDCConfig = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'oidc.php';

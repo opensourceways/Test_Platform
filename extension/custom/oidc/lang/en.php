@@ -14,3 +14,4 @@ $lang->oidc->tokenError     = 'Login failed: unable to get the OneID access toke
 $lang->oidc->tokenMessage  = 'Login failed: OneID returned the error %s.';
 $lang->oidc->userError      = 'Login failed: unable to get the OneID user info.';
 $lang->oidc->noAccount      = 'The OneID account %s is not bound to a ZenTao user, please contact the administrator.';
+$lang->oidc->createFailed   = 'Failed to create a ZenTao account for the OneID account %s, please contact the administrator.';

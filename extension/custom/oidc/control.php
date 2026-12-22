@@ -47,6 +47,11 @@ class oidc extends control
         if($result['result'] == 'fail') return $this->showError($result['message']);
 
         $user = $this->oidc->getZenTaoUser($result['username'], $result['email']);
+        if(empty($user) && !empty($this->config->oidc->autoCreate))
+        {
+            $user = $this->oidc->createZenTaoUser($result['username'], $result['email']);
+            if(empty($user)) return $this->showError(sprintf($this->lang->oidc->createFailed, $result['username']));
+        }
         if(empty($user)) return $this->showError(sprintf($this->lang->oidc->noAccount, $result['username']));
 
         /* 记录登录时间与次数后写入登录状态，单点登录不校验禅道密码。 */
