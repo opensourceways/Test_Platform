@@ -38,7 +38,7 @@ if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile
 
                 foreach($prodissueGithubSources as $prodissueGithubSource)
                 {
-                    foreach(array('PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'github_token', 'token') as $prodissueGithubKey)
+                    foreach(array('GXZ_GITHUB_TOKEN', 'gxz_github_token', 'PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'github_token', 'token') as $prodissueGithubKey)
                     {
                         if(!empty($prodissueGithubSource[$prodissueGithubKey]) && is_string($prodissueGithubSource[$prodissueGithubKey]))
                         {
@@ -62,7 +62,7 @@ if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile
                 $prodissueGithubValue = trim($prodissueGithubMatches[2]);
                 if(strlen($prodissueGithubValue) >= 2 && (($prodissueGithubValue[0] === '"' && substr($prodissueGithubValue, -1) === '"') || ($prodissueGithubValue[0] === "'" && substr($prodissueGithubValue, -1) === "'"))) $prodissueGithubValue = substr($prodissueGithubValue, 1, -1);
 
-                if(in_array($prodissueGithubKey, array('PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'TOKEN'), true)) $prodissueGithubToken = trim($prodissueGithubValue);
+                if(in_array($prodissueGithubKey, array('GXZ_GITHUB_TOKEN', 'PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'TOKEN'), true)) $prodissueGithubToken = trim($prodissueGithubValue);
                 if($prodissueGithubToken !== '') break;
             }
 
