@@ -53,7 +53,7 @@ class oidcModel extends model
     }
 
     /**
-     * 生成 OneID 登出地址，登出后回到站点首页。
+     * 生成 OneID 登出地址，登出后回到禅道本地登录页。
      * Build the OneID logout url.
      *
      * @access public
@@ -62,12 +62,12 @@ class oidcModel extends model
     public function buildLogoutURL(): string
     {
         $baseURL = rtrim($this->config->oidc->baseURL, '/');
-        if(empty($baseURL)) return helper::createLink('user', 'login');
+        if(empty($baseURL)) return helper::createLink('user', 'login', 'local=1');
 
         $params = array
         (
             'client_id'    => $this->config->oidc->clientID,
-            'redirect_uri' => common::getSysURL() . '/',
+            'redirect_uri' => common::getSysURL() . helper::createLink('user', 'login', 'local=1'),
         );
 
         return $baseURL . '/logout?' . http_build_query($params);
@@ -137,16 +137,22 @@ class oidcModel extends model
         );
 
         $token = json_decode((string)common::http(rtrim($this->config->oidc->baseURL, '/') . '/oidc/token', $data, $options, array(), 'data', 'POST', 10));
+        if(!is_object($token)) return array('result' => 'fail', 'message' => $this->lang->oidc->tokenError);
         if(!empty($token->error)) return array('result' => 'fail', 'message' => sprintf($this->lang->oidc->tokenMessage, $token->error));
         if(empty($token->access_token)) return array('result' => 'fail', 'message' => $this->lang->oidc->tokenError);
 
         $headers = array('Authorization: Bearer ' . $token->access_token);
         $info    = json_decode((string)common::http(rtrim($this->config->oidc->baseURL, '/') . '/oidc/user', null, $options, $headers, 'data', 'GET', 10));
-        if(empty($info)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
+        if(empty($info) || !is_object($info)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
 
-        /* 用户信息有平铺和嵌套 data 两种返回形态，两种都读取。 */
-        /* The user info may be flat or nested in data, read both. */
-        $source = empty($info->username) && !empty($info->data) ? $info->data : $info;
+        /* 用户信息有平铺和嵌套 data 两种返回形态，两种都读取；data 为数组时先转成对象，避免回调页 fatal 空白。 */
+        /* The user info may be flat or nested in data, read both; cast array data to object to avoid a blank callback page. */
+        $source = $info;
+        if(empty($source->username) && !empty($info->data))
+        {
+            $data = is_array($info->data) ? (object)$info->data : $info->data;
+            if(is_object($data)) $source = $data;
+        }
         $username = !empty($source->username) ? $source->username : (!empty($source->preferred_username) ? $source->preferred_username : '');
         if(empty($username)) return array('result' => 'fail', 'message' => $this->lang->oidc->userError);
 

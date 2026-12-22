@@ -3,8 +3,8 @@ helper::importControl('user');
 class myUser extends user
 {
     /**
-     * 退出登录，启用单点登录时同时退出 OneID。
-     * User logout, also logout from OneID when the single sign-on is enabled.
+     * 退出登录，启用单点登录时也回到禅道本地登录页，避免 OneID 登出回调地址报错。
+     * User logout, locate to the local login page even when the single sign-on is enabled.
      *
      * @param  string $referer
      * @access public
@@ -27,10 +27,9 @@ class myUser extends user
                 $_SESSION = array();    // Clear session in roadrunner.
                 session_destroy();
 
-                $logoutURL = $this->oidc->buildLogoutURL();
-                if($this->app->getViewType() == 'json') return $this->send(array('status' => 'success', 'locate' => $logoutURL));
+                if($this->app->getViewType() == 'json') return $this->send(array('status' => 'success', 'locate' => inlink('login', 'local=1')));
 
-                return $this->send(array('result' => 'success', 'load' => $logoutURL));
+                return $this->send(array('result' => 'success', 'load' => inlink('login', 'local=1')));
             }
         }
 
