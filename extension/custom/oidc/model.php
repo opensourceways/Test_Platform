@@ -262,6 +262,11 @@ class oidcModel extends model
         $exists = $this->dao->select('*')->from(TABLE_USER)->where('account')->eq($account)->andWhere('deleted')->eq('0')->fetch();
         if($exists) return $exists;
 
+        /* 禅道删除用户是软删除，account 唯一索引仍被占用，直接插入会报重复键错误；此时恢复原账号，保留用户 id 与历史数据关联。 */
+        /* ZenTao deletion only sets deleted=1 and the unique account key stays occupied, so restore the account instead of inserting. */
+        $deleted = $this->dao->select('*')->from(TABLE_USER)->where('account')->eq($account)->andWhere('deleted')->eq('1')->fetch();
+        if($deleted) return $this->restoreZenTaoUser($deleted, $email);
+
         $user = new stdclass();
         $user->account  = $account;
         $user->password = md5(bin2hex(random_bytes(16)));
@@ -279,6 +284,33 @@ class oidcModel extends model
         $this->loadModel('action')->create('user', $userID, 'Created');
 
         return $this->dao->select('*')->from(TABLE_USER)->where('id')->eq($userID)->fetch();
+    }
+
+    /**
+     * 恢复被删除的禅道账号：重置删除标记与随机密码，回写邮箱，重新加入默认分组。
+     * Restore a deleted ZenTao account: undelete it, reset the password, backfill the email and rejoin the default group.
+     *
+     * @param  object $deleted
+     * @param  string $email
+     * @access public
+     * @return object|bool
+     */
+    public function restoreZenTaoUser(object $deleted, string $email = ''): object|bool
+    {
+        $user = new stdclass();
+        $user->deleted  = '0';
+        $user->password = md5(bin2hex(random_bytes(16)));
+        $user->fails    = 0;
+        if(!empty($email)) $user->email = $email;
+
+        $this->dao->update(TABLE_USER)->data($user)->where('id')->eq($deleted->id)->exec();
+        if(dao::isError()) return false;
+
+        $group = (int)$this->config->oidc->defaultGroup;
+        if($group > 0) $this->loadModel('user')->createUserGroup(array($group), $deleted->account);
+        $this->loadModel('action')->create('user', $deleted->id, 'Edited');
+
+        return $this->dao->select('*')->from(TABLE_USER)->where('id')->eq($deleted->id)->fetch();
     }
 
     /**
