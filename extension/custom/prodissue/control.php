@@ -50,24 +50,32 @@ class prodissue extends control
      * @access public
      * @return void
      */
-    public function browse($projectID = 0, $status = 'all', $keyword = '', $recTotal = 0, $recPerPage = 20, $pageID = 1)
+    public function browse($projectID = 0, $status = 'all', $keyword = '', $severity = 'all', $owner = 'all', $recTotal = 0, $recPerPage = 20, $pageID = 1)
     {
         $projectID = (int)$projectID;
         $keyword   = trim((string)$keyword);
-        $status    = isset($this->lang->prodissue->statusList[$status]) ? $status : 'all';
+        list($status, $statusSelected)     = $this->prodissue->normalizeListFilter($status, array_keys($this->lang->prodissue->statusList));
+        list($severity, $severitySelected) = $this->prodissue->normalizeListFilter($severity, array_keys($this->lang->prodissue->severityList));
+        list($owner, $ownerSelected)       = $this->prodissue->normalizeListFilter($owner);
 
         $this->app->loadClass('pager', true);
-        $recTotal = $this->prodissue->getCount($projectID, $status, $keyword);
+        $recTotal = $this->prodissue->getCount($projectID, $status, $keyword, $severity, $owner);
         $pager    = new pager($recTotal, $recPerPage, $pageID);
 
-        $this->view->title     = $this->lang->prodissue->common;
-        $this->view->issues    = $this->prodissue->getList($projectID, $status, $keyword, 'id_desc', $pager);
-        $this->view->projects  = $this->loadModel('project')->getPairs(false, '');
-        $this->view->projectID = $projectID;
-        $this->view->status    = $status;
-        $this->view->keyword   = $keyword;
-        $this->view->pager     = $pager;
-        $this->view->users     = $this->loadModel('user')->getPairs('noempty|nodeleted|noletter');
+        $this->view->title            = $this->lang->prodissue->common;
+        $this->view->issues           = $this->prodissue->getList($projectID, $status, $keyword, 'foundDate_desc,id_desc', $pager, $severity, $owner);
+        $this->view->projects         = $this->loadModel('project')->getPairs(false, '');
+        $this->view->projectID        = $projectID;
+        $this->view->status           = $status;
+        $this->view->keyword          = $keyword;
+        $this->view->severity         = $severity;
+        $this->view->owner            = $owner;
+        $this->view->statusSelected   = $statusSelected;
+        $this->view->severitySelected = $severitySelected;
+        $this->view->ownerSelected    = $ownerSelected;
+        $this->view->ownerOptions     = $this->prodissue->getOwnerPairs($projectID);
+        $this->view->pager            = $pager;
+        $this->view->users            = $this->loadModel('user')->getPairs('noempty|nodeleted|noletter');
 
         $this->display();
     }
@@ -200,6 +208,19 @@ class prodissue extends control
     }
 
     /**
+     * 临时诊断 GitHub 同步配置。输出不包含 token。
+     * Temporary diagnostic for GitHub sync. The output does not include token.
+     *
+     * @access public
+     * @return void
+     */
+    public function testGitHub()
+    {
+        $result = $this->prodissue->diagnoseGitHub();
+        echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
      * 按配置的定时规则创建或更新 GitHub 同步的定时任务。
      * Create or update the cron job of GitHub sync by the configured expression.
      *
@@ -222,9 +243,12 @@ class prodissue extends control
      * @access public
      * @return void
      */
-    public function export($projectID = 0, $status = 'all', $keyword = '', $format = 'csv')
+    public function export($projectID = 0, $status = 'all', $keyword = '', $format = 'csv', $severity = 'all', $owner = 'all')
     {
-        $issues  = $this->prodissue->getList((int)$projectID, $status, trim((string)$keyword), 'id_desc');
+        list($status)   = $this->prodissue->normalizeListFilter($status, array_keys($this->lang->prodissue->statusList));
+        list($severity) = $this->prodissue->normalizeListFilter($severity, array_keys($this->lang->prodissue->severityList));
+        list($owner)    = $this->prodissue->normalizeListFilter($owner);
+        $issues = $this->prodissue->getList((int)$projectID, $status, trim((string)$keyword), 'id_desc', null, $severity, $owner);
         $headers = array(
             $this->lang->prodissue->id,
             $this->lang->prodissue->title,

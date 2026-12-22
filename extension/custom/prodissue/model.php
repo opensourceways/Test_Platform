@@ -12,6 +12,12 @@ class prodissueModel extends model
     public $accounts = null;
 
     /**
+     * 最近一次 GitHub 请求的诊断信息（不包含 token）。
+     * Last GitHub request diagnostic info without token.
+     */
+    public $githubLastRequest = null;
+
+    /**
      * 获取现网问题列表。
      * Get production issue list.
      *
@@ -23,12 +29,14 @@ class prodissueModel extends model
      * @access public
      * @return array
      */
-    public function getList($projectID = 0, $status = 'all', $keyword = '', $orderBy = 'id_desc', $pager = null)
+    public function getList($projectID = 0, $status = 'all', $keyword = '', $orderBy = 'foundDate_desc,id_desc', $pager = null, $severity = 'all', $owner = 'all')
     {
         $issues = $this->dao->select('*')->from(TABLE_PROD_ISSUE)
             ->where('deleted')->eq('0')
             ->beginIF($projectID)->andWhere('project')->eq($projectID)->fi()
-            ->beginIF($status != 'all')->andWhere('status')->eq($status)->fi()
+            ->beginIF($status != 'all')->andWhere('status')->in(explode(',', $status))->fi()
+            ->beginIF($severity != 'all')->andWhere('severity')->in(explode(',', $severity))->fi()
+            ->beginIF($owner != 'all')->andWhere('owner')->in(explode(',', $owner))->fi()
             ->beginIF($keyword !== '')->andWhere('title')->like('%' . $keyword . '%')->fi()
             ->orderBy($orderBy)
             ->page($pager)
@@ -47,14 +55,65 @@ class prodissueModel extends model
      * @access public
      * @return int
      */
-    public function getCount($projectID = 0, $status = 'all', $keyword = '')
+    public function getCount($projectID = 0, $status = 'all', $keyword = '', $severity = 'all', $owner = 'all')
     {
         return (int)$this->dao->select('COUNT(1) AS count')->from(TABLE_PROD_ISSUE)
             ->where('deleted')->eq('0')
             ->beginIF($projectID)->andWhere('project')->eq($projectID)->fi()
-            ->beginIF($status != 'all')->andWhere('status')->eq($status)->fi()
+            ->beginIF($status != 'all')->andWhere('status')->in(explode(',', $status))->fi()
+            ->beginIF($severity != 'all')->andWhere('severity')->in(explode(',', $severity))->fi()
+            ->beginIF($owner != 'all')->andWhere('owner')->in(explode(',', $owner))->fi()
             ->beginIF($keyword !== '')->andWhere('title')->like('%' . $keyword . '%')->fi()
             ->fetch('count');
+    }
+
+    /**
+     * 归一化列表页表头筛选值，返回逗号字符串和选中数组。
+     * Normalize column filter values, return comma string and selected array.
+     *
+     * @param  string $value
+     * @param  array  $allowed  为空数组时不做白名单限制，仅做长度限制。
+     * @access public
+     * @return array  [string $normalized, array $selected]
+     */
+    public function normalizeListFilter($value, $allowed = array())
+    {
+        $selected = array();
+        foreach(explode(',', (string)$value) as $item)
+        {
+            $item = trim($item);
+            if($item === '' or $item === 'all') continue;
+            if($allowed and !in_array($item, $allowed, true)) continue;
+            $selected[] = $this->cutString($item, 30);
+        }
+
+        $selected = array_values(array_unique($selected));
+        return array(empty($selected) ? 'all' : implode(',', $selected), $selected);
+    }
+
+    /**
+     * 获取现网问题负责人筛选项，优先显示禅道真实姓名，未匹配时显示原账号。
+     * Get owner filter options of production issues.
+     *
+     * @param  int $projectID
+     * @access public
+     * @return array
+     */
+    public function getOwnerPairs($projectID = 0)
+    {
+        $owners = $this->dao->select('owner')->from(TABLE_PROD_ISSUE)
+            ->where('deleted')->eq('0')
+            ->beginIF($projectID)->andWhere('project')->eq($projectID)->fi()
+            ->andWhere('owner')->ne('')
+            ->groupBy('owner')
+            ->fetchPairs('owner', 'owner');
+
+        $users = $this->loadModel('user')->getPairs('noempty|nodeleted|noletter');
+        $pairs = array();
+        foreach($owners as $account) $pairs[$account] = isset($users[$account]) ? $users[$account] : $account;
+        asort($pairs);
+
+        return $pairs;
     }
 
     /**
@@ -288,6 +347,89 @@ class prodissueModel extends model
     }
 
     /**
+     * 临时诊断 GitHub 同步配置，返回不敏感的信息用于定位 401/404/网络问题。
+     * Temporary diagnostic for GitHub sync, returns non-sensitive info to locate 401/404/network errors.
+     *
+     * @access public
+     * @return array
+     */
+    public function diagnoseGitHub()
+    {
+        $config = $this->config->prodissue->github;
+        $result = array(
+            'api'        => $config->api,
+            'label'      => $config->label,
+            'projectID'  => (int)$config->projectID,
+            'useProject' => !empty($config->projectOwner) && !empty($config->projectNumber),
+            'hasToken'   => trim((string)$config->token) !== '',
+            'repos'      => array()
+        );
+
+        if(empty($config->repos))
+        {
+            $result['error'] = 'empty repos';
+            return $result;
+        }
+
+        foreach($config->repos as $repoConfig)
+        {
+            $repo = $this->normalizeGitHubRepo($repoConfig);
+            $item = array('repo' => $repo);
+
+            $repoUrl  = rtrim($config->api, '/') . "/repos/{$repo}";
+            $repoInfo = $this->requestGitHub($repoUrl);
+            $item['repo_http'] = isset($this->githubLastRequest['code']) ? $this->githubLastRequest['code'] : 0;
+            if($repoInfo === false)
+            {
+                $item['error'] = isset($this->githubLastRequest['message']) && $this->githubLastRequest['message'] !== '' ? $this->githubLastRequest['message'] : 'request failed';
+                $result['repos'][] = $item;
+                continue;
+            }
+            if(is_object($repoInfo) && !empty($repoInfo->message)) $item['repo_message'] = $repoInfo->message;
+
+            $issuesUrl = rtrim($config->api, '/') . "/repos/{$repo}/issues?labels=" . urlencode($config->label) . "&state=all&per_page=5&page=1";
+            $list      = $this->requestGitHub($issuesUrl);
+            $item['issues_http'] = isset($this->githubLastRequest['code']) ? $this->githubLastRequest['code'] : 0;
+            if($list === false)
+            {
+                $item['error'] = isset($this->githubLastRequest['message']) && $this->githubLastRequest['message'] !== '' ? $this->githubLastRequest['message'] : 'request failed';
+            }
+            elseif(is_object($list) && !empty($list->message))
+            {
+                $item['error'] = $list->message;
+            }
+            elseif(is_array($list))
+            {
+                $count = 0;
+                $first = '';
+                foreach($list as $issue)
+                {
+                    if(isset($issue->pull_request)) continue;
+                    $count ++;
+                    if($first === '') $first = $this->getGitHubIssueKey($issue);
+                }
+                $item['bug_issues_sample'] = $count;
+                $item['first_issue']       = $first;
+            }
+            else
+            {
+                $item['error'] = 'unexpected response';
+            }
+
+            $result['repos'][] = $item;
+        }
+
+        if($result['useProject'])
+        {
+            $statuses = $this->getGitHubProjectStatuses();
+            $result['project_statuses'] = count($statuses);
+            if(!$statuses && isset($this->githubLastRequest['message']) && $this->githubLastRequest['message'] !== '') $result['project_error'] = $this->githubLastRequest['message'];
+        }
+
+        return $result;
+    }
+
+    /**
      * 将仓库配置归一化为 owner/repo，同时兼容直接填写仓库 issues 地址。
      * Normalize the repository config to owner/repo, also accept the issues url.
      *
@@ -434,7 +576,12 @@ fragment ProjectItems on ProjectV2 {
         if(!empty($issue->assignees) and is_array($issue->assignees))
         {
             $assignee = reset($issue->assignees);
-            if(isset($assignee->login)) $owner = $this->mapGitHubUser($assignee->login);
+            if(isset($assignee->login))
+            {
+                $owner = $this->mapGitHubUser($assignee->login);
+                /* 映射不到禅道账号时存 GitHub 用户名原文，与 foundBy 的兜底逻辑保持一致。 */
+                if($owner === '') $owner = $this->cutString((string)$assignee->login, 30);
+            }
         }
 
         $exist = $this->dao->select('*')->from(TABLE_PROD_ISSUE)
@@ -639,20 +786,26 @@ fragment ProjectItems on ProjectV2 {
         $headers = array('Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', 'User-Agent: ZenTao-PMS');
         if($token !== '') $headers[] = 'Authorization: Bearer ' . $token;
 
+        $this->githubLastRequest = array('url' => $url, 'code' => 0, 'message' => '');
         $method = $payload === null ? 'GET' : 'POST';
         $result = commonModel::http($url, $payload, array(), $headers, $payload === null ? 'data' : 'json', $method, 60, true);
         $body   = isset($result['body']) ? $result['body'] : (isset($result[0]) ? $result[0] : '');
         $code   = isset($result[1]) ? (int)$result[1] : 0;
+        $this->githubLastRequest['code'] = $code;
+
+        $decoded = json_decode($body);
+        if(is_object($decoded) && !empty($decoded->message)) $this->githubLastRequest['message'] = $decoded->message;
 
         if($code != 200)
         {
+            if($this->githubLastRequest['message'] === '') $this->githubLastRequest['message'] = $this->cutString($body, 200);
             $this->log('github.request.fail', 'request github failed', array('url' => $url, 'code' => $code, 'body' => $this->cutString($body, 500)));
             return false;
         }
 
-        $decoded = json_decode($body);
         if($decoded === null)
         {
+            $this->githubLastRequest['message'] = 'decode response failed';
             $this->log('github.request.fail', 'decode github response failed', array('url' => $url, 'body' => $this->cutString($body, 500)));
             return false;
         }

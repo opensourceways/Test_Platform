@@ -11,6 +11,7 @@ $lang->prodissue->delete   = '删除';
 $lang->prodissue->export   = '导出';
 $lang->prodissue->exportCsv = '导出 CSV';
 $lang->prodissue->exportXls = '导出 Excel';
+$lang->prodissue->manualRefresh = '手动刷新';
 
 $lang->prodissue->id           = 'ID';
 $lang->prodissue->title        = '标题';
@@ -74,3 +75,5 @@ $lang->prodissue->githubCronRemark  = '每日从 GitHub 同步带 bug 标签的 
 $lang->prodissue->githubCronCreated = '已创建 GitHub 同步定时任务：%s。';
 $lang->prodissue->githubCronUpdated = '已更新 GitHub 同步定时任务：%s。';
 $lang->prodissue->githubCronInvalid = '定时规则「%s」格式错误，应为 5 段 cron 表达式，例如 0 0 * * *。';
+$lang->prodissue->githubRefreshing     = '正在同步 GitHub issue...';
+$lang->prodissue->githubRefreshFailed  = '同步 GitHub issue 失败，请稍后重试。';

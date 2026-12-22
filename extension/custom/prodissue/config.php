@@ -16,10 +16,66 @@ $config->prodissue->remindDays = 3;
 /* 从 GitHub 同步带指定标签的 issue 到现网问题。 */
 $config->prodissue->github = new stdclass();
 $config->prodissue->github->api           = 'https://api.github.com';  // GitHub API 地址，GitHub Enterprise 可改为 https://域名/api/v3。
-$config->prodissue->github->token         = '';                        // GitHub Token，读取 GitHub Projects 状态时必须配置。
+$config->prodissue->github->token         = getenv('PRODISSUE_GITHUB_TOKEN') ?: ''; // GitHub Token 从环境变量读取，读取 GitHub Projects 状态时必须配置。
+
+/* 环境变量未配置时，从 Vault Agent 挂载的密钥文件读取，避免把 token 写入仓库。 */
+$prodissueGithubTokenFile = getenv('PRODISSUE_GITHUB_TOKEN_FILE') ?: '/vault/secrets/config';
+if($config->prodissue->github->token === '' && is_file($prodissueGithubTokenFile) && is_readable($prodissueGithubTokenFile))
+{
+    $prodissueGithubSecret = trim((string)file_get_contents($prodissueGithubTokenFile));
+    $prodissueGithubToken  = '';
+
+    if($prodissueGithubSecret !== '')
+    {
+        if($prodissueGithubSecret[0] === '{')
+        {
+            $prodissueGithubJson = json_decode($prodissueGithubSecret, true);
+            if(is_array($prodissueGithubJson))
+            {
+                $prodissueGithubSources = array($prodissueGithubJson);
+                if(!empty($prodissueGithubJson['data']) && is_array($prodissueGithubJson['data'])) $prodissueGithubSources[] = $prodissueGithubJson['data'];
+                if(!empty($prodissueGithubJson['data']['data']) && is_array($prodissueGithubJson['data']['data'])) $prodissueGithubSources[] = $prodissueGithubJson['data']['data'];
+
+                foreach($prodissueGithubSources as $prodissueGithubSource)
+                {
+                    foreach(array('PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'github_token', 'token') as $prodissueGithubKey)
+                    {
+                        if(!empty($prodissueGithubSource[$prodissueGithubKey]) && is_string($prodissueGithubSource[$prodissueGithubKey]))
+                        {
+                            $prodissueGithubToken = trim($prodissueGithubSource[$prodissueGithubKey]);
+                            break 2;
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach(explode("\n", str_replace("\r", '', $prodissueGithubSecret)) as $prodissueGithubLine)
+            {
+                $prodissueGithubLine = trim($prodissueGithubLine);
+                if($prodissueGithubLine === '' || $prodissueGithubLine[0] === '#') continue;
+                if(stripos($prodissueGithubLine, 'export ') === 0) $prodissueGithubLine = trim(substr($prodissueGithubLine, 7));
+                if(!preg_match('/^([A-Za-z_][A-Za-z0-9_]*)\s*[:=]\s*(.*)$/', $prodissueGithubLine, $prodissueGithubMatches)) continue;
+
+                $prodissueGithubKey   = strtoupper($prodissueGithubMatches[1]);
+                $prodissueGithubValue = trim($prodissueGithubMatches[2]);
+                if(strlen($prodissueGithubValue) >= 2 && (($prodissueGithubValue[0] === '"' && substr($prodissueGithubValue, -1) === '"') || ($prodissueGithubValue[0] === "'" && substr($prodissueGithubValue, -1) === "'"))) $prodissueGithubValue = substr($prodissueGithubValue, 1, -1);
+
+                if(in_array($prodissueGithubKey, array('PRODISSUE_GITHUB_TOKEN', 'GITHUB_TOKEN', 'TOKEN'), true)) $prodissueGithubToken = trim($prodissueGithubValue);
+                if($prodissueGithubToken !== '') break;
+            }
+
+            if($prodissueGithubToken === '' && strpos($prodissueGithubSecret, "\n") === false && strpos($prodissueGithubSecret, '=') === false && strpos($prodissueGithubSecret, ':') === false) $prodissueGithubToken = $prodissueGithubSecret;
+        }
+    }
+
+    if($prodissueGithubToken !== '') $config->prodissue->github->token = $prodissueGithubToken;
+    unset($prodissueGithubSecret, $prodissueGithubToken, $prodissueGithubJson, $prodissueGithubSources, $prodissueGithubSource, $prodissueGithubKey, $prodissueGithubLine, $prodissueGithubMatches, $prodissueGithubValue);
+}
 $config->prodissue->github->label         = 'bug';                     // 只同步带该标签的 issue。
-$config->prodissue->github->repos         = array();                   // 需要同步的仓库，支持 owner/repo 或仓库 issues 地址，如 array('opensourceways/backlog')。
-$config->prodissue->github->projectID     = 0;                         // 回填的现网问题归属的禅道项目 ID。
+$config->prodissue->github->repos         = array('opensourceways/backlog');                   // 需要同步的仓库，支持 owner/repo 或仓库 issues 地址，如 array('opensourceways/backlog')。
+$config->prodissue->github->projectID     = 44;                         // 回填的现网问题归属的禅道项目 ID。
 $config->prodissue->github->projectOwner  = '';                        // GitHub Projects 的 owner（组织或用户），留空则按 issue 开关状态回填。
 $config->prodissue->github->projectNumber = 0;                         // GitHub Projects 的编号。
 $config->prodissue->github->statusField   = 'Status';                  // Projects 中表示状态的单选字段名称。

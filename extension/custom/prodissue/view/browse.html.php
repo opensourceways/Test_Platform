@@ -7,23 +7,31 @@ $browseSep   = strpos($browseUrl, '?') === false ? '?' : '&';
 $searchBox   = ($projectID || $keyword !== '') ? ' show' : '';
 $severityMap = array('fatal' => 1, 'serious' => 2, 'normal' => 3, 'slight' => 4);
 $statusMap   = array('open' => 'status-wait', 'fixing' => 'status-active', 'resolved' => 'status-done', 'closed' => 'status-closed');
+
+$renderColumnFilter = function($field, $label, $options, $selected) use ($lang)
+{
+    $active = empty($selected) ? '' : ' text-primary';
+    echo "<div class='dropdown'>";
+    echo "<a href='javascript:;' class='dropdown-toggle$active' data-toggle='dropdown'>" . htmlspecialchars($label) . " <i class='icon icon-filter'></i></a>";
+    echo "<div class='dropdown-menu' data-field='$field' style='padding:8px; min-width:180px; max-height:280px; overflow:auto;'>";
+    foreach($options as $key => $text)
+    {
+        $checked = in_array((string)$key, $selected, true) ? ' checked' : '';
+        echo "<label style='display:block; font-weight:normal; margin:0 0 4px;'><input type='checkbox' value='" . htmlspecialchars((string)$key, ENT_QUOTES) . "'$checked> " . htmlspecialchars($text) . "</label>";
+    }
+    echo "<div style='margin-top:6px; text-align:right; white-space:nowrap;'><button type='button' class='btn btn-primary btn-sm col-filter-apply'>{$lang->prodissue->search}</button> <button type='button' class='btn btn-default btn-sm col-filter-clear'>{$lang->prodissue->all}</button></div>";
+    echo '</div></div>';
+};
 ?>
 <?php include $app->getModuleRoot() . 'common/view/header.html.php';?>
 <div id='mainMenu' class='clearfix'>
   <div class='btn-toolbar pull-left'>
-    <?php
-    $statusList = array_merge(array('all' => $lang->prodissue->all), $lang->prodissue->statusList);
-    foreach($statusList as $key => $label)
-    {
-        $active = $status == $key ? ' btn-active-text' : '';
-        echo html::a($this->createLink('prodissue', 'browse', "projectID=$projectID&status=$key&keyword=" . urlencode($keyword)), "<span class='text'>$label</span>", '', "class='btn btn-link$active'");
-    }
-    ?>
     <a class='btn btn-link querybox-toggle' id='bysearchTab'><i class='icon icon-search muted'></i> <?php echo $lang->prodissue->search;?></a>
   </div>
   <div class='btn-toolbar pull-right'>
-    <?php echo html::a($this->createLink('prodissue', 'export', "projectID=$projectID&status=$status&keyword=" . urlencode($keyword) . '&format=csv'), "<i class='icon icon-export'></i> " . $lang->prodissue->exportCsv, '', "class='btn btn-link'");?>
-    <?php echo html::a($this->createLink('prodissue', 'export', "projectID=$projectID&status=$status&keyword=" . urlencode($keyword) . '&format=xls'), "<i class='icon icon-export'></i> " . $lang->prodissue->exportXls, '', "class='btn btn-link'");?>
+    <?php if(common::hasPriv('prodissue', 'edit')) echo html::a('javascript:;', "<i class='icon icon-refresh'></i> " . $lang->prodissue->manualRefresh, '', "id='syncGitHubBtn' class='btn btn-link'");?>
+    <?php echo html::a($this->createLink('prodissue', 'export', "projectID=$projectID&status=$status&keyword=" . urlencode($keyword) . "&severity=$severity&owner=$owner" . '&format=csv'), "<i class='icon icon-export'></i> " . $lang->prodissue->exportCsv, '', "class='btn btn-link'");?>
+    <?php echo html::a($this->createLink('prodissue', 'export', "projectID=$projectID&status=$status&keyword=" . urlencode($keyword) . "&severity=$severity&owner=$owner" . '&format=xls'), "<i class='icon icon-export'></i> " . $lang->prodissue->exportXls, '', "class='btn btn-link'");?>
     <?php if(common::hasPriv('prodissue', 'create')) echo html::a($this->createLink('prodissue', 'create'), "<i class='icon icon-plus'></i> " . $lang->prodissue->create, '', "class='btn btn-primary'");?>
   </div>
 </div>
@@ -57,13 +65,13 @@ $statusMap   = array('open' => 'status-wait', 'fixing' => 'status-active', 'reso
         <th class='c-id-sm'><?php echo $lang->idAB;?></th>
         <th><?php echo $lang->prodissue->title;?></th>
         <th class='c-name'><?php echo $lang->prodissue->project;?></th>
-        <th class='c-severity'><?php echo $lang->prodissue->severityAB;?></th>
-        <th class='c-status'><?php echo $lang->prodissue->status;?></th>
+        <th class='c-severity'><?php $renderColumnFilter('severity', $lang->prodissue->severityAB, $lang->prodissue->severityList, $severitySelected);?></th>
+        <th class='c-status'><?php $renderColumnFilter('status', $lang->prodissue->status, $lang->prodissue->statusList, $statusSelected);?></th>
         <th class='c-date'><?php echo $lang->prodissue->foundDate;?></th>
         <th class='c-date'><?php echo $lang->prodissue->duration;?></th>
         <th class='c-name'><?php echo $lang->prodissue->issue;?></th>
         <th class='c-user'><?php echo $lang->prodissue->foundBy;?></th>
-        <th class='c-user'><?php echo $lang->prodissue->owner;?></th>
+        <th class='c-user'><?php $renderColumnFilter('owner', $lang->prodissue->owner, $ownerOptions, $ownerSelected);?></th>
         <th class='c-date'><?php echo $lang->prodissue->closeDate;?></th>
         <th class='c-actions'><?php echo $lang->actions;?></th>
       </tr>
@@ -102,11 +110,68 @@ $statusMap   = array('open' => 'status-wait', 'fixing' => 'status-active', 'reso
   <?php endif;?>
 </div>
 <script>
+var prodissueFilterBase = <?php echo json_encode($browseUrl . $browseSep, JSON_UNESCAPED_SLASHES);?>;
+var prodissueFilterParams = <?php echo json_encode(array('projectID' => (string)$projectID, 'status' => $status, 'keyword' => $keyword, 'severity' => $severity, 'owner' => $owner), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?>;
+
+function prodissueGo()
+{
+    location.href = prodissueFilterBase + $.param(prodissueFilterParams);
+}
+
 function prodissueSearch()
 {
-    var projectID = $('#projectID').val();
-    var keyword   = $('#keyword').val();
-    location.href = '<?php echo $browseUrl . $browseSep;?>projectID=' + projectID + '&status=<?php echo $status;?>&keyword=' + encodeURIComponent(keyword);
+    prodissueFilterParams.projectID = $('#projectID').val();
+    prodissueFilterParams.keyword   = $('#keyword').val();
+    prodissueFilterParams.pageID    = 1;
+    prodissueGo();
 }
+
+function prodissueApplyColumnFilter($menu)
+{
+    var field  = $menu.data('field');
+    var values = [];
+    $menu.find('input[type="checkbox"]:checked').each(function()
+    {
+        values.push($(this).val());
+    });
+
+    prodissueFilterParams[field]  = values.length ? values.join(',') : 'all';
+    prodissueFilterParams.pageID  = 1;
+    prodissueGo();
+}
+
+$(function()
+{
+    $('.col-filter-apply').on('click', function()
+    {
+        prodissueApplyColumnFilter($(this).closest('.dropdown-menu'));
+    });
+
+    $('.col-filter-clear').on('click', function()
+    {
+        var $menu = $(this).closest('.dropdown-menu');
+        $menu.find('input[type="checkbox"]').prop('checked', false);
+        prodissueApplyColumnFilter($menu);
+    });
+
+    $('#syncGitHubBtn').on('click', function()
+    {
+        var $btn = $(this);
+        if($btn.hasClass('disabled')) return false;
+
+        var oldHtml = $btn.html();
+        $btn.addClass('disabled').html("<i class='icon icon-refresh muted'></i> <?php echo $lang->prodissue->githubRefreshing;?>");
+        $.get('<?php echo $this->createLink('prodissue', 'syncGitHub');?>', function(response)
+        {
+            alert(response);
+            location.reload();
+        }).fail(function(xhr)
+        {
+            alert('<?php echo $lang->prodissue->githubRefreshFailed;?>' + (xhr.status ? ' (HTTP ' + xhr.status + ')' : ''));
+            $btn.removeClass('disabled').html(oldHtml);
+        });
+        return false;
+    });
+});
 </script>
 <?php include $app->getModuleRoot() . 'common/view/footer.html.php';?>
