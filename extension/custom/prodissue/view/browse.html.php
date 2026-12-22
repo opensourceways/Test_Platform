@@ -12,7 +12,7 @@ $renderColumnFilter = function($field, $label, $options, $selected) use ($lang)
 {
     $active = empty($selected) ? '' : ' text-primary';
     echo "<div class='dropdown'>";
-    echo "<a href='javascript:;' class='dropdown-toggle$active' data-toggle='dropdown'>" . htmlspecialchars($label) . " <i class='icon icon-filter'></i></a>";
+    echo "<a href='javascript:;' class='col-filter-trigger$active'>" . htmlspecialchars($label) . " <i class='icon icon-caret-down'></i></a>";
     echo "<div class='dropdown-menu' data-field='$field' style='padding:8px; min-width:180px; max-height:280px; overflow:auto;'>";
     foreach($options as $key => $text)
     {
@@ -109,6 +109,12 @@ $renderColumnFilter = function($field, $label, $options, $selected) use ($lang)
   <div class='table-footer'><?php $pager->show('right', 'pagerjs');?></div>
   <?php endif;?>
 </div>
+<style>
+#prodissueFilterPanel{position:fixed; z-index:99999; display:none; background:#fff; border:1px solid #ddd; border-radius:4px; box-shadow:0 4px 12px rgba(0,0,0,.15); padding:8px; max-height:320px; overflow:auto;}
+#prodissueFilterPanel .dropdown-menu{display:block !important; position:static !important; float:none !important; margin:0 !important; border:0 !important; box-shadow:none !important; min-width:180px; max-height:none; padding:0 !important;}
+.col-filter-trigger{white-space:nowrap;}
+.col-filter-trigger.active{color:#0c64eb;}
+</style>
 <script>
 var prodissueFilterBase = <?php echo json_encode($browseUrl . $browseSep, JSON_UNESCAPED_SLASHES);?>;
 var prodissueFilterParams = <?php echo json_encode(array('projectID' => (string)$projectID, 'status' => $status, 'keyword' => $keyword, 'severity' => $severity, 'owner' => $owner), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);?>;
@@ -142,12 +148,67 @@ function prodissueApplyColumnFilter($menu)
 
 $(function()
 {
-    $('.col-filter-apply').on('click', function()
+    /* 表头筛选下拉：不使用 zui 的 dropdown 组件，自行挂载到 body 上，避免被表格容器裁切或初始化失效。 */
+    var $panel = $('<div id="prodissueFilterPanel"></div>').appendTo('body');
+    var $activeMenu = null, $activeTrigger = null;
+
+    function closePanel()
+    {
+        if(!$activeMenu) return;
+        $activeMenu.detach().appendTo($activeMenu.data('origin')).hide();
+        $panel.hide().empty();
+        $activeTrigger.removeClass('active');
+        $activeMenu = $activeTrigger = null;
+    }
+
+    $('.col-filter-trigger').each(function()
+    {
+        var $trigger = $(this);
+        var $menu    = $trigger.closest('.dropdown').find('.dropdown-menu').first();
+        if(!$menu.length) return;
+        $menu.data('origin', $menu.parent());
+
+        $trigger.on('click', function(e)
+        {
+            e.preventDefault();
+            e.stopPropagation();
+            if($activeTrigger && $activeTrigger[0] === $trigger[0]) { closePanel(); return; }
+
+            closePanel();
+            $panel.show();
+            $menu.show().appendTo($panel);
+
+            var rect = $trigger[0].getBoundingClientRect();
+            var left = rect.left;
+            var maxLeft = $(window).width() - $menu.outerWidth() - 12;
+            if(left > maxLeft) left = maxLeft;
+            if(left < 8) left = 8;
+            var top = rect.bottom + 4;
+            if(top + $menu.outerHeight() > $(window).height() - 8) top = Math.max(8, rect.top - $menu.outerHeight() - 4);
+            $panel.css({left: left + 'px', top: top + 'px'});
+
+            $activeMenu = $menu;
+            $activeTrigger = $trigger;
+            $trigger.addClass('active');
+        });
+    });
+
+    $(document).on('click', function(e)
+    {
+        if(!$activeMenu) return;
+        var $target = $(e.target);
+        if($target.closest('#prodissueFilterPanel').length || $target.closest('.col-filter-trigger').length) return;
+        closePanel();
+    });
+    $(document).on('keydown', function(e){ if(e.keyCode === 27) closePanel(); });
+    $(window).on('resize', closePanel);
+
+    $(document).on('click', '.col-filter-apply', function()
     {
         prodissueApplyColumnFilter($(this).closest('.dropdown-menu'));
     });
 
-    $('.col-filter-clear').on('click', function()
+    $(document).on('click', '.col-filter-clear', function()
     {
         var $menu = $(this).closest('.dropdown-menu');
         $menu.find('input[type="checkbox"]').prop('checked', false);
