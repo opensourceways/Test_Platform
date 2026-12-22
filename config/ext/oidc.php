@@ -18,6 +18,75 @@ $config->oidc->stateTTL     = 600;              // 登录 state 的有效期，�
 $config->oidc->autoCreate   = false;            // OneID 用户在禅道不存在时是否自动创建账号。
 $config->oidc->defaultGroup = 0;                // 自动创建账号时加入的权限分组 ID，见 zt_group 表，0 表示不分组。
 
+/* 密钥相关参数优先读环境变量，其次读 Vault Agent 挂载的密钥文件，避免把密钥写入仓库；已显式配置的字段不覆盖。 */
+$oidcSecretValues = array();
+$oidcSecretFile   = getenv('OIDC_SECRET_FILE') ?: '/vault/secrets/config';
+if(is_file($oidcSecretFile) && is_readable($oidcSecretFile))
+{
+    $oidcSecret = trim((string)file_get_contents($oidcSecretFile));
+    if($oidcSecret !== '')
+    {
+        if($oidcSecret[0] === '{')
+        {
+            $oidcJson = json_decode($oidcSecret, true);
+            if(is_array($oidcJson))
+            {
+                $oidcSources = array($oidcJson);
+                if(!empty($oidcJson['data']) && is_array($oidcJson['data'])) $oidcSources[] = $oidcJson['data'];
+                if(!empty($oidcJson['data']['data']) && is_array($oidcJson['data']['data'])) $oidcSources[] = $oidcJson['data']['data'];
+
+                foreach($oidcSources as $oidcSource)
+                {
+                    foreach($oidcSource as $oidcKey => $oidcValue)
+                    {
+                        if(is_string($oidcValue) || is_numeric($oidcValue)) $oidcSecretValues[strtoupper((string)$oidcKey)] = trim((string)$oidcValue);
+                    }
+                }
+            }
+        }
+        else
+        {
+            foreach(explode("\n", str_replace("\r", '', $oidcSecret)) as $oidcLine)
+            {
+                $oidcLine = trim($oidcLine);
+                if($oidcLine === '' || $oidcLine[0] === '#') continue;
+                if(stripos($oidcLine, 'export ') === 0) $oidcLine = trim(substr($oidcLine, 7));
+                if(!preg_match('/^[\'"]?([A-Za-z_][A-Za-z0-9_]*)[\'"]?\s*[:=]\s*(.*)$/', $oidcLine, $oidcMatches)) continue;
+
+                $oidcValue = trim($oidcMatches[2]);
+                if(strlen($oidcValue) >= 2 && (($oidcValue[0] === '"' && substr($oidcValue, -1) === '"') || ($oidcValue[0] === "'" && substr($oidcValue, -1) === "'"))) $oidcValue = substr($oidcValue, 1, -1);
+
+                $oidcSecretValues[strtoupper($oidcMatches[1])] = $oidcValue;
+            }
+        }
+    }
+}
+
+$oidcSecretMap = array
+(
+    'baseURL'      => array('OIDC_BASE_URL', 'ONEID_BASE_URL', 'BASE_URL', 'OIDC_BASEURL', 'ONEID_BASEURL', 'BASEURL'),
+    'clientID'     => array('OIDC_CLIENT_ID', 'ONEID_CLIENT_ID', 'CLIENT_ID', 'OIDC_CLIENTID', 'ONEID_CLIENTID', 'CLIENTID'),
+    'clientSecret' => array('OIDC_CLIENT_SECRET', 'ONEID_CLIENT_SECRET', 'CLIENT_SECRET', 'OIDC_CLIENTSECRET', 'ONEID_CLIENTSECRET', 'CLIENTSECRET'),
+    'redirectURI'  => array('OIDC_REDIRECT_URI', 'ONEID_REDIRECT_URI', 'REDIRECT_URI', 'OIDC_REDIRECTURI', 'ONEID_REDIRECTURI', 'REDIRECTURI'),
+    'defaultGroup' => array('OIDC_DEFAULT_GROUP', 'ONEID_DEFAULT_GROUP', 'DEFAULT_GROUP', 'OIDC_DEFAULTGROUP', 'ONEID_DEFAULTGROUP', 'DEFAULTGROUP'),
+);
+foreach($oidcSecretMap as $oidcProp => $oidcKeys)
+{
+    if(!empty($config->oidc->$oidcProp)) continue;
+    foreach($oidcKeys as $oidcKey)
+    {
+        $oidcEnvValue = getenv($oidcKey);
+        if(is_string($oidcEnvValue) && trim($oidcEnvValue) !== '') $config->oidc->$oidcProp = trim($oidcEnvValue);
+        elseif(!empty($oidcSecretValues[$oidcKey])) $config->oidc->$oidcProp = $oidcSecretValues[$oidcKey];
+        if(!empty($config->oidc->$oidcProp)) break;
+    }
+    if($oidcProp === 'defaultGroup') $config->oidc->defaultGroup = (int)$config->oidc->defaultGroup;
+}
+unset($oidcSecretValues, $oidcSecretFile, $oidcSecret, $oidcJson, $oidcSources, $oidcSource, $oidcKey, $oidcValue, $oidcLine, $oidcMatches, $oidcSecretMap, $oidcProp, $oidcKeys, $oidcEnvValue);
+
+/* 密钥参数齐全时自动启用单点登录。 */
+if(!$config->oidc->enabled && !empty($config->oidc->baseURL) && !empty($config->oidc->clientID) && !empty($config->oidc->clientSecret)) $config->oidc->enabled = true;
+
 /* 加载本地配置，覆盖上面的默认值。Include the local config. */
 $localOIDCConfig = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'oidc.php';
 if(file_exists($localOIDCConfig)) include $localOIDCConfig;
