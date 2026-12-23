@@ -243,7 +243,20 @@ class oidcModel extends model
     }
 
     /**
-     * 为 OneID 用户自动创建禅道账号，密码随机生成（仅单点登录使用），加入默认分组。
+     * 自动创建账号时使用的统一默认密码，未配置时使用 Huawei@123。
+     * The unified default password of the auto created account.
+     *
+     * @access public
+     * @return string
+     */
+    public function getDefaultPassword(): string
+    {
+        if(!empty($this->config->oidc->defaultPassword)) return (string)$this->config->oidc->defaultPassword;
+        return 'Huawei@123';
+    }
+
+    /**
+     * 为 OneID 用户自动创建禅道账号，密码使用统一默认密码，性别默认男，加入默认分组。
      * Create a ZenTao account for the OneID user automatically.
      *
      * @param  string $username
@@ -269,9 +282,10 @@ class oidcModel extends model
 
         $user = new stdclass();
         $user->account  = $account;
-        $user->password = md5(bin2hex(random_bytes(16)));
-        $user->realname = $account;
+        $user->password = md5($this->getDefaultPassword());
+        $user->realname = $username === '' ? $account : $username;
         $user->email    = $email;
+        $user->gender   = 'm';
         $user->join     = date(DT_DATE1);
 
         $this->dao->insert(TABLE_USER)->data($user)->exec();
