@@ -110,6 +110,25 @@ class oidc extends control
     }
 
     /**
+     * 物理删除 OneID 账号及其关联数据，仅管理员可执行。
+     * Physically delete a OneID account and its related records, admin only.
+     *
+     * @param  string $account
+     * @access public
+     * @return void
+     */
+    public function purge(string $account = '')
+    {
+        if(empty($this->app->user->admin)) return $this->send(array('result' => 'fail', 'message' => $this->lang->oidc->purgeNoPriv));
+
+        $account = trim($account);
+        if($account === '')                        return $this->send(array('result' => 'fail', 'message' => $this->lang->oidc->purgeNoAccount));
+        if($account === $this->app->user->account) return $this->send(array('result' => 'fail', 'message' => $this->lang->oidc->purgeSelf));
+
+        return $this->send($this->oidc->purgeZenTaoUser($account));
+    }
+
+    /**
      * 显示登录错误页。
      * Show the login error page.
      *

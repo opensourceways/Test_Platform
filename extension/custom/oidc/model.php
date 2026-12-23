@@ -328,6 +328,36 @@ class oidcModel extends model
     }
 
     /**
+     * 物理删除 OneID 账号及其关联数据，用于账号离职等场景的彻底清理。
+     * Physically delete a OneID account and its related records.
+     *
+     * @param  string $account
+     * @access public
+     * @return array
+     */
+    public function purgeZenTaoUser(string $account): array
+    {
+        $account = trim($account);
+        if($account === '') return array('result' => 'fail', 'message' => sprintf($this->lang->oidc->purgeNotFound, $account));
+
+        $user = $this->dao->select('id,account,deleted')->from(TABLE_USER)->where('account')->eq($account)->fetch();
+        if(empty($user)) return array('result' => 'fail', 'message' => sprintf($this->lang->oidc->purgeNotFound, $account));
+
+        $admins = $this->dao->select('admins')->from(TABLE_COMPANY)->fetch('admins');
+        if(!empty($admins) && in_array($account, explode(',', $admins))) return array('result' => 'fail', 'message' => sprintf($this->lang->oidc->purgeAdmin, $account));
+
+        /* 账号配置类关联数据一并清理，工时、待办等业务记录保留。 */
+        /* Clean the account related records, keep the business records such as effort and todo. */
+        $tables = array(TABLE_USERGROUP, TABLE_TEAM, TABLE_USERCONTACT, TABLE_USERQUERY, TABLE_USERTPL, TABLE_USERVIEW, TABLE_EXTUSER, TABLE_OAUTH, TABLE_ACL, TABLE_BLOCK, TABLE_MARK, TABLE_AI_USERAGENT, TABLE_PROJECTADMIN);
+        foreach($tables as $table) $this->dao->delete()->from($table)->where('account')->eq($account)->exec();
+
+        $this->dao->delete()->from(TABLE_USER)->where('account')->eq($account)->exec();
+        if(dao::isError()) return array('result' => 'fail', 'message' => implode(' ', dao::getError()));
+
+        return array('result' => 'success', 'message' => sprintf($this->lang->oidc->purgeSuccess, $account), 'account' => $account, 'wasDeleted' => $user->deleted == '1');
+    }
+
+    /**
      * 校验登录成功后的跳转地址，只允许跳转到站内地址，防止开放重定向。
      * Check the redirect url, only the site url is allowed.
      *
