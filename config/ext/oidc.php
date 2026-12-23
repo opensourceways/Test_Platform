@@ -15,8 +15,8 @@ $config->oidc->redirectURI  = '';               // 回调地址，留空时按�
 $config->oidc->scope        = 'openid profile email identities';  // 授权范围，email 取邮箱，identities 取关联的 GitHub 账号。
 $config->oidc->force        = false;            // 是否强制跳转 OneID 登录，本地登录仍可通过 user-login?local=1 访问。
 $config->oidc->stateTTL     = 600;              // 登录 state 的有效期，单位秒。
-$config->oidc->autoCreate   = false;            // OneID 用户在禅道不存在时是否自动创建账号。
-$config->oidc->defaultGroup = 0;                // 自动创建账号时加入的权限分组 ID，见 zt_group 表，0 表示不分组。
+$config->oidc->autoCreate   = null;             // OneID 用户在禅道不存在时是否自动创建账号，未配置时默认自动创建。
+$config->oidc->defaultGroup = null;             // 自动创建账号时加入的权限分组 ID，见 zt_group 表，未配置时默认加入 Dev(2)，0 表示不分组。
 
 /* 密钥相关参数优先读环境变量，其次读 Vault Agent 挂载的密钥文件，避免把密钥写入仓库；已显式配置的字段不覆盖。 */
 $oidcSecretValues = array();
@@ -77,6 +77,7 @@ $oidcSecretMap = array
     'clientSecret' => array('OIDC_CLIENT_SECRET', 'ONEID_CLIENT_SECRET', 'CLIENT_SECRET', 'OIDC_CLIENTSECRET', 'ONEID_CLIENTSECRET', 'CLIENTSECRET'),
     'redirectURI'  => array('OIDC_REDIRECT_URI', 'ONEID_REDIRECT_URI', 'REDIRECT_URI', 'OIDC_REDIRECTURI', 'ONEID_REDIRECTURI', 'REDIRECTURI'),
     'defaultGroup' => array('OIDC_DEFAULT_GROUP', 'ONEID_DEFAULT_GROUP', 'DEFAULT_GROUP', 'OIDC_DEFAULTGROUP', 'ONEID_DEFAULTGROUP', 'DEFAULTGROUP'),
+    'autoCreate'   => array('OIDC_AUTO_CREATE', 'ONEID_AUTO_CREATE', 'AUTO_CREATE', 'OIDC_AUTOCREATE', 'ONEID_AUTOCREATE', 'AUTOCREATE'),
 );
 foreach($oidcSecretMap as $oidcProp => $oidcKeys)
 {
@@ -88,7 +89,8 @@ foreach($oidcSecretMap as $oidcProp => $oidcKeys)
         elseif(!empty($oidcSecretValues[$oidcKey])) $config->oidc->$oidcProp = $oidcSecretValues[$oidcKey];
         if(!empty($config->oidc->$oidcProp)) break;
     }
-    if($oidcProp === 'defaultGroup') $config->oidc->defaultGroup = (int)$config->oidc->defaultGroup;
+    if($oidcProp === 'defaultGroup' && $config->oidc->defaultGroup !== null) $config->oidc->defaultGroup = (int)$config->oidc->defaultGroup;
+    if($oidcProp === 'autoCreate' && $config->oidc->autoCreate !== null && !is_bool($config->oidc->autoCreate)) $config->oidc->autoCreate = filter_var($config->oidc->autoCreate, FILTER_VALIDATE_BOOLEAN);
 }
 unset($oidcSecretValues, $oidcSecretFile, $oidcSecretCandidate, $oidcSecret, $oidcJson, $oidcSources, $oidcSource, $oidcKey, $oidcValue, $oidcLine, $oidcMatches, $oidcSecretMap, $oidcProp, $oidcKeys, $oidcEnvValue);
 
@@ -99,6 +101,11 @@ if(!$config->oidc->enabled && !empty($config->oidc->baseURL) && !empty($config->
 $localOIDCConfig = dirname(__DIR__) . DIRECTORY_SEPARATOR . 'oidc.php';
 if(file_exists($localOIDCConfig)) include $localOIDCConfig;
 unset($localOIDCConfig);
+
+/* 未显式配置时的默认值：自动创建账号，并加入 Dev 分组，避免新用户登录后没有任何权限。 */
+/* Defaults when not configured: create the account and join the Dev group. */
+if($config->oidc->autoCreate === null)   $config->oidc->autoCreate   = true;
+if($config->oidc->defaultGroup === null) $config->oidc->defaultGroup = 2;
 
 /* 参数不完整时自动关闭单点登录，避免跳转到无法访问的地址。 */
 if(empty($config->oidc->baseURL) || empty($config->oidc->clientID) || empty($config->oidc->clientSecret)) $config->oidc->enabled = false;
