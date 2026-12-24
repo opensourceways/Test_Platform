@@ -17,7 +17,7 @@ if(!empty($executionType) && $executionType == 'kanban') $fields->merge('bug.kan
 $fields->autoLoad('product',   array('items' => 'product,module,assignedTo,story,execution,task,openedBuild,project,injection,identify,plan,case,' . (!empty($lang->bug->flowExtraFields) ? implode(',', $lang->bug->flowExtraFields) : ''), 'updateOrders' => true))
        ->autoLoad('branch',    'module,execution,project,story,task,assignedTo,plan')
        ->autoLoad('module',    'assignedTo,story')
-       ->autoLoad('project',   'project,execution,story,task,assignedTo,injection,identify,openedBuild')
+       ->autoLoad('project',   'project,execution,story,task,assignedTo,injection,identify,openedBuild,community')
        ->autoLoad('execution', 'project,execution,story,task,assignedTo')
        ->autoLoad('allUsers',  'assignedTo')
        ->autoLoad('region',    'lane');

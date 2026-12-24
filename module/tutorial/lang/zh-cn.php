@@ -53,13 +53,13 @@ $lang->tutorial->tasks->createAccount->targetPageName = '添加用户';
 $lang->tutorial->tasks->createAccount->desc           = "<p>在系统创建一个新的用户帐号：</p><ul><li data-target='nav'>打开 <span class='task-nav'>后台 <i class='icon icon-angle-right'></i> 人员管理 <i class='icon icon-angle-right'></i> 用户 <i class='icon icon-angle-right'></i> 添加用户</span> 页面；</li><li data-target='form'>在添加用户表单中填写新用户信息；</li><li data-target='submit'>保存用户信息。</li></ul>";
 
 $lang->tutorial->tasks->createProgram = new stdClass();
-$lang->tutorial->tasks->createProgram->title          = '创建项目集';
-$lang->tutorial->tasks->createProgram->targetPageName = '添加项目集';
-$lang->tutorial->tasks->createProgram->desc           = "<p>在系统创建一个新的项目集：</p><ul><li data-target='nav'>打开 <span class='task-nav'>项目集 <i class='icon icon-angle-right'></i> 项目集列表 <i class='icon icon-angle-right'></i> 添加项目集</span> 页面；</li><li data-target='form'>在添加项目集表单中填写项目集信息；</li><li data-target='submit'>保存项目集信息。</li></ul>";
+$lang->tutorial->tasks->createProgram->title          = '创建服务清单';
+$lang->tutorial->tasks->createProgram->targetPageName = '添加服务清单';
+$lang->tutorial->tasks->createProgram->desc           = "<p>在系统创建一个新的服务清单：</p><ul><li data-target='nav'>打开 <span class='task-nav'>服务清单 <i class='icon icon-angle-right'></i> 服务清单列表 <i class='icon icon-angle-right'></i> 添加服务清单</span> 页面；</li><li data-target='form'>在添加服务清单表单中填写服务清单信息；</li><li data-target='submit'>保存服务清单信息。</li></ul>";
 
 $lang->tutorial->tasks->createProduct = new stdClass();
-$lang->tutorial->tasks->createProduct->title          = '创建产品';
-$lang->tutorial->tasks->createProduct->targetPageName = '添加产品';
+$lang->tutorial->tasks->createProduct->title          = '创建服务清单';
+$lang->tutorial->tasks->createProduct->targetPageName = '添加服务清单';
 $lang->tutorial->tasks->createProduct->desc           = "<p>在系统创建一个新的{$lang->productCommon}：</p><ul><li data-target='nav'>打开 <span class='task-nav'>{$lang->productCommon} <i class='icon icon-angle-right'></i> {$lang->productCommon}列表 <i class='icon icon-angle-right'></i> 添加{$lang->productCommon}</span> 页面；</li><li data-target='form'>在添加{$lang->productCommon}表单中填写要创建的{$lang->productCommon}信息；</li><li data-target='submit'>保存{$lang->productCommon}信息。</li></ul>";
 
 $lang->tutorial->tasks->createStory = new stdClass();
@@ -127,51 +127,51 @@ $lang->tutorial->starter->createAccount->step6->name = '保存表单';
 $lang->tutorial->starter->createAccount->step6->desc = '保存后可以在人员列表中查看';
 
 $lang->tutorial->starter->createProgram = new stdClass();
-$lang->tutorial->starter->createProgram->title = '创建项目集';
+$lang->tutorial->starter->createProgram->title = '创建服务清单';
 
 $lang->tutorial->starter->createProgram->step1 = new stdClass();
-$lang->tutorial->starter->createProgram->step1->name = '点击项目集';
-$lang->tutorial->starter->createProgram->step1->desc = '您可以在这里维护管理项目集';
+$lang->tutorial->starter->createProgram->step1->name = '点击服务清单';
+$lang->tutorial->starter->createProgram->step1->desc = '您可以在这里维护管理服务清单';
 
 $lang->tutorial->starter->createProgram->step2 = new stdClass();
-$lang->tutorial->starter->createProgram->step2->name = '点击添加项目集';
-$lang->tutorial->starter->createProgram->step2->desc = '点击添加项目集';
+$lang->tutorial->starter->createProgram->step2->name = '点击添加服务清单';
+$lang->tutorial->starter->createProgram->step2->desc = '点击添加服务清单';
 
 $lang->tutorial->starter->createProgram->step3 = new stdClass();
 $lang->tutorial->starter->createProgram->step3->name = '填写表单';
 
 $lang->tutorial->starter->createProgram->step4 = new stdClass();
 $lang->tutorial->starter->createProgram->step4->name = '保存表单';
-$lang->tutorial->starter->createProgram->step4->desc = '保存后在项目视角和产品视角列表中均可查看';
+$lang->tutorial->starter->createProgram->step4->desc = '保存后在项目仓库视角和关联服务清单列表中均可查看';
 
 $lang->tutorial->starter->createProduct = new stdClass();
-$lang->tutorial->starter->createProduct->title = '创建产品';
+$lang->tutorial->starter->createProduct->title = '创建服务清单';
 
 $lang->tutorial->starter->createProduct->step1 = new stdClass();
-$lang->tutorial->starter->createProduct->step1->name = '点击产品';
-$lang->tutorial->starter->createProduct->step1->desc = '您可以在这里维护管理产品';
+$lang->tutorial->starter->createProduct->step1->name = '点击服务清单';
+$lang->tutorial->starter->createProduct->step1->desc = '您可以在这里维护管理服务清单';
 
 $lang->tutorial->starter->createProduct->step2 = new stdClass();
-$lang->tutorial->starter->createProduct->step2->name = '点击添加产品';
-$lang->tutorial->starter->createProduct->step2->desc = '您可以在这里添加产品';
+$lang->tutorial->starter->createProduct->step2->name = '点击添加服务清单';
+$lang->tutorial->starter->createProduct->step2->desc = '您可以在这里添加服务清单';
 
 $lang->tutorial->starter->createProduct->step3 = new stdClass();
 $lang->tutorial->starter->createProduct->step3->name = '填写表单';
 
 $lang->tutorial->starter->createProduct->step4 = new stdClass();
 $lang->tutorial->starter->createProduct->step4->name = '保存表单';
-$lang->tutorial->starter->createProduct->step4->desc = '保存后可以在产品列表中查看';
+$lang->tutorial->starter->createProduct->step4->desc = '保存后可以在服务清单列表中查看';
 
 $lang->tutorial->starter->createStory = new stdClass();
 $lang->tutorial->starter->createStory->title = '创建研发需求';
 
 $lang->tutorial->starter->createStory->step1 = new stdClass();
-$lang->tutorial->starter->createStory->step1->name = '点击产品';
-$lang->tutorial->starter->createStory->step1->desc = '您可以在这里维护管理产品';
+$lang->tutorial->starter->createStory->step1->name = '点击服务清单';
+$lang->tutorial->starter->createStory->step1->desc = '您可以在这里维护管理服务清单';
 
 $lang->tutorial->starter->createStory->step2 = new stdClass();
-$lang->tutorial->starter->createStory->step2->name = '点击产品名称';
-$lang->tutorial->starter->createStory->step2->desc = '点击进入产品，查看产品的详细信息。';
+$lang->tutorial->starter->createStory->step2->name = '点击服务清单名称';
+$lang->tutorial->starter->createStory->step2->desc = '点击进入服务清单，查看服务清单的详细信息。';
 
 $lang->tutorial->starter->createStory->step3 = new stdClass();
 $lang->tutorial->starter->createStory->step3->name = '点击提研发需求';
@@ -182,7 +182,7 @@ $lang->tutorial->starter->createStory->step4->name = '填写表单';
 
 $lang->tutorial->starter->createStory->step5 = new stdClass();
 $lang->tutorial->starter->createStory->step5->name = '保存表单';
-$lang->tutorial->starter->createStory->step5->desc = '保存后可以在产品需求列表中查看';
+$lang->tutorial->starter->createStory->step5->desc = '保存后可以在服务清单需求列表中查看';
 
 $lang->tutorial->starter->createProject = new stdClass();
 $lang->tutorial->starter->createProject->title = '创建项目';
@@ -1303,32 +1303,32 @@ $lang->tutorial->accountManage->privManage->step10->name = '保存表单';
 $lang->tutorial->accountManage->privManage->step10->desc = '保存后该分组的人员拥有分配到的权限';
 
 $lang->tutorial->productManage = new stdClass();
-$lang->tutorial->productManage->title = '产品管理教程';
+$lang->tutorial->productManage->title = '服务清单管理教程';
 
 $lang->tutorial->productManage->addProduct = new stdClass();
-$lang->tutorial->productManage->addProduct->title = '产品维护';
+$lang->tutorial->productManage->addProduct->title = '服务清单维护';
 
 $lang->tutorial->productManage->addProduct->step1 = new stdClass();
-$lang->tutorial->productManage->addProduct->step1->name = '点击添加产品';
-$lang->tutorial->productManage->addProduct->step1->desc = '点击添加产品';
+$lang->tutorial->productManage->addProduct->step1->name = '点击添加服务清单';
+$lang->tutorial->productManage->addProduct->step1->desc = '点击添加服务清单';
 
 $lang->tutorial->productManage->addProduct->step2 = new stdClass();
 $lang->tutorial->productManage->addProduct->step2->name = '填写表单';
 
 $lang->tutorial->productManage->addProduct->step3 = new stdClass();
 $lang->tutorial->productManage->addProduct->step3->name = '保存表单';
-$lang->tutorial->productManage->addProduct->step3->desc = '保存后可以在产品列表中查看';
+$lang->tutorial->productManage->addProduct->step3->desc = '保存后可以在服务清单列表中查看';
 
 $lang->tutorial->productManage->moduleManage = new stdClass();
-$lang->tutorial->productManage->moduleManage->title = '产品模块维护';
+$lang->tutorial->productManage->moduleManage->title = '服务清单模块维护';
 
 $lang->tutorial->productManage->moduleManage->step1 = new stdClass();
-$lang->tutorial->productManage->moduleManage->step1->name = '点击产品名称';
-$lang->tutorial->productManage->moduleManage->step1->desc = '点击进入产品，查看产品的详细信息.';
+$lang->tutorial->productManage->moduleManage->step1->name = '点击服务清单名称';
+$lang->tutorial->productManage->moduleManage->step1->desc = '点击进入服务清单，查看服务清单的详细信息.';
 
 $lang->tutorial->productManage->moduleManage->step2 = new stdClass();
 $lang->tutorial->productManage->moduleManage->step2->name = '点击模块设置';
-$lang->tutorial->productManage->moduleManage->step2->desc = '点击去维护产品的模块';
+$lang->tutorial->productManage->moduleManage->step2->desc = '点击去维护服务清单的模块';
 
 $lang->tutorial->productManage->moduleManage->step3 = new stdClass();
 $lang->tutorial->productManage->moduleManage->step3->name = '填写表单';
@@ -1342,7 +1342,7 @@ $lang->tutorial->productManage->storyManage->title = '需求管理';
 
 $lang->tutorial->productManage->storyManage->step1 = new stdClass();
 $lang->tutorial->productManage->storyManage->step1->name = '点击业务需求';
-$lang->tutorial->productManage->storyManage->step1->desc = '您可以在这里管理产品的业务需求';
+$lang->tutorial->productManage->storyManage->step1->desc = '您可以在这里管理服务清单的业务需求';
 
 $lang->tutorial->productManage->storyManage->step2 = new stdClass();
 $lang->tutorial->productManage->storyManage->step2->name = '点击提业务需求';
@@ -1408,11 +1408,11 @@ $lang->tutorial->productManage->planManage->title = '计划管理';
 
 $lang->tutorial->productManage->planManage->step1 = new stdClass();
 $lang->tutorial->productManage->planManage->step1->name = '点击计划';
-$lang->tutorial->productManage->planManage->step1->desc = '您可以在这里维护管理产品计划';
+$lang->tutorial->productManage->planManage->step1->desc = '您可以在这里维护管理服务清单计划';
 
 $lang->tutorial->productManage->planManage->step2 = new stdClass();
 $lang->tutorial->productManage->planManage->step2->name = '点击创建计划';
-$lang->tutorial->productManage->planManage->step2->desc = '点击为产品创建计划';
+$lang->tutorial->productManage->planManage->step2->desc = '点击为服务清单创建计划';
 
 $lang->tutorial->productManage->planManage->step3 = new stdClass();
 $lang->tutorial->productManage->planManage->step3->name = '填写表单';
@@ -1456,11 +1456,11 @@ $lang->tutorial->productManage->releaseManage->title = '发布管理';
 
 $lang->tutorial->productManage->releaseManage->step1 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step1->name = '点击发布';
-$lang->tutorial->productManage->releaseManage->step1->desc = '您可以在这里维护管理产品的发布信息';
+$lang->tutorial->productManage->releaseManage->step1->desc = '您可以在这里维护管理服务清单的发布信息';
 
 $lang->tutorial->productManage->releaseManage->step2 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step2->name = '点击创建发布';
-$lang->tutorial->productManage->releaseManage->step2->desc = '点击为产品创建发布';
+$lang->tutorial->productManage->releaseManage->step2->desc = '点击为服务清单创建发布';
 
 $lang->tutorial->productManage->releaseManage->step3 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step3->name = '填写表单';
@@ -1527,11 +1527,11 @@ $lang->tutorial->productManage->releaseManage->step19->desc = '保存后，需�
 
 $lang->tutorial->productManage->releaseManage->step20 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step20->name = '点击管理应用';
-$lang->tutorial->productManage->releaseManage->step20->desc = '您可以在这里维护管理产品的应用信息';
+$lang->tutorial->productManage->releaseManage->step20->desc = '您可以在这里维护管理服务清单的应用信息';
 
 $lang->tutorial->productManage->releaseManage->step21 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step21->name = '点击创建应用';
-$lang->tutorial->productManage->releaseManage->step21->desc = '点击为产品创建应用';
+$lang->tutorial->productManage->releaseManage->step21->desc = '点击为服务清单创建应用';
 
 $lang->tutorial->productManage->releaseManage->step22 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step22->name = '填写表单';
@@ -1542,36 +1542,36 @@ $lang->tutorial->productManage->releaseManage->step23->desc = '保存后，在�
 
 $lang->tutorial->productManage->releaseManage->step24 = new stdClass();
 $lang->tutorial->productManage->releaseManage->step24->name = '点击返回';
-$lang->tutorial->productManage->releaseManage->step24->desc = '您可以在这里维护管理产品的发布信息';
+$lang->tutorial->productManage->releaseManage->step24->desc = '您可以在这里维护管理服务清单的发布信息';
 
 $lang->tutorial->productManage->lineManage = new stdClass();
-$lang->tutorial->productManage->lineManage->title = '产品线管理';
+$lang->tutorial->productManage->lineManage->title = '服务清单分组管理';
 
 $lang->tutorial->productManage->lineManage->step1 = new stdClass();
-$lang->tutorial->productManage->lineManage->step1->name = '点击产品';
-$lang->tutorial->productManage->lineManage->step1->desc = '您可以在这里对产品进行维护管理';
+$lang->tutorial->productManage->lineManage->step1->name = '点击服务清单';
+$lang->tutorial->productManage->lineManage->step1->desc = '您可以在这里对服务清单进行维护管理';
 
 $lang->tutorial->productManage->lineManage->step2 = new stdClass();
-$lang->tutorial->productManage->lineManage->step2->name = '点击产品线按钮';
-$lang->tutorial->productManage->lineManage->step2->desc = '点击维护产品线';
+$lang->tutorial->productManage->lineManage->step2->name = '点击服务清单分组按钮';
+$lang->tutorial->productManage->lineManage->step2->desc = '点击维护服务清单分组';
 
 $lang->tutorial->productManage->lineManage->step3 = new stdClass();
 $lang->tutorial->productManage->lineManage->step3->name = '填写表单';
 
 $lang->tutorial->productManage->lineManage->step4 = new stdClass();
 $lang->tutorial->productManage->lineManage->step4->name = '保存表单';
-$lang->tutorial->productManage->lineManage->step4->desc = '保存后在维护产品时可以选择对应的产品线';
+$lang->tutorial->productManage->lineManage->step4->desc = '保存后在维护服务清单时可以选择对应的服务清单分组';
 
 $lang->tutorial->productManage->branchManage = new stdClass();
 $lang->tutorial->productManage->branchManage->title = '多分支/平台管理';
 
 $lang->tutorial->productManage->branchManage->step1 = new stdClass();
-$lang->tutorial->productManage->branchManage->step1->name = '点击产品';
-$lang->tutorial->productManage->branchManage->step1->desc = '您可以在这里对产品进行维护管理';
+$lang->tutorial->productManage->branchManage->step1->name = '点击服务清单';
+$lang->tutorial->productManage->branchManage->step1->desc = '您可以在这里对服务清单进行维护管理';
 
 $lang->tutorial->productManage->branchManage->step2 = new stdClass();
-$lang->tutorial->productManage->branchManage->step2->name = '点击添加产品';
-$lang->tutorial->productManage->branchManage->step2->desc = '点击添加产品';
+$lang->tutorial->productManage->branchManage->step2->name = '点击添加服务清单';
+$lang->tutorial->productManage->branchManage->step2->desc = '点击添加服务清单';
 
 $lang->tutorial->productManage->branchManage->step3 = new stdClass();
 $lang->tutorial->productManage->branchManage->step3->name = '填写表单';
@@ -1581,15 +1581,15 @@ $lang->tutorial->productManage->branchManage->step4->name = '保存表单';
 
 $lang->tutorial->productManage->branchManage->step5 = new stdClass();
 $lang->tutorial->productManage->branchManage->step5->name = '点击设置';
-$lang->tutorial->productManage->branchManage->step5->desc = '点击维护产品的信息';
+$lang->tutorial->productManage->branchManage->step5->desc = '点击维护服务清单的信息';
 
 $lang->tutorial->productManage->branchManage->step6 = new stdClass();
 $lang->tutorial->productManage->branchManage->step6->name = '点击分支';
-$lang->tutorial->productManage->branchManage->step6->desc = '点击维护产品分支';
+$lang->tutorial->productManage->branchManage->step6->desc = '点击维护服务清单分支';
 
 $lang->tutorial->productManage->branchManage->step7 = new stdClass();
 $lang->tutorial->productManage->branchManage->step7->name = '点击新建分支';
-$lang->tutorial->productManage->branchManage->step7->desc = '点击为产品添加新的分支';
+$lang->tutorial->productManage->branchManage->step7->desc = '点击为服务清单添加新的分支';
 
 $lang->tutorial->productManage->branchManage->step8 = new stdClass();
 $lang->tutorial->productManage->branchManage->step8->name = '填写表单';
@@ -1613,7 +1613,7 @@ $lang->tutorial->productManage->branchManage->step13->desc = '保存后分支下
 
 $lang->tutorial->productManage->branchManage->step14 = new stdClass();
 $lang->tutorial->productManage->branchManage->step14->name = '点击研发需求';
-$lang->tutorial->productManage->branchManage->step14->desc = '您可以在这里管理产品的研发需求';
+$lang->tutorial->productManage->branchManage->step14->desc = '您可以在这里管理服务清单的研发需求';
 
 $lang->tutorial->productManage->branchManage->step15 = new stdClass();
 $lang->tutorial->productManage->branchManage->step15->name = '点击提研发需求';
@@ -1624,36 +1624,36 @@ $lang->tutorial->productManage->branchManage->step16->name = '填写表单';
 
 $lang->tutorial->productManage->branchManage->step17 = new stdClass();
 $lang->tutorial->productManage->branchManage->step17->name = '保存表单';
-$lang->tutorial->productManage->branchManage->step17->desc = '保存后每个分支会建立一个需求，需求间互为孪生关系。孪生需求间除产品、分支、模块、计划、阶段字段外均保持同步，在需求详情页可以解除孪生关系。';
+$lang->tutorial->productManage->branchManage->step17->desc = '保存后每个分支会建立一个需求，需求间互为孪生关系。孪生需求间除服务清单、分支、模块、计划、阶段字段外均保持同步，在需求详情页可以解除孪生关系。';
 
 $lang->tutorial->programManage = new stdClass();
-$lang->tutorial->programManage->title = '项目集管理教程';
+$lang->tutorial->programManage->title = '服务清单管理教程';
 
 $lang->tutorial->programManage->addProgram = new stdClass();
-$lang->tutorial->programManage->addProgram->title = '项目集维护';
+$lang->tutorial->programManage->addProgram->title = '服务清单维护';
 
 $lang->tutorial->programManage->addProgram->step1 = new stdClass();
-$lang->tutorial->programManage->addProgram->step1->name = '点击项目集';
-$lang->tutorial->programManage->addProgram->step1->desc = '您可以在这里维护管理项目集';
+$lang->tutorial->programManage->addProgram->step1->name = '点击服务清单';
+$lang->tutorial->programManage->addProgram->step1->desc = '您可以在这里维护管理服务清单';
 
 $lang->tutorial->programManage->addProgram->step2 = new stdClass();
-$lang->tutorial->programManage->addProgram->step2->name = '点击添加项目集';
-$lang->tutorial->programManage->addProgram->step2->desc = '点击添加项目集';
+$lang->tutorial->programManage->addProgram->step2->name = '点击添加服务清单';
+$lang->tutorial->programManage->addProgram->step2->desc = '点击添加服务清单';
 
 $lang->tutorial->programManage->addProgram->step3 = new stdClass();
 $lang->tutorial->programManage->addProgram->step3->name = '填写表单';
 
 $lang->tutorial->programManage->addProgram->step4 = new stdClass();
 $lang->tutorial->programManage->addProgram->step4->name = '保存表单';
-$lang->tutorial->programManage->addProgram->step4->desc = '保存后在项目视角和产品视角列表中均可查看';
+$lang->tutorial->programManage->addProgram->step4->desc = '保存后在项目仓库视角和关联服务清单列表中均可查看';
 
 $lang->tutorial->programManage->addProgram->step5 = new stdClass();
 $lang->tutorial->programManage->addProgram->step5->name = '点击添加项目';
-$lang->tutorial->programManage->addProgram->step5->desc = '点击维护项目集下的项目';
+$lang->tutorial->programManage->addProgram->step5->desc = '点击维护服务清单下的项目';
 
 $lang->tutorial->programManage->addProgram->step6 = new stdClass();
 $lang->tutorial->programManage->addProgram->step6->name = '点击Scrum';
-$lang->tutorial->programManage->addProgram->step6->desc = '可以在这里为该项目集添加项目';
+$lang->tutorial->programManage->addProgram->step6->desc = '可以在这里为该服务清单添加项目';
 
 $lang->tutorial->programManage->addProgram->step7 = new stdClass();
 $lang->tutorial->programManage->addProgram->step7->name = '填写表单';
@@ -1663,37 +1663,37 @@ $lang->tutorial->programManage->addProgram->step8->name = '保存表单';
 $lang->tutorial->programManage->addProgram->step8->desc = '保存后可以在项目视角列表中查看';
 
 $lang->tutorial->programManage->addProgram->step9 = new stdClass();
-$lang->tutorial->programManage->addProgram->step9->name = '点击产品视角';
-$lang->tutorial->programManage->addProgram->step9->desc = '在这里您可以查看维护项目集和产品的关系';
+$lang->tutorial->programManage->addProgram->step9->name = '点击关联服务清单';
+$lang->tutorial->programManage->addProgram->step9->desc = '在这里您可以查看维护服务清单和服务清单的关系';
 
 $lang->tutorial->programManage->addProgram->step10 = new stdClass();
 $lang->tutorial->programManage->addProgram->step10->name = '点击展开';
 
 $lang->tutorial->programManage->addProgram->step11 = new stdClass();
-$lang->tutorial->programManage->addProgram->step11->name = '点击添加产品';
-$lang->tutorial->programManage->addProgram->step11->desc = '点击维护项目集下的产品';
+$lang->tutorial->programManage->addProgram->step11->name = '点击添加服务清单';
+$lang->tutorial->programManage->addProgram->step11->desc = '点击维护服务清单下的服务清单';
 
 $lang->tutorial->programManage->addProgram->step12 = new stdClass();
 $lang->tutorial->programManage->addProgram->step12->name = '填写表单';
 
 $lang->tutorial->programManage->addProgram->step13 = new stdClass();
 $lang->tutorial->programManage->addProgram->step13->name = '保存表单';
-$lang->tutorial->programManage->addProgram->step13->desc = '保存后在产品视角列表查看';
+$lang->tutorial->programManage->addProgram->step13->desc = '保存后在关联服务清单列表查看';
 
 $lang->tutorial->programManage->whitelistManage = new stdClass();
 $lang->tutorial->programManage->whitelistManage->title = '维护白名单';
 
 $lang->tutorial->programManage->whitelistManage->step1 = new stdClass();
-$lang->tutorial->programManage->whitelistManage->step1->name = '点击项目集名称';
-$lang->tutorial->programManage->whitelistManage->step1->desc = '点击进入项目集，查看项目集的详细信息.';
+$lang->tutorial->programManage->whitelistManage->step1->name = '点击服务清单名称';
+$lang->tutorial->programManage->whitelistManage->step1->desc = '点击进入服务清单，查看服务清单的详细信息.';
 
 $lang->tutorial->programManage->whitelistManage->step2 = new stdClass();
 $lang->tutorial->programManage->whitelistManage->step2->name = '点击人员';
-$lang->tutorial->programManage->whitelistManage->step2->desc = '点击查看项目集投入人员、可访问人员及白名单信息';
+$lang->tutorial->programManage->whitelistManage->step2->desc = '点击查看服务清单投入人员、可访问人员及白名单信息';
 
 $lang->tutorial->programManage->whitelistManage->step3 = new stdClass();
 $lang->tutorial->programManage->whitelistManage->step3->name = '点击白名单';
-$lang->tutorial->programManage->whitelistManage->step3->desc = '点击管理项目集白名单';
+$lang->tutorial->programManage->whitelistManage->step3->desc = '点击管理服务清单白名单';
 
 $lang->tutorial->programManage->whitelistManage->step4 = new stdClass();
 $lang->tutorial->programManage->whitelistManage->step4->name = '点击添加白名单';
@@ -1704,25 +1704,25 @@ $lang->tutorial->programManage->whitelistManage->step5->name = '填写表单';
 
 $lang->tutorial->programManage->whitelistManage->step6 = new stdClass();
 $lang->tutorial->programManage->whitelistManage->step6->name = '保存表单';
-$lang->tutorial->programManage->whitelistManage->step6->desc = '保存后白名单人员可以查看项目集';
+$lang->tutorial->programManage->whitelistManage->step6->desc = '保存后白名单人员可以查看服务清单';
 
 $lang->tutorial->programManage->addStakeholder = new stdClass();
 $lang->tutorial->programManage->addStakeholder->title = '创建干系人';
 
 $lang->tutorial->programManage->addStakeholder->step1 = new stdClass();
 $lang->tutorial->programManage->addStakeholder->step1->name = '点击干系人';
-$lang->tutorial->programManage->addStakeholder->step1->desc = '点击管理项目集的干系人';
+$lang->tutorial->programManage->addStakeholder->step1->desc = '点击管理服务清单的干系人';
 
 $lang->tutorial->programManage->addStakeholder->step2 = new stdClass();
 $lang->tutorial->programManage->addStakeholder->step2->name = '点击添加干系人';
-$lang->tutorial->programManage->addStakeholder->step2->desc = '点击添加项目集内外部干系人';
+$lang->tutorial->programManage->addStakeholder->step2->desc = '点击添加服务清单内外部干系人';
 
 $lang->tutorial->programManage->addStakeholder->step3 = new stdClass();
 $lang->tutorial->programManage->addStakeholder->step3->name = '填写表单';
 
 $lang->tutorial->programManage->addStakeholder->step4 = new stdClass();
 $lang->tutorial->programManage->addStakeholder->step4->name = '保存表单';
-$lang->tutorial->programManage->addStakeholder->step4->desc = '保存后干系人可以查看项目集';
+$lang->tutorial->programManage->addStakeholder->step4->desc = '保存后干系人可以查看服务清单';
 
 $lang->tutorial->feedbackManage = new stdClass();
 $lang->tutorial->feedbackManage->title = '反馈管理教程';
@@ -1736,7 +1736,7 @@ $lang->tutorial->feedbackManage->feedback->step1->desc = '您在这里可以添�
 
 $lang->tutorial->feedbackManage->feedback->step2 = new stdClass();
 $lang->tutorial->feedbackManage->feedback->step2->name = '点击创建反馈';
-$lang->tutorial->feedbackManage->feedback->step2->desc = '点击给某产品提反馈';
+$lang->tutorial->feedbackManage->feedback->step2->desc = '点击给某服务清单提反馈';
 
 $lang->tutorial->feedbackManage->feedback->step3 = new stdClass();
 $lang->tutorial->feedbackManage->feedback->step3->name = '填写表单';
@@ -1782,11 +1782,11 @@ $lang->tutorial->docManage->title = '文档管理教程';
 
 $lang->tutorial->docManage->step1 = new stdClass();
 $lang->tutorial->docManage->step1->name = '点击文档';
-$lang->tutorial->docManage->step1->desc = '您在这里可以对产品、项目、团队和个人的文档进行管理';
+$lang->tutorial->docManage->step1->desc = '您在这里可以对服务清单、项目、团队和个人的文档进行管理';
 
 $lang->tutorial->docManage->step2 = new stdClass();
 $lang->tutorial->docManage->step2->name = '点击空间';
-$lang->tutorial->docManage->step2->desc = '产品空间管理各产品下的文档，项目空间管理各项目下的文档，团队空间管理组织团队文档，接口空间专门管理接口文档，请点击团队空间进入。';
+$lang->tutorial->docManage->step2->desc = '服务清单空间管理各服务清单下的文档，项目空间管理各项目下的文档，团队空间管理组织团队文档，接口空间专门管理接口文档，请点击团队空间进入。';
 
 $lang->tutorial->docManage->step3 = new stdClass();
 $lang->tutorial->docManage->step3->name = '点击更多';

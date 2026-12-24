@@ -308,7 +308,7 @@ $lang->testcase->errorFileNotEmpty     = '上传文件不能为空';
 $lang->testcase->errorXmindUpload      = '上传失败';
 $lang->testcase->errorFileFormat       = '文件格式错误';
 $lang->testcase->moduleSelector        = '模块选择';
-$lang->testcase->errorImportBadProduct = '产品不存在，导入错误';
+$lang->testcase->errorImportBadProduct = '服务清单不存在，导入错误';
 $lang->testcase->errorSceneNotExist    = '场景[%d]不存在';
 $lang->testcase->errorMindConfig       = "%s特征字符串只能是1-10个字母";
 
@@ -347,7 +347,7 @@ $lang->testcase->createScene      = "建场景";
 $lang->testcase->changeScene      = "拖动改变所属场景";
 $lang->testcase->batchChangeScene = "批量改变所属场景";
 $lang->testcase->updateOrder      = "拖动排序";
-$lang->testcase->differentProduct = "所属产品不同";
+$lang->testcase->differentProduct = "所属服务清单不同";
 
 $lang->testcase->newScene           = "建场景";
 $lang->testcase->sceneTitle         = '场景名称';
@@ -384,7 +384,7 @@ $lang->testcase->dragModalChangeOrder = '调整排序';
 $lang->testcase->confirmBatchDeleteSceneCase = '您确认要批量删除这些场景或测试用例吗？';
 
 $lang->scene = new stdclass();
-$lang->scene->product = '所属产品';
+$lang->scene->product = '所属服务清单';
 $lang->scene->branch  = '所属分支';
 $lang->scene->module  = '所属模块';
 $lang->scene->parent  = '父场景';

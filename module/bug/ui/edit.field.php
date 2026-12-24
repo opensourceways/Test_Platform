@@ -195,6 +195,19 @@ $fields->field('project')
     ->items(data('projects'))
     ->value(data('bug.project'));
 
+/* 开源社区：初始选项按当前项目仓库加载，项目仓库变更时由 JS 通过 ajax 刷新。 */
+$communityProjectID = (int)data('bug.project');
+$communityItems     = $communityProjectID ? $app->control->loadModel('community')->getPairsByProject($communityProjectID) : array();
+
+$fields->field('community')
+    ->position('basic')
+    ->group(!empty(data('project.multiple')) ? $lang->bug->legendPRJExecStoryTask : $lang->bug->legendExecStoryTask)
+    ->label($lang->bug->community)
+    ->control('picker')
+    ->items($communityItems)
+    ->value(data('bug.community') ? (int)data('bug.community') : 0);
+$fields->moveAfter('community', 'project');
+
 $fields->field('execution')
     ->position('basic')
     ->group(!empty(data('project.multiple')) ? $lang->bug->legendPRJExecStoryTask : $lang->bug->legendExecStoryTask)

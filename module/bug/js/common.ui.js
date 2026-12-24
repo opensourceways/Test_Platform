@@ -83,6 +83,48 @@ function changeProject(event)
         loadExecutions(productID, projectID);
         loadAssignedTo(productID, projectID);
     }
+
+    /* 项目仓库变更后联动刷新开源社区选项。 Refresh community options with the project. */
+    loadCommunity(projectID);
+}
+
+/**
+ * 按项目仓库联动加载开源社区。
+ * Load community options of the selected project.
+ *
+ * @param  int|string projectID
+ * @access public
+ * @return void
+ */
+function loadCommunity(projectID)
+{
+    projectID = projectID ? parseInt(projectID, 10) : 0;
+
+    const $communityPicker = $('[name="community"]').zui('picker');
+    if(!$communityPicker) return;
+
+    if(!projectID)
+    {
+        $communityPicker.render({items: []});
+        $communityPicker.$.setValue(0);
+        return;
+    }
+
+    const link = $.createLink('community', 'ajaxGetByProject', 'projectID=' + projectID);
+    $.getJSON(link, function(data)
+    {
+        const items       = [];
+        const oldValue    = parseInt($communityPicker.$.getValue(), 10);
+        let   hasOldValue = false;
+        for(const id in data)
+        {
+            const value = parseInt(id, 10);
+            items.push({value: value, text: data[id]});
+            if(oldValue === value) hasOldValue = true;
+        }
+        $communityPicker.render({items: items});
+        $communityPicker.$.setValue(hasOldValue ? oldValue : 0);
+    });
 }
 
 function changeExecution(event)

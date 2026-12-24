@@ -314,7 +314,7 @@ $lang->repo->error->projectUnique     = $lang->repo->serviceProject . '已经有
 $lang->repo->error->repoNameInvalid   = '名称必须以字母或 _ 开头，只包含字母数字，连接符，下划线和点。';
 $lang->repo->error->createdFail       = '创建失败';
 $lang->repo->error->branchNameTooLong = '分支名称不能超过30个字符';
-$lang->repo->error->noProduct         = '在开始导入代码库之前，请先关联产品。';
+$lang->repo->error->noProduct         = '在开始导入代码库之前，请先关联服务清单。';
 $lang->repo->error->emptyVersion      = '版本不能为空';
 $lang->repo->error->versionError      = '版本格式错误！';
 
@@ -427,7 +427,7 @@ $lang->repo->featureBar['review']['unclosed']     = '未关闭';
 $lang->repo->browseSystem = '应用列表';
 
 $lang->repo->system = new stdclass();
-$lang->repo->system->product       = '所属产品';
+$lang->repo->system->product       = '所属服务清单';
 $lang->repo->system->name          = '应用名称';
 $lang->repo->system->latestRelease = '最新版本';
 $lang->repo->system->deployStatus  = '最新版本状态';
@@ -456,7 +456,7 @@ $lang->repo->default             = '默认';
 $lang->repo->defaultBranch       = '默认分支';
 $lang->repo->committerTip        = '提交人具有代码库的写入权限';
 $lang->repo->commitDetail        = '%s 提交时间：%s，提交人：%s';
-$lang->repo->hasNoProduct        = '当前项目或者执行没有关联产品';
+$lang->repo->hasNoProduct        = '当前项目或者执行没有关联服务清单';
 $lang->repo->failCreateWebhook   = '创建Webhook失败';
 
 $lang->repo->browseWebhooks     = 'Webhook列表';

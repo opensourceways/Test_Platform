@@ -31,8 +31,8 @@ $lang->project->export              = '导出';
 $lang->project->addProduct          = "新建{$lang->productCommon}";
 $lang->project->manageGroupMember   = '维护分组用户';
 $lang->project->moduleSetting       = '列表设置';
-$lang->project->moduleOpen          = '显示项目集名';
-$lang->project->moduleOpenAction    = '显示项目集名设置';
+$lang->project->moduleOpen          = '显示服务清单名';
+$lang->project->moduleOpenAction    = '显示服务清单名设置';
 $lang->project->dynamic             = '动态';
 $lang->project->execution           = '执行列表';
 $lang->project->bug                 = 'Bug列表';
@@ -55,12 +55,12 @@ $lang->project->errorSamePlans      = "{$lang->projectCommon}不能关联多个�
 $lang->project->errorNoProducts     = "最少关联一个{$lang->productCommon}";
 $lang->project->copyNoProject       = "没有可用的{$lang->projectCommon}来复制";
 $lang->project->searchByName        = "输入{$lang->projectCommon}名称进行检索";
-$lang->project->emptyProgram        = "无项目集归属{$lang->projectCommon}";
+$lang->project->emptyProgram        = "无服务清单归属{$lang->projectCommon}";
 $lang->project->deleted             = '已删除';
 $lang->project->linkedProducts      = "已关联{$lang->productCommon}";
 $lang->project->unlinkedProducts    = '未关联';
 $lang->project->testreport          = '测试报告列表';
-$lang->project->selectProgram       = '项目集筛选';
+$lang->project->selectProgram       = '服务清单筛选';
 $lang->project->teamMember          = '团队成员';
 $lang->project->unlinkMember        = '移除成员';
 $lang->project->unlinkMemberAction  = '移除团队成员';
@@ -102,7 +102,7 @@ $lang->project->executionView       = "{$lang->execution->common}视图";
 
 $lang->project->manDay          = '人天';
 $lang->project->day             = '天';
-$lang->project->newProduct      = '新产品';
+$lang->project->newProduct      = '新服务清单';
 $lang->project->associatePlan   = '关联计划';
 $lang->project->tenThousandYuan = '万元';
 $lang->project->planDate        = '计划日期';
@@ -142,7 +142,7 @@ $lang->project->latestVersion      = '最新计划';
 $lang->project->allVersions        = '所有版本';
 $lang->project->diffVersion        = '对比';
 $lang->project->saveVersion        = '保存为新版本';
-$lang->project->program            = '项目集';
+$lang->project->program            = '服务清单';
 $lang->project->parentVersion      = '父版本';
 $lang->project->planDuration       = '计划周期天数';
 $lang->project->realDuration       = '实际周期天数';
@@ -198,7 +198,7 @@ $lang->project->leftTasks          = '剩余任务';
 $lang->project->leftBugs           = '剩余Bug';
 $lang->project->leftHours          = '剩余工时';
 $lang->project->children           = "子{$lang->projectCommon}";
-$lang->project->parent             = '所属项目集';
+$lang->project->parent             = '所属服务清单';
 $lang->project->allStories         = '总需求';
 $lang->project->doneStories        = '已完成';
 $lang->project->doneProjects       = '已结束';
@@ -261,12 +261,12 @@ $lang->project->doingProjects   = "进行中的{$lang->projectCommon}";
 $lang->project->doingExecutions = '进行中的执行(最近1个)';
 $lang->project->closedProjects  = "已关闭的{$lang->projectCommon}(最近2个)";
 $lang->project->closedProject   = "已关闭的{$lang->projectCommon}";
-$lang->project->noProgram       = "无项目集归属{$lang->projectCommon}";
+$lang->project->noProgram       = "无服务清单归属{$lang->projectCommon}";
 
 $lang->project->laneColorList = array('#32C5FF', '#006AF1', '#9D28B2', '#FF8F26', '#FFC20E', '#00A78E', '#7FBB00', '#424BAC', '#C0E9FF', '#EC2761');
 
-$lang->project->changeProgram          = '%s > 修改项目集';
-$lang->project->changeProgramTip       = "修改项目集后，该{$lang->projectCommon}关联{$lang->productCommon}的项目集也会被修改，请确认是否修改。";
+$lang->project->changeProgram          = '%s > 修改服务清单';
+$lang->project->changeProgramTip       = "修改服务清单后，该{$lang->projectCommon}关联{$lang->productCommon}的服务清单也会被修改，请确认是否修改。";
 $lang->project->linkedProjectsTip      = "关联的{$lang->projectCommon}如下";
 $lang->project->multiLinkedProductsTip = "该{$lang->projectCommon}关联的如下{$lang->productCommon}还关联了其他{$lang->projectCommon}，请取消关联后再操作";
 $lang->project->noticeDivsion          = "当前{$lang->projectCommon}为单套阶段，点击[开启]可以变为多套阶段，每套阶段只关联一个{$lang->productCommon}。";
@@ -276,7 +276,7 @@ $lang->project->unlinkExecutionMember  = "该用户参与了%s%s%s个{$lang->exe
 $lang->project->unlinkExecutionMembers = "移除的团队成员还参与了{$lang->projectCommon}下的执行，是否同步从执行团队中移除？";
 $lang->project->productTip             = "点击新建{$lang->productCommon}后，{$lang->projectCommon}将不会关联已选中的{$lang->productCommon}。";
 $lang->project->noDevStage             = "该{$lang->projectCommon}下没有研发类型的阶段，或者您没有权限访问，暂时不支持创建构建。";
-$lang->project->budgetOverrun          = "{$lang->projectCommon}的预算超出了项目集的剩余预算：%s。";
+$lang->project->budgetOverrun          = "{$lang->projectCommon}的预算超出了服务清单的剩余预算：%s。";
 $lang->project->disabledInputTip       = '请先取消%s';
 $lang->project->linkRepoFailed         = '关联代码库失败';
 $lang->project->unLinkProductTip       = "您确认要取消与%s的关联关系吗？（不影响已关联的需求）";
@@ -395,18 +395,18 @@ $lang->project->acls['open']    = '公开';
 
 $lang->project->shortAclList['open']    = '公开';
 $lang->project->shortAclList['private'] = '私有';
-$lang->project->shortAclList['program'] = '项目集内公开';
+$lang->project->shortAclList['program'] = '服务清单内公开';
 
 $lang->project->subAclList['open']    = "公开 (有{$lang->projectCommon}视图权限即可访问)";
 $lang->project->subAclList['private'] = "私有 (只有{$lang->projectCommon}负责人、团队成员和干系人可访问)";
-$lang->project->subAclList['program'] = "项目集内公开（所有上级项目集负责人和干系人、{$lang->projectCommon}负责人、团队成员和干系人可访问）";
+$lang->project->subAclList['program'] = "服务清单内公开（所有上级服务清单负责人和干系人、{$lang->projectCommon}负责人、团队成员和干系人可访问）";
 
 $lang->project->kanbanAclList['open']    = "公开 (有{$lang->projectCommon}视图权限即可访问)";
 $lang->project->kanbanAclList['private'] = "私有 (只有{$lang->projectCommon}负责人、团队成员可访问)";
 
 $lang->project->kanbanSubAclList['open']    = "公开 (有{$lang->projectCommon}视图权限即可访问)";
 $lang->project->kanbanSubAclList['private'] = "私有 (只有{$lang->projectCommon}负责人、团队成员可访问)";
-$lang->project->kanbanSubAclList['program'] = "项目集内公开（所有上级项目集负责人和干系人、{$lang->projectCommon}负责人、团队成员可访问）";
+$lang->project->kanbanSubAclList['program'] = "服务清单内公开（所有上级服务清单负责人和干系人、{$lang->projectCommon}负责人、团队成员可访问）";
 
 if($config->systemMode == 'light')
 {
@@ -465,8 +465,8 @@ $lang->project->notAllowRemoveProducts = "该{$lang->productCommon}中的需求�
 $lang->project->ge                     = "『%s』应当不小于实际开始时间『%s』。";
 
 $lang->project->programTitle['0']    = '不显示';
-$lang->project->programTitle['base'] = '只显示一级项目集';
-$lang->project->programTitle['end']  = '只显示最后一级项目集';
+$lang->project->programTitle['base'] = '只显示一级服务清单';
+$lang->project->programTitle['end']  = '只显示最后一级服务清单';
 
 $lang->project->accessDenied            = "您无权访问该{$lang->projectCommon}！";
 $lang->project->chooseProgramType       = "选择{$lang->projectCommon}管理方式";
@@ -477,14 +477,14 @@ $lang->project->confirmDisableStoryType = "取消后会将{$lang->projectCommon}
 $lang->project->cannotChangeToCat       = "该{$lang->projectCommon}已经有实际的内容，无法修改为父{$lang->projectCommon}";
 $lang->project->cannotCancelCat         = "该{$lang->projectCommon}下已经有子{$lang->projectCommon}，无法取消父{$lang->projectCommon}标记";
 $lang->project->parentBeginEnd          = "父{$lang->projectCommon}起止时间：%s ~ %s";
-$lang->project->parentBudget            = "父项目集预算：";
+$lang->project->parentBudget            = "父服务清单预算：";
 $lang->project->confirmCreateStage      = "因该阶段下已经产生了数据，您确定要拆分吗？如果继续拆分，为保证数据一致性，我们会帮您把已有的数据记录在拆分的第一个{$lang->execution->common}中";
 
-$lang->project->beginLessThanParent     = "{$lang->projectCommon}的开始日期小于了父项目集的开始日期：%s。";
-$lang->project->endGreatThanParent      = "{$lang->projectCommon}的完成日期大于了父项目集的完成日期：%s。";
-$lang->project->dateExceedParent        = "{$lang->projectCommon}的起止日期已超出父项目集的起止日期：";
-$lang->project->beginGreatEqualChild    = "{$lang->projectCommon}的开始日期应大于等于项目集的最小开始日期：%s";
-$lang->project->endLessThanChild        = "{$lang->projectCommon}的完成日期应小于等于项目集的最大完成日期：%s";
+$lang->project->beginLessThanParent     = "{$lang->projectCommon}的开始日期小于了父服务清单的开始日期：%s。";
+$lang->project->endGreatThanParent      = "{$lang->projectCommon}的完成日期大于了父服务清单的完成日期：%s。";
+$lang->project->dateExceedParent        = "{$lang->projectCommon}的起止日期已超出父服务清单的起止日期：";
+$lang->project->beginGreatEqualChild    = "{$lang->projectCommon}的开始日期应大于等于服务清单的最小开始日期：%s";
+$lang->project->endLessThanChild        = "{$lang->projectCommon}的完成日期应小于等于服务清单的最大完成日期：%s";
 $lang->project->beginLessEqualExecution = "{$lang->projectCommon}的开始日期应小于等于执行的最小开始日期：%s";
 $lang->project->endGreatEqualExecution  = "{$lang->projectCommon}的完成日期应大于等于执行的最大完成日期：%s";
 
@@ -538,7 +538,7 @@ $lang->project->coverExecutionPrivList[0] = '关闭';
 
 $lang->project->api = new stdclass();
 $lang->project->api->error = new stdclass();
-$lang->project->api->error->productNotFound = '产品不存在';
+$lang->project->api->error->productNotFound = '服务清单不存在';
 
 $lang->project->disabledHint = new stdclass();
 $lang->project->disabledHint->linkedStory             = "{$lang->projectCommon}已经关联了该{$lang->productCommon}中的{$lang->SRCommon}，不能取消关联，您可以取消关联{$lang->SRCommon}后再操作。";

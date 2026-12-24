@@ -37,9 +37,9 @@ $lang->pivot->aclList['open']    = '公开（有透视表视图权限与所在�
 $lang->pivot->aclList['private'] = '私有（仅创建者和白名单用户可访问）';
 
 $lang->pivot->otherLang = new stdclass();
-$lang->pivot->otherLang->product       = '产品';
-$lang->pivot->otherLang->productStatus = '产品状态';
-$lang->pivot->otherLang->productType   = '产品类型';
+$lang->pivot->otherLang->product       = '服务清单';
+$lang->pivot->otherLang->productStatus = '服务清单状态';
+$lang->pivot->otherLang->productType   = '服务清单类型';
 
 $lang->pivot->cancelAndBack = '取消保存并返回';
 
@@ -98,7 +98,7 @@ $lang->pivot->item        = '条目';
 $lang->pivot->percent     = '百分比';
 $lang->pivot->undefined   = '未设定';
 $lang->pivot->project     = $lang->projectCommon;
-$lang->pivot->PO          = '产品负责人';
+$lang->pivot->PO          = '服务清单负责人';
 $lang->pivot->showPivot   = '查看透视表';
 $lang->pivot->showOrigin  = '查看原始数据';
 $lang->pivot->empty       = '空';
@@ -401,7 +401,7 @@ $lang->pivot->displayList['percent'] = '百分比';
 
 $lang->pivot->typeOptions = array();
 $lang->pivot->typeOptions['user']      = '用户';
-$lang->pivot->typeOptions['product']   = '产品';
+$lang->pivot->typeOptions['product']   = '服务清单';
 $lang->pivot->typeOptions['project']   = '项目';
 $lang->pivot->typeOptions['execution'] = '执行';
 $lang->pivot->typeOptions['dept']      = '部门';
@@ -491,7 +491,7 @@ $lang->pivot->drill->save             = '保存';
 $lang->pivot->drill->drillFieldText   = "%s(%s).%s";
 $lang->pivot->drill->storyName        = '需求名称';
 $lang->pivot->drill->releaseStories   = "完成的需求";
-$lang->pivot->drill->productName      = "产品名称";
+$lang->pivot->drill->productName      = "服务清单名称";
 $lang->pivot->drill->activatedBug     = "激活的Bug数";
 $lang->pivot->drill->auto             = "自动";
 $lang->pivot->drill->designChangedTip = '设计变更，请检查';

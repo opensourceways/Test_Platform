@@ -1043,7 +1043,7 @@ function initAppsMenu(items)
             .attr('data-app', item.notApp ? undefined : item.code)
             .attr('href', item.url || '#')
             .attr('target', item.notApp ? '_blank' : undefined)
-            .addClass('rounded' + (item.notApp ? '' : ' show-in-app'))
+            .addClass('rounded' + (item.notApp ? '' : ' show-in-app') + (['prodissue', 'reqtest'].includes(item.code) ? ' always-open' : ''))
             .html(item.title, false);
 
         item.icon = item.icon || ($link.find('.icon').attr('class') || '').replace('icon ', '');
@@ -1484,7 +1484,12 @@ $(document).on('click', '.open-in-app,.show-in-app', function(e)
     const url = $link.attr('href') || $link.data('url');
     if(url && url.includes('onlybody=yes')) return;
     const code = $link.data('app');
-    if($.apps.openedMap[code]) showApp(code);
+    if($.apps.openedMap[code])
+    {
+        /* 带 always-open 标记的独立应用（如现网问题）点击导航时始终打开链接目标页，避免恢复详情页等历史页面造成显示错位。 */
+        if($link.hasClass('always-open')) openApp(url, code, false);
+        else showApp(code);
+    }
     else openApp(url, $link.data('app'), !$link.hasClass('show-in-app'));
     e.preventDefault();
 }).on('contextmenu', '.open-in-app,.show-in-app', function(event)
@@ -1890,7 +1895,7 @@ function addMenuToMainNavCb($ele) {
             .attr('data-app', item.notApp ? undefined : item.code)
             .attr('href', item.url || '#')
             .attr('target', item.notApp ? '_blank' : undefined)
-            .addClass('rounded' + (item.notApp ? '' : ' show-in-app'))
+            .addClass('rounded' + (item.notApp ? '' : ' show-in-app') + (['prodissue', 'reqtest'].includes(item.code) ? ' always-open' : ''))
             .html(item.title, false);
 
         item.icon = item.icon || ($link.find('.icon').attr('class') || '').replace('icon ', '');

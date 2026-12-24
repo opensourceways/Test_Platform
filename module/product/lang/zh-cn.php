@@ -30,19 +30,19 @@ $lang->product->closedProducts   = "已关闭的{$lang->productCommon}";
 $lang->product->updateOrder      = '排序';
 $lang->product->all              = "所有{$lang->productCommon}";
 $lang->product->involved         = "我参与的{$lang->productCommon}";
-$lang->product->manageLine       = "维护产品线";
-$lang->product->newLine          = "新建产品线";
+$lang->product->manageLine       = "维护服务清单分组";
+$lang->product->newLine          = "新建服务清单分组";
 $lang->product->export           = '导出数据';
 $lang->product->dashboard        = "{$lang->productCommon}仪表盘";
-$lang->product->changeProgram    = "{$lang->productCommon}调整所属项目集影响范围确认";
-$lang->product->changeProgramTip = "%s > 修改项目集";
-$lang->product->selectProgram    = '筛选项目集';
+$lang->product->changeProgram    = "{$lang->productCommon}调整所属服务清单影响范围确认";
+$lang->product->changeProgramTip = "%s > 修改服务清单";
+$lang->product->selectProgram    = '筛选服务清单';
 $lang->product->addWhitelist     = '添加白名单';
 $lang->product->unbindWhitelist  = '移除白名单';
 $lang->product->track            = "需求矩阵";
 $lang->product->checkedProducts  = "已选择%s项{$lang->productCommon}";
 $lang->product->pageSummary      = "本页共%s个{$lang->productCommon}。";
-$lang->product->lineSummary      = "本页共%s个产品线，%s个{$lang->productCommon}。";
+$lang->product->lineSummary      = "本页共%s个服务清单分组，%s个{$lang->productCommon}。";
 $lang->product->noData           = '暂无数据';
 $lang->product->future           = '待定';
 
@@ -123,25 +123,25 @@ $lang->product->confirmDeleteWithProjects = "该{$lang->productCommon}关联的{
 $lang->product->errorNoProduct            = "还没有创建{$lang->productCommon}！";
 $lang->product->accessDenied              = "您无权访问该{$lang->productCommon}";
 $lang->product->notExists                 = "该{$lang->productCommon}不存在！";
-$lang->product->programChangeTip          = "如下{$lang->projectCommon}只关联了该{$lang->productCommon}， 将直接转移至新项目集下。";
+$lang->product->programChangeTip          = "如下{$lang->projectCommon}只关联了该{$lang->productCommon}， 将直接转移至新服务清单下。";
 $lang->product->notChangeProgramTip       = "该{$lang->productCommon}的{$lang->SRCommon}已经关联到如下{$lang->projectCommon}，请点击{$lang->projectCommon}名称进入{$lang->SRCommon}列表取消关联后再操作";
-$lang->product->confirmChangeProgram      = "如下{$lang->projectCommon}既关联了该{$lang->productCommon}又关联了其他{$lang->productCommon}，请确认是否继续关联该{$lang->productCommon}，勾选后将取消与其他{$lang->productCommon}的关联关系，同时转移至新项目集下。";
+$lang->product->confirmChangeProgram      = "如下{$lang->projectCommon}既关联了该{$lang->productCommon}又关联了其他{$lang->productCommon}，请确认是否继续关联该{$lang->productCommon}，勾选后将取消与其他{$lang->productCommon}的关联关系，同时转移至新服务清单下。";
 $lang->product->changeProgramError        = "该{$lang->productCommon}的{$lang->SRCommon}已经关联到{$lang->projectCommon}，请取消关联后再操作";
-$lang->product->changeLineError           = "产品线『%s』下已有{$lang->productCommon}，不可修改所属项目集。";
-$lang->product->programEmpty              = '项目集不能为空';
-$lang->product->nameIsDuplicate           = "『%s』产品线已经存在，请重新设置！";
-$lang->product->nameIsDuplicated          = "产品线已经有『%s』这条记录了。如果您确定该记录已删除，请到后台-系统设置-回收站还原。";
+$lang->product->changeLineError           = "服务清单分组『%s』下已有{$lang->productCommon}，不可修改所属服务清单。";
+$lang->product->programEmpty              = '服务清单不能为空';
+$lang->product->nameIsDuplicate           = "『%s』服务清单分组已经存在，请重新设置！";
+$lang->product->nameIsDuplicated          = "服务清单分组已经有『%s』这条记录了。如果您确定该记录已删除，请到后台-系统设置-回收站还原。";
 $lang->product->reviewStory               = '您不是 "%s" 的评审人，无法评审，本次操作已被过滤。';
-$lang->product->confirmDeleteLine         = "您确定删除该产品线吗？";
-$lang->product->lineChangeProgram         = "该产品线下已经关联了{$lang->productCommon}，调整所属项目集后，产品线下的所有{$lang->productCommon}将同步调整所属项目集。";
+$lang->product->confirmDeleteLine         = "您确定删除该服务清单分组吗？";
+$lang->product->lineChangeProgram         = "该服务清单分组下已经关联了{$lang->productCommon}，调整所属服务清单后，服务清单分组下的所有{$lang->productCommon}将同步调整所属服务清单。";
 
 $lang->product->id             = '编号';
-$lang->product->program        = "所属项目集";
+$lang->product->program        = "所属服务清单";
 $lang->product->name           = "{$lang->productCommon}名称";
 $lang->product->code           = "{$lang->productCommon}代号";
 $lang->product->shadow         = "是否影子{$lang->productCommon}";
-$lang->product->line           = "产品线";
-$lang->product->lineName       = "产品线名称";
+$lang->product->line           = "服务清单分组";
+$lang->product->lineName       = "服务清单分组名称";
 $lang->product->order          = '排序';
 $lang->product->bind           = "是否独立{$lang->productCommon}";
 $lang->product->type           = "{$lang->productCommon}类型";
@@ -204,7 +204,7 @@ $lang->product->doingProject          = '进行中的' . $lang->projectCommon;
 $lang->product->doingExecution        = '进行中的执行';
 $lang->product->doingClassicExecution = '进行中的' . $lang->executionCommon;
 $lang->product->normalRelease         = '正常的发布';
-$lang->product->emptyProgram          = "无项目集归属{$lang->productCommon}";
+$lang->product->emptyProgram          = "无归属服务清单";
 
 $lang->product->allStory             = '所有';
 $lang->product->allProduct           = '全部' . $lang->productCommon;
@@ -230,7 +230,7 @@ global $config;
 $lang->product->aclList['open'] = "公开(有{$lang->productCommon}视图权限，即可访问)";
 if($config->systemMode == 'ALM' && helper::hasFeature('program'))
 {
-    $lang->product->aclList['private'] = "私有({$lang->productCommon}相关负责人、所属项目集的负责人及干系人、相关联{$lang->projectCommon}的团队成员和干系人可访问)";
+    $lang->product->aclList['private'] = "私有({$lang->productCommon}相关负责人、所属服务清单的负责人及干系人、相关联{$lang->projectCommon}的团队成员和干系人可访问)";
 }
 else
 {
@@ -242,7 +242,7 @@ $lang->product->abbr->aclList['private'] = '私有';
 $lang->product->abbr->aclList['open']    = '公开';
 
 $lang->product->aclTips['open']    = "有{$lang->productCommon}视图权限，即可访问";
-$lang->product->aclTips['private'] = "{$lang->productCommon}相关负责人、所属项目集的干系人、相关联{$lang->projectCommon}的团队成员和干系人可访问";
+$lang->product->aclTips['private'] = "{$lang->productCommon}相关负责人、所属服务清单的干系人、相关联{$lang->projectCommon}的团队成员和干系人可访问";
 
 $lang->product->allSummary           = "本页共 <strong>%s</strong> 个需求，预计 <strong>%s</strong> 个{$lang->hourCommon}，用例覆盖率 <strong>%s</strong>。";
 $lang->product->checkedAllSummary    = "选中 <strong>%total%</strong> 个需求，预计 <strong>%estimate%</strong> 个{$lang->hourCommon}，用例覆盖率 <strong>%rate%</strong>。";
@@ -297,10 +297,10 @@ $lang->product->featureBar['dynamic']['lastMonth'] = '上月';
 $lang->product->action = new stdclass();
 $lang->product->action->activate = array('main' => '$date, 由 <strong>$actor</strong> 激活。');
 
-$lang->product->belongingLine     = '所属产品线';
+$lang->product->belongingLine     = '所属服务清单分组';
 $lang->product->testCaseCoverage  = '用例覆盖率';
 $lang->product->activatedBug      = 'Bug激活';
 $lang->product->completeRate      = '完成率';
-$lang->product->editLine          = '编辑产品线';
+$lang->product->editLine          = '编辑服务清单分组';
 $lang->product->latestReleaseDate = '最新发布时间';
 $lang->product->latestRelease     = '最新发布';

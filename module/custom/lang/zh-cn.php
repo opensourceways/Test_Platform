@@ -56,8 +56,8 @@ $lang->custom->code                 = $lang->code;
 $lang->custom->setCode              = '是否启用代号';
 $lang->custom->projectCommon        = $lang->projectCommon . '设置';
 $lang->custom->executionCommon      = '执行';
-$lang->custom->selectDefaultProgram = '请选择一个默认项目集';
-$lang->custom->defaultProgram       = '默认项目集';
+$lang->custom->selectDefaultProgram = '请选择一个默认服务清单';
+$lang->custom->defaultProgram       = '默认服务清单';
 $lang->custom->modeManagement       = '模式管理';
 $lang->custom->percent              = $lang->stage->percent;
 $lang->custom->setPercent           = "是否启用{$lang->stage->percent}";
@@ -201,7 +201,7 @@ $lang->custom->confirmRestore = '是否要恢复默认配置？';
 
 $lang->custom->notice = new stdclass();
 $lang->custom->notice->userFieldNotice     = '控制以上字段在用户相关页面是否显示，留空则全部显示';
-$lang->custom->notice->outside             = '外部人员可以正常设置到所有跟人员相关的地方，例如：作为项目集负责人、产品负责人、项目负责人、执行负责人、项目团队成员、执行团队成员、白名单、联系人、指派人等。';
+$lang->custom->notice->outside             = '外部人员可以正常设置到所有跟人员相关的地方，例如：作为服务清单负责人、项目仓库负责人、执行负责人、项目团队成员、执行团队成员、白名单、联系人、指派人等。';
 $lang->custom->notice->canNotAdd           = '该项参与运算，不提供自定义添加功能';
 $lang->custom->notice->forceReview         = "指定人提交的%s必须评审。";
 $lang->custom->notice->forceNotReview      = "指定人提交的%s不需要评审。";
@@ -241,7 +241,7 @@ $lang->custom->notice->readOnlyOfCode      = "代号是一种管理话术，主�
 $lang->custom->notice->readOnlyOfPercent   = "工作量占比用于划分{$lang->projectCommon}中存在多个阶段时的工作量的占比，同一级阶段的百分比之和最高为100%。启用工作量占比后，系统中的瀑布{$lang->projectCommon}和融合瀑布{$lang->projectCommon}模型中设置阶段时需要维护阶段的工作量占比。";
 $lang->custom->notice->gradeRule           = '跨层细分：可从任意需求层级创建需求，并支持跨层级关联父子关系。例如：您可以在第一层需求下直接创建第三层需求。';
 
-$lang->custom->notice->indexPage['product'] = "从8.2版本起增加了产品主页视图，是否默认进入产品主页？";
+$lang->custom->notice->indexPage['product'] = "从8.2版本起增加了服务清单主页视图，是否默认进入服务清单主页？";
 $lang->custom->notice->indexPage['project'] = "从8.2版本起增加了{$lang->projectCommon}主页视图，是否默认进入{$lang->projectCommon}主页？";
 $lang->custom->notice->indexPage['qa']      = "从8.2版本起增加了测试主页视图，是否默认进入测试主页？";
 
@@ -274,8 +274,8 @@ $lang->custom->restDayList[6] = '周六休息';
 $lang->custom->restDayList[0] = '周天休息';
 
 global $config;
-$lang->custom->sprintConceptList[0] = "项目 产品 迭代";
-$lang->custom->sprintConceptList[1] = "项目 产品 冲刺";
+$lang->custom->sprintConceptList[0] = "项目 服务清单 迭代";
+$lang->custom->sprintConceptList[1] = "项目 服务清单 冲刺";
 
 $lang->custom->workingList['full'] = '完整研发管理工具';
 
@@ -288,7 +288,7 @@ $lang->custom->useLight          = '使用轻量管理模式';
 $lang->custom->useALM            = '使用全生命周期管理模式';
 $lang->custom->currentModeTips   = '您当前使用的是%s, 您可以切换到%s';
 $lang->custom->changeModeTips    = '您确定要切换到%s吗？';
-$lang->custom->selectProgramTips = "切换到轻量管理模式后，为确保数据结构一致，需要选择一个项目集作为默认项目集，后续新增的{$lang->productCommon}和{$lang->projectCommon}数据都关联在这个默认的项目集下。";
+$lang->custom->selectProgramTips = "切换到轻量管理模式后，为确保数据结构一致，需要选择一个服务清单作为默认服务清单，后续新增的{$lang->productCommon}和{$lang->projectCommon}数据都关联在这个默认的服务清单下。";
 
 $lang->custom->modeList['light'] = '轻量级管理模式';
 $lang->custom->modeList['ALM']   = '全生命周期管理模式';
@@ -297,11 +297,11 @@ $lang->custom->modeList['PLM']   = 'IPD集成产品开发模式';
 $lang->custom->modeIntroductionList['light'] = "提供了{$lang->projectCommon}管理的核心功能，适用于小型研发团队";
 $lang->custom->modeIntroductionList['ALM']   = '概念更加完整、严谨，功能更加丰富，适用于中大型研发团队';
 
-$lang->custom->features['program']              = '项目集';
+$lang->custom->features['program']              = '服务清单';
 $lang->custom->features['productRR']            = "{$lang->productCommon}-研发需求";
 $lang->custom->features['productUR']            = "{$lang->productCommon}-用户需求";
 $lang->custom->features['productER']            = "{$lang->productCommon}-业务需求";
-$lang->custom->features['productLine']          = "{$lang->productCommon}-产品线";
+$lang->custom->features['productLine']          = "{$lang->productCommon}-服务清单分组";
 $lang->custom->features['projectScrum']         = "{$lang->projectCommon}-敏捷模型";
 $lang->custom->features['projectWaterfall']     = "{$lang->projectCommon}-瀑布模型";
 $lang->custom->features['projectKanban']        = "{$lang->projectCommon}-看板模型";

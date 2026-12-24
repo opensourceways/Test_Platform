@@ -78,7 +78,7 @@ $lang->dev->tableList['grouppriv']             = '组权限';
 $lang->dev->tableList['history']               = '操作历史';
 $lang->dev->tableList['lang']                  = '语言定义';
 $lang->dev->tableList['module']                = '模块';
-$lang->dev->tableList['program']               = '项目集';
+$lang->dev->tableList['program']               = '服务清单';
 $lang->dev->tableList['product']               = $lang->productCommon;
 $lang->dev->tableList['productplan']           = $lang->productCommon . '计划';
 $lang->dev->tableList['project']               = $lang->projectCommon;
@@ -200,16 +200,16 @@ $lang->dev->tableList['pivot']                 = '透视表';
 
 /* 表描述，供数据库结构接口使用。Table descriptions for the database schema API. */
 $lang->dev->tableDesc = array();
-$lang->dev->tableDesc['bug']          = 'Bug 表，记录产品的缺陷，包含所属产品、项目、执行、严重程度、优先级和解决方案等信息。';
+$lang->dev->tableDesc['bug']          = 'Bug 表，记录服务清单的缺陷，包含所属服务清单、项目、执行、严重程度、优先级和解决方案等信息。';
 $lang->dev->tableDesc['build']        = '版本表，记录项目或执行下构建的版本，以及版本关联的需求和 Bug。';
-$lang->dev->tableDesc['case']         = '测试用例表，记录用例的所属产品、模块、前置条件、步骤、类型和评审状态等信息。';
-$lang->dev->tableDesc['doc']          = '文档表，记录文档库中的文档，包含所属产品、项目、执行、文档库和目录等信息。';
+$lang->dev->tableDesc['case']         = '测试用例表，记录用例的所属服务清单、模块、前置条件、步骤、类型和评审状态等信息。';
+$lang->dev->tableDesc['doc']          = '文档表，记录文档库中的文档，包含所属服务清单、项目、执行、文档库和目录等信息。';
 $lang->dev->tableDesc['file']         = '附件表，记录上传的附件，通过 objectType 和 objectID 关联到具体对象。';
-$lang->dev->tableDesc['product']      = '产品表，记录产品的基本信息、访问控制，以及需求、Bug 等对象的统计数量。';
-$lang->dev->tableDesc['project']      = '项目表，项目、项目集和执行（迭代、阶段）都存储在这张表中，通过 type 区分。';
+$lang->dev->tableDesc['product']      = '服务清单表，记录服务清单的基本信息、访问控制，以及需求、Bug 等对象的统计数量。';
+$lang->dev->tableDesc['project']      = '项目表，项目、服务清单和执行（迭代、阶段）都存储在这张表中，通过 type 区分。';
 $lang->dev->tableDesc['projectstory'] = '项目需求关联表，一条记录表示项目关联了一个需求。';
-$lang->dev->tableDesc['release']      = '发布表，记录产品的发布版本，以及发布关联的需求和 Bug。';
-$lang->dev->tableDesc['story']        = '需求表，记录产品需求，包含所属产品、模块、计划、来源、状态、阶段和评审信息。';
+$lang->dev->tableDesc['release']      = '发布表，记录服务清单的发布版本，以及发布关联的需求和 Bug。';
+$lang->dev->tableDesc['story']        = '需求表，记录服务清单需求，包含所属服务清单、模块、计划、来源、状态、阶段和评审信息。';
 $lang->dev->tableDesc['task']         = '任务表，记录执行下的任务及其状态、工时、指派人、父子任务等信息。';
 $lang->dev->tableDesc['testtask']     = '测试单表，记录测试任务的范围、负责人、起止时间和关联的测试报告。';
 $lang->dev->tableDesc['user']         = '用户表，记录用户的账号、组织、联系方式、权限视图和登录信息。';
@@ -218,7 +218,7 @@ $lang->dev->tableDesc['user']         = '用户表，记录用户的账号、组
 $lang->dev->fieldDesc = array();
 
 /* 任务。Task. */
-$lang->dev->fieldDesc['task']['project']      = '所属项目，对应 zt_project.id；项目、项目集和执行共用 zt_project 表。';
+$lang->dev->fieldDesc['task']['project']      = '所属项目，对应 zt_project.id；项目、服务清单和执行共用 zt_project 表。';
 $lang->dev->fieldDesc['task']['execution']    = '所属执行（迭代或阶段），对应 zt_project.id，通过 type 区分。';
 $lang->dev->fieldDesc['task']['parent']       = '父任务，对应 zt_task.id；0 表示不是子任务。';
 $lang->dev->fieldDesc['task']['module']       = '所属模块，对应 zt_module.id。';
@@ -250,10 +250,10 @@ $lang->dev->fieldDesc['task']['deleted']      = '软删除标记，0 未删除�
 
 /* Bug。 */
 $lang->dev->fieldDesc['bug']['project']      = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['bug']['product']      = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['bug']['product']      = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['bug']['module']       = '所属模块，对应 zt_module.id。';
 $lang->dev->fieldDesc['bug']['execution']    = '所属执行，对应 zt_project.id。';
-$lang->dev->fieldDesc['bug']['plan']         = '所属产品计划，对应 zt_productplan.id。';
+$lang->dev->fieldDesc['bug']['plan']         = '所属服务清单计划，对应 zt_productplan.id。';
 $lang->dev->fieldDesc['bug']['branch']       = '所属分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['bug']['story']        = '关联需求，对应 zt_story.id。';
 $lang->dev->fieldDesc['bug']['task']         = '来源任务，对应 zt_task.id。';
@@ -278,17 +278,17 @@ $lang->dev->fieldDesc['bug']['lastEditedBy'] = '最后修改人，对应 zt_user
 $lang->dev->fieldDesc['bug']['deleted']      = '软删除标记，0 未删除、1 已删除。';
 
 /* 需求。Story. */
-$lang->dev->fieldDesc['story']['product']        = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['story']['product']        = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['story']['branch']         = '所属分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['story']['module']         = '所属模块，对应 zt_module.id。';
-$lang->dev->fieldDesc['story']['plan']           = '所属产品计划，对应 zt_productplan.id。';
+$lang->dev->fieldDesc['story']['plan']           = '所属服务清单计划，对应 zt_productplan.id。';
 $lang->dev->fieldDesc['story']['parent']         = '父需求，对应 zt_story.id；0 表示不是子需求。';
 $lang->dev->fieldDesc['story']['path']           = '父子需求层级路径，用逗号分隔的祖先需求 ID。';
 $lang->dev->fieldDesc['story']['fromBug']        = '来源 Bug，对应 zt_bug.id。';
 $lang->dev->fieldDesc['story']['fromStory']      = '来源需求，对应 zt_story.id。';
 $lang->dev->fieldDesc['story']['duplicateStory'] = '重复需求，对应 zt_story.id。';
 $lang->dev->fieldDesc['story']['feedback']       = '来源反馈，对应 zt_feedback.id。';
-$lang->dev->fieldDesc['story']['source']         = '需求来源，如 customer 客户、po 产品经理、market 市场、service 客服等。';
+$lang->dev->fieldDesc['story']['source']         = '需求来源，如 customer 客户、po 服务清单经理、market 市场、service 客服等。';
 $lang->dev->fieldDesc['story']['status']         = '需求状态：draft 草稿、reviewing 评审中、active 激活、closed 已关闭、changing 变更中。';
 $lang->dev->fieldDesc['story']['stage']          = '需求阶段：wait 未开始、planned 已计划、projected 已立项、developing 研发中、testing 测试中、verified 已验收、released 已发布、closed 已关闭。';
 $lang->dev->fieldDesc['story']['type']           = '需求类型：story 需求、epic 业务需求、requirement 用户需求。';
@@ -304,10 +304,10 @@ $lang->dev->fieldDesc['story']['submitedBy']     = '提交评审人，对应 zt_
 $lang->dev->fieldDesc['story']['lastEditedBy']   = '最后修改人，对应 zt_user.account。';
 $lang->dev->fieldDesc['story']['deleted']        = '软删除标记，0 未删除、1 已删除。';
 
-/* 项目与项目集。Project and program. */
-$lang->dev->fieldDesc['project']['parent']       = '父级项目或项目集，对应 zt_project.id；0 表示顶级。';
+/* 项目与服务清单。Project and program. */
+$lang->dev->fieldDesc['project']['parent']       = '父级项目或服务清单，对应 zt_project.id；0 表示顶级。';
 $lang->dev->fieldDesc['project']['path']         = '项目层级路径，用逗号分隔的祖先项目 ID。';
-$lang->dev->fieldDesc['project']['type']         = '对象类型：project 项目、program 项目集、sprint 迭代、stage 阶段、kanban 看板。';
+$lang->dev->fieldDesc['project']['type']         = '对象类型：project 项目、program 服务清单、sprint 迭代、stage 阶段、kanban 看板。';
 $lang->dev->fieldDesc['project']['model']        = '项目管理模型：scrum 敏捷、waterfall 瀑布、kanban 看板等。';
 $lang->dev->fieldDesc['project']['status']       = '状态：wait 未开始、doing 进行中、suspended 已挂起、closed 已关闭。';
 $lang->dev->fieldDesc['project']['acl']          = '访问控制：open 公开、private 私有、custom 自定义。';
@@ -317,13 +317,13 @@ $lang->dev->fieldDesc['project']['canceledBy']   = '取消人，对应 zt_user.a
 $lang->dev->fieldDesc['project']['lastEditedBy'] = '最后修改人，对应 zt_user.account。';
 $lang->dev->fieldDesc['project']['deleted']      = '软删除标记，0 未删除、1 已删除。';
 
-/* 产品。Product. */
-$lang->dev->fieldDesc['product']['program']   = '所属项目集，对应 zt_project.id。';
-$lang->dev->fieldDesc['product']['line']      = '所属产品线，对应 zt_module.id。';
-$lang->dev->fieldDesc['product']['type']      = '产品类型：normal 正常、branch 多分支、platform 多平台。';
+/* 服务清单。Product. */
+$lang->dev->fieldDesc['product']['program']   = '所属服务清单，对应 zt_project.id。';
+$lang->dev->fieldDesc['product']['line']      = '所属服务清单线，对应 zt_module.id。';
+$lang->dev->fieldDesc['product']['type']      = '服务清单类型：normal 正常、branch 多分支、platform 多平台。';
 $lang->dev->fieldDesc['product']['status']    = '状态：normal 正常、closed 已关闭。';
 $lang->dev->fieldDesc['product']['acl']       = '访问控制：open 公开、private 私有、custom 自定义。';
-$lang->dev->fieldDesc['product']['PO']        = '产品负责人，对应 zt_user.account。';
+$lang->dev->fieldDesc['product']['PO']        = '服务清单负责人，对应 zt_user.account。';
 $lang->dev->fieldDesc['product']['QD']        = '测试负责人，对应 zt_user.account。';
 $lang->dev->fieldDesc['product']['RD']        = '发布负责人，对应 zt_user.account。';
 $lang->dev->fieldDesc['product']['createdBy'] = '创建人，对应 zt_user.account。';
@@ -331,7 +331,7 @@ $lang->dev->fieldDesc['product']['deleted']   = '软删除标记，0 未删除�
 
 /* 版本。Build. */
 $lang->dev->fieldDesc['build']['project']   = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['build']['product']   = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['build']['product']   = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['build']['branch']    = '所属分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['build']['execution'] = '所属执行，对应 zt_project.id。';
 $lang->dev->fieldDesc['build']['builder']   = '构建人，对应 zt_user.account。';
@@ -341,7 +341,7 @@ $lang->dev->fieldDesc['build']['deleted']   = '软删除标记，0 未删除、1
 
 /* 发布。Release. */
 $lang->dev->fieldDesc['release']['project']   = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['release']['product']   = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['release']['product']   = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['release']['branch']    = '所属分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['release']['build']     = '关联版本，对应 zt_build.id。';
 $lang->dev->fieldDesc['release']['marker']    = '发布里程碑，如 trunk 主干等。';
@@ -351,7 +351,7 @@ $lang->dev->fieldDesc['release']['deleted']   = '软删除标记，0 未删除�
 
 /* 测试用例。Test case. */
 $lang->dev->fieldDesc['case']['project']       = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['case']['product']       = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['case']['product']       = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['case']['execution']     = '所属执行，对应 zt_project.id。';
 $lang->dev->fieldDesc['case']['branch']        = '所属分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['case']['lib']           = '所属用例库，对应 zt_testsuite.id。';
@@ -373,7 +373,7 @@ $lang->dev->fieldDesc['case']['deleted']       = '软删除标记，0 未删除�
 
 /* 测试单。Test task. */
 $lang->dev->fieldDesc['testtask']['project']    = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['testtask']['product']    = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['testtask']['product']    = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['testtask']['execution']  = '所属执行，对应 zt_project.id。';
 $lang->dev->fieldDesc['testtask']['build']      = '被测版本，对应 zt_build.id。';
 $lang->dev->fieldDesc['testtask']['testreport'] = '关联测试报告，对应 zt_testreport.id。';
@@ -385,7 +385,7 @@ $lang->dev->fieldDesc['testtask']['deleted']    = '软删除标记，0 未删除
 
 /* 文档。Doc. */
 $lang->dev->fieldDesc['doc']['project']    = '所属项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['doc']['product']    = '所属产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['doc']['product']    = '所属服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['doc']['execution']  = '所属执行，对应 zt_project.id。';
 $lang->dev->fieldDesc['doc']['lib']        = '所属文档库，对应 zt_doclib.id。';
 $lang->dev->fieldDesc['doc']['module']     = '所属目录，对应 zt_module.id。';
@@ -401,7 +401,7 @@ $lang->dev->fieldDesc['doc']['deleted']    = '软删除标记，0 未删除、1 
 $lang->dev->fieldDesc['user']['account']  = '用户账号，全局唯一，其他表通过 account 关联用户。';
 $lang->dev->fieldDesc['user']['password'] = '加密后的登录密码，不可逆。';
 $lang->dev->fieldDesc['user']['realname'] = '用户真实姓名。';
-$lang->dev->fieldDesc['user']['role']     = '用户角色，如 dev 研发、qa 测试、pm 项目经理、po 产品经理等。';
+$lang->dev->fieldDesc['user']['role']     = '用户角色，如 dev 研发、qa 测试、pm 项目经理、po 服务清单经理等。';
 $lang->dev->fieldDesc['user']['dept']     = '所属部门，对应 zt_dept.id。';
 $lang->dev->fieldDesc['user']['company']  = '所属公司，对应 zt_company.id。';
 $lang->dev->fieldDesc['user']['visions']  = '可访问的视图，多个用逗号分隔，如 rnd 研发、lite 运营。';
@@ -410,7 +410,7 @@ $lang->dev->fieldDesc['user']['deleted']  = '软删除标记，0 未删除、1 �
 
 /* 项目需求关联表。Project story relation. */
 $lang->dev->fieldDesc['projectstory']['project'] = '项目，对应 zt_project.id。';
-$lang->dev->fieldDesc['projectstory']['product'] = '产品，对应 zt_product.id。';
+$lang->dev->fieldDesc['projectstory']['product'] = '服务清单，对应 zt_product.id。';
 $lang->dev->fieldDesc['projectstory']['branch']  = '分支或平台，对应 zt_branch.id。';
 $lang->dev->fieldDesc['projectstory']['story']   = '需求，对应 zt_story.id。';
 $lang->dev->fieldDesc['projectstory']['version'] = '需求的版本号。';
@@ -425,7 +425,7 @@ $lang->dev->fieldDesc['file']['extra']      = '附件的扩展信息，如图片
 $lang->dev->fieldDesc['file']['deleted']    = '软删除标记，0 未删除、1 已删除。';
 
 $lang->dev->groupList['my']        = '我的地盘';
-$lang->dev->groupList['program']   = '项目集';
+$lang->dev->groupList['program']   = '服务清单';
 $lang->dev->groupList['product']   = $lang->productCommon;
 $lang->dev->groupList['project']   = $lang->projectCommon;
 $lang->dev->groupList['execution'] = $lang->executionCommon;

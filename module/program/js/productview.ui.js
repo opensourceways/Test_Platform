@@ -57,7 +57,7 @@ $(document).off('click', '[data-formaction]').on('click', '[data-formaction]', f
 });
 
 /**
- * 拖拽的项目集或者产品是否允许放下。
+ * 拖拽的服务清单是否允许放下。
  * Is it allowed to drop the dragged program or project.
  *
  * @param  from   拖动的行信息
@@ -74,7 +74,7 @@ window.canSortTo = function(from, to)
 };
 
 /**
- * 拖拽项目集或产品。
+ * 拖拽服务清单。
  * Drag program or project.
  *
  * @param  from   拖动的行信息

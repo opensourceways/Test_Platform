@@ -41,7 +41,7 @@ function getCheckedItems()
 };
 
 /**
- * 拖拽的产品是否允许放下。
+ * 拖拽的服务清单是否允许放下。
  * Is it allowed to drop the dragged product.
  *
  * @param  from   被拿起的元素
@@ -56,7 +56,7 @@ window.canSortTo = function(from, to)
 }
 
 /**
- * 拖拽产品。
+ * 拖拽服务清单。
  * Drag product.
  *
  * @param  from   被拿起的元素
