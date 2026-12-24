@@ -58,7 +58,7 @@ function changeProject(event)
     const projectInfoLink = $.createLink('bug', 'ajaxGetProjectInfo', 'projectID=' + projectID);
     $.getJSON(projectInfoLink, function(project)
     {
-        $('#executionBox').closest('tr').toggleClass('hidden', project.multiple == 0);
+        $('#executionBox').closest('tr').toggleClass('hidden', true); /* 所属执行字段始终隐藏，不随项目联动显示。 */
     });
 
     if(config.currentMethod == 'edit' && isShadowProduct)
