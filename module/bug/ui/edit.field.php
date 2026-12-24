@@ -45,6 +45,7 @@ $fields->field('product')
 $fields->field('module')
     ->position('basic')
     ->group($lang->bug->legendBasicInfo)
+    ->hidden(true) /* 隐藏所属模块字段。 */
     ->required(strpos(",{$config->bug->edit->requiredFields},", ',module,') !== false)
     ->control(array('control' => 'modulePicker', 'required' => true, 'manageLink' => createLink('tree', 'browse', 'rootID=' . data('bug.productID') . '&view=bug&currentModuleID=0&branch=' . data('bug.branch'))))
     ->items(data('moduleOptionMenu'))
@@ -195,11 +196,24 @@ $fields->field('project')
     ->items(data('projects'))
     ->value(data('bug.project'));
 
+/* 开源社区：初始选项按当前项目仓库加载，项目仓库变更时由 JS 通过 ajax 刷新。 */
+$communityProjectID = (int)data('bug.project');
+$communityItems     = $communityProjectID ? $app->control->loadModel('community')->getPairsByProject($communityProjectID) : array();
+
+$fields->field('community')
+    ->position('basic')
+    ->group(!empty(data('project.multiple')) ? $lang->bug->legendPRJExecStoryTask : $lang->bug->legendExecStoryTask)
+    ->label($lang->bug->community)
+    ->control('picker')
+    ->items($communityItems)
+    ->value(data('bug.community') ? (int)data('bug.community') : 0);
+$fields->moveAfter('community', 'project');
+
 $fields->field('execution')
     ->position('basic')
     ->group(!empty(data('project.multiple')) ? $lang->bug->legendPRJExecStoryTask : $lang->bug->legendExecStoryTask)
     ->id('executionBox')
-    ->hidden(!empty(data('execution')) && empty(data('execution.multiple')))
+    ->hidden(true) /* 隐藏所属执行字段。 */
     ->required(strpos(",{$config->bug->edit->requiredFields},", ',execution,') !== false)
     ->control('picker')
     ->items(data('executions'))
@@ -217,6 +231,7 @@ $fields->field('task')
     ->position('basic')
     ->group(!empty(data('project.multiple')) ? $lang->bug->legendPRJExecStoryTask : $lang->bug->legendExecStoryTask)
     ->id('taskBox')
+    ->hidden(true) /* 隐藏相关任务字段。 */
     ->control('picker')
     ->items(data('tasks'))
     ->value(data('bug.task'));

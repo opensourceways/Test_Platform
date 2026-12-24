@@ -110,7 +110,7 @@ window.footerSummary = function(element, checkedIdList)
 };
 
 /**
- * 拖拽的项目集或者项目是否允许放下。
+ * 拖拽的服务清单或者项目是否允许放下。
  * Is it allowed to drop the dragged program or project.
  *
  * @param  from   被拿起的元素
@@ -126,7 +126,7 @@ window.canSortTo = function(from, to)
 };
 
 /**
- * 拖拽项目集或项目。
+ * 拖拽服务清单或项目。
  * Drag program or project.
  *
  * @param  from   被拿起的元素                                                                                                                                                                                                                                                           * @param  to     放下时的目标元素

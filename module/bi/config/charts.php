@@ -182,7 +182,7 @@ SELECT t2.year, t1.dept, t2.account, t2.`objectType`, t2.create, t2.edit
 FROM zt_user AS t1
 LEFT JOIN
 (SELECT
-  YEAR(t1.date) AS `year`, t1.actor AS account, '产品' AS `objectType`,
+  YEAR(t1.date) AS `year`, t1.actor AS account, '服务清单' AS `objectType`,
   SUM(IF(t1.action = 'opened', 1, 0)) AS `create`,
   SUM(IF(t1.action = 'edited', 1, 0)) AS `edit`
 FROM zt_action AS t1
@@ -359,7 +359,7 @@ EOT
         ),
         'metric' => array
         (
-            array('type' => 'value', 'field' => 'num', 'agg' => 'value', 'name' => '产品管理', 'key' => 'product', 'valOrAgg' => 'value'),
+            array('type' => 'value', 'field' => 'num', 'agg' => 'value', 'name' => '服务清单管理', 'key' => 'product', 'valOrAgg' => 'value'),
             array('type' => 'value', 'field' => 'num', 'agg' => 'value', 'name' => '项目管理', 'key' => 'project', 'valOrAgg' => 'value'),
             array('type' => 'value', 'field' => 'num', 'agg' => 'value', 'name' => '研发', 'key' => 'dev', 'valOrAgg' => 'value'),
             array('type' => 'value', 'field' => 'num', 'agg' => 'value', 'name' => '测试', 'key' => 'qa', 'valOrAgg' => 'value'),
@@ -471,7 +471,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1009,
-    'name'      => '年度总结-产品数据',
+    'name'      => '年度总结-服务清单数据',
     'code'      => 'annualSummary_products',
     'dimension' => '1',
     'type'      => 'table',
@@ -523,7 +523,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '产品名称'),
+            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '服务清单名称'),
             array('field' => 'plan', 'valOrAgg' => 'value', 'name' => '计划数'),
             array('field' => 'requirement', 'valOrAgg' => 'value', 'name' => '创建用户需求数'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '创建需求数'),
@@ -902,7 +902,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1018,
-    'name'      => '宏观数据-一级项目集个数',
+    'name'      => '宏观数据-一级服务清单个数',
     'code'      => 'macro_countTopProgram',
     'dimension' => '1',
     'type'      => 'card',
@@ -949,7 +949,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1020,
-    'name'      => '宏观数据-产品个数',
+    'name'      => '宏观数据-服务清单个数',
     'code'      => 'macro_countProduct',
     'dimension' => '1',
     'type'      => 'card',
@@ -1301,7 +1301,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1033,
-    'name'      => '宏观数据-未完成的一级项目集个数',
+    'name'      => '宏观数据-未完成的一级服务清单个数',
     'code'      => 'macro_countTopProgram_undone',
     'dimension' => '1',
     'type'      => 'card',
@@ -1347,7 +1347,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1035,
-    'name'      => '宏观数据-未完成的产品',
+    'name'      => '宏观数据-未完成的服务清单',
     'code'      => 'macro_countProduct_undone',
     'dimension' => '1',
     'type'      => 'card',
@@ -1485,7 +1485,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1041,
-    'name'      => '宏观数据-项目集数据概览',
+    'name'      => '宏观数据-服务清单数据概览',
     'code'      => 'macro_programOverview',
     'dimension' => '1',
     'type'      => 'table',
@@ -1577,9 +1577,9 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级项目集'),
-            array('field' => 'subProgram', 'valOrAgg' => 'value', 'name' => '子项目集数'),
-            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '产品数'),
+            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
+            array('field' => 'subProgram', 'valOrAgg' => 'value', 'name' => '子服务清单数'),
+            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '服务清单数'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '研发需求数'),
             array('field' => 'bug', 'valOrAgg' => 'value', 'name' => 'Bug数'),
             array('field' => 'release', 'valOrAgg' => 'value', 'name' => '发布数'),
@@ -1597,7 +1597,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1042,
-    'name'      => '宏观数据-项目集需求完成率与Bug修复率',
+    'name'      => '宏观数据-服务清单需求完成率与Bug修复率',
     'code'      => 'macro_programStoryFinishedRateAndBugFixedRate',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -1678,7 +1678,7 @@ EOT
     ),
     'langs'     => array
     (
-        'topProgram'    => array('zh-cn' => '一级项目集', 'zh-tw' => '', 'en' => 'topProgram', 'de' => '', 'fr' => ''),
+        'topProgram'    => array('zh-cn' => '一级服务清单', 'zh-tw' => '', 'en' => 'topProgram', 'de' => '', 'fr' => ''),
         'doneStory'     => array('zh-cn' => '完成需求数', 'zh-tw' => '', 'en' => 'doneStory', 'de' => '', 'fr' => ''),
         'allStory'      => array('zh-cn' => '需求数', 'zh-tw' => '', 'en' => 'allStory', 'de' => '', 'fr' => ''),
         'storyDoneRate' => array('zh-cn' => '需求完成率', 'zh-tw' => '', 'en' => 'storyDoneRate', 'de' => '', 'fr' => ''),
@@ -1693,7 +1693,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1043,
-    'name'      => '宏观数据-公司项目集状态分布',
+    'name'      => '宏观数据-公司服务清单状态分布',
     'code'      => 'macro_programStatus',
     'dimension' => '1',
     'type'      => 'pie',
@@ -1777,7 +1777,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1045,
-    'name'      => '宏观数据-产品数据概览',
+    'name'      => '宏观数据-服务清单数据概览',
     'code'      => 'macro_productOverview',
     'dimension' => '1',
     'type'      => 'table',
@@ -1808,9 +1808,9 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级项目集'),
-            array('field' => 'productLine', 'valOrAgg' => 'value', 'name' => '产品线'),
-            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '产品'),
+            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
+            array('field' => 'productLine', 'valOrAgg' => 'value', 'name' => '服务清单分组'),
+            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '服务清单'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '需求数'),
             array('field' => 'bug', 'valOrAgg' => 'value', 'name' => 'Bug数'),
             array('field' => 'plan', 'valOrAgg' => 'value', 'name' => '计划数'),
@@ -1826,7 +1826,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1046,
-    'name'      => '宏观数据-产品需求完成率',
+    'name'      => '宏观数据-服务清单需求完成率',
     'code'      => 'macro_productStoryFinishedRate',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -1855,7 +1855,7 @@ EOT
             'type'  => 'cluBarY',
             'xaxis' => array
             (
-                array('field' => 'product', 'name' => '所属产品', 'group' => '')
+                array('field' => 'product', 'name' => '所属服务清单', 'group' => '')
             ),
             'yaxis' => array
             (
@@ -1866,7 +1866,7 @@ EOT
     'filters'   => array(),
     'fields'    => array
     (
-        'product'     => array('name' => '所属产品', 'object' => 'story', 'field' => 'product', 'type' => 'string'),
+        'product'     => array('name' => '所属服务清单', 'object' => 'story', 'field' => 'product', 'type' => 'string'),
         'program'     => array('name' => 'program', 'object' => 'story', 'field' => 'program', 'type' => 'string'),
         'productLine' => array('name' => 'productLine', 'object' => 'story', 'field' => 'productLine', 'type' => 'string'),
         'closedStory' => array('name' => '需求：%s 已关闭，将不会被关闭。', 'object' => 'story', 'field' => 'closedStory', 'type' => 'string'),
@@ -1875,9 +1875,9 @@ EOT
     ),
     'langs'     => array
     (
-        'product'     => array('zh-cn' => '所属产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
-        'program'     => array('zh-cn' => '项目集', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
-        'productLine' => array('zh-cn' => '产品线', 'zh-tw' => '', 'en' => 'productLine', 'de' => '', 'fr' => ''),
+        'product'     => array('zh-cn' => '所属服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'program'     => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'productLine' => array('zh-cn' => '服务清单分组', 'zh-tw' => '', 'en' => 'productLine', 'de' => '', 'fr' => ''),
         'closedStory' => array('zh-cn' => '完成需求数', 'zh-tw' => '', 'en' => 'closedStory', 'de' => '', 'fr' => ''),
         'totalStory'  => array('zh-cn' => '需求数', 'zh-tw' => '', 'en' => 'totalStory', 'de' => '', 'fr' => ''),
         'closedRate'  => array('zh-cn' => '需求完成率', 'zh-tw' => '', 'en' => 'closedRate', 'de' => '', 'fr' => '')
@@ -1889,7 +1889,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1047,
-    'name'      => '宏观数据-产品Bug修复率',
+    'name'      => '宏观数据-服务清单Bug修复率',
     'code'      => 'macro_productBugFixedRate',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -1918,7 +1918,7 @@ EOT
             'type'  => 'cluBarY',
             'xaxis' => array
             (
-                array('field' => 'product', 'name' => '所属产品', 'group' => '')
+                array('field' => 'product', 'name' => '所属服务清单', 'group' => '')
             ),
             'yaxis' => array
             (
@@ -1929,7 +1929,7 @@ EOT
     'filters'   => array(),
     'fields'    => array
     (
-        'product'     => array('name' => '所属产品', 'object' => 'bug', 'field' => 'product', 'type' => 'string'),
+        'product'     => array('name' => '所属服务清单', 'object' => 'bug', 'field' => 'product', 'type' => 'string'),
         'program'     => array('name' => 'program', 'object' => 'bug', 'field' => 'program', 'type' => 'string'),
         'productLine' => array('name' => 'productLine', 'object' => 'bug', 'field' => 'productLine', 'type' => 'string'),
         'fixedBug'    => array('name' => 'fixedBug', 'object' => 'bug', 'field' => 'fixedBug', 'type' => 'string'),
@@ -1938,9 +1938,9 @@ EOT
     ),
     'langs'     => array
     (
-        'product'     => array('zh-cn' => '所属产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
-        'program'     => array('zh-cn' => '项目集', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
-        'productLine' => array('zh-cn' => '产品线', 'zh-tw' => '', 'en' => 'productLine', 'de' => '', 'fr' => ''),
+        'product'     => array('zh-cn' => '所属服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'program'     => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'productLine' => array('zh-cn' => '服务清单分组', 'zh-tw' => '', 'en' => 'productLine', 'de' => '', 'fr' => ''),
         'fixedBug'    => array('zh-cn' => '修复bug数', 'zh-tw' => '', 'en' => 'fixedBug', 'de' => '', 'fr' => ''),
         'totalBug'    => array('zh-cn' => 'bug数', 'zh-tw' => '', 'en' => 'totalBug', 'de' => '', 'fr' => ''),
         'fixedRate'   => array('zh-cn' => 'bug修复率', 'zh-tw' => '', 'en' => 'fixedRate', 'de' => '', 'fr' => '')
@@ -2124,7 +2124,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1055,
-    'name'      => '年度新增-一级项目集个数',
+    'name'      => '年度新增-一级服务清单个数',
     'code'      => 'annualCreated_countTopProgram',
     'dimension' => '1',
     'type'      => 'card',
@@ -2163,7 +2163,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1056,
-    'name'      => '年度新增-产品个数',
+    'name'      => '年度新增-服务清单个数',
     'code'      => 'annualCreated_countProduct',
     'dimension' => '1',
     'type'      => 'card',
@@ -2717,7 +2717,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1073,
-    'name'      => '年度新增-项目集年度新增数据汇总表',
+    'name'      => '年度新增-服务清单年度新增数据汇总表',
     'code'      => 'annualCreated_programOverview_created',
     'dimension' => '1',
     'type'      => 'table',
@@ -2802,8 +2802,8 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级项目集'),
-            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '产品数'),
+            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
+            array('field' => 'product', 'valOrAgg' => 'value', 'name' => '服务清单数'),
             array('field' => 'plan', 'valOrAgg' => 'value', 'name' => '计划数'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '需求数'),
             array('field' => 'bug', 'valOrAgg' => 'value', 'name' => 'Bug数'),
@@ -2819,7 +2819,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1074,
-    'name'      => '年度新增-项目集年度完成数据概览',
+    'name'      => '年度新增-服务清单年度完成数据概览',
     'code'      => 'annualCreated_programOverview_finished',
     'dimension' => '1',
     'type'      => 'table',
@@ -2885,7 +2885,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级项目集'),
+            array('field' => 'topProgram', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
             array('field' => 'projectA', 'valOrAgg' => 'value', 'name' => '项目数'),
             array('field' => 'executionA', 'valOrAgg' => 'value', 'name' => '执行数'),
             array('field' => 'release', 'valOrAgg' => 'value', 'name' => '发布数'),
@@ -2901,7 +2901,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1075,
-    'name'      => '年度新增-产品年度新增数据汇总表',
+    'name'      => '年度新增-服务清单年度新增数据汇总表',
     'code'      => 'annualCreated_productOverview_created',
     'dimension' => '1',
     'type'      => 'table',
@@ -2928,7 +2928,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '产品'),
+            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '服务清单'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '需求数'),
             array('field' => 'bug', 'valOrAgg' => 'value', 'name' => 'Bug数'),
             array('field' => 'plan', 'valOrAgg' => 'value', 'name' => '计划数'),
@@ -2943,7 +2943,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1076,
-    'name'      => '年度新增-产品年度完成数据汇总表',
+    'name'      => '年度新增-服务清单年度完成数据汇总表',
     'code'      => 'annualCreated_productOverview_finished',
     'dimension' => '1',
     'type'      => 'table',
@@ -2977,7 +2977,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '产品'),
+            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '服务清单'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '需求数'),
             array('field' => 'bug', 'valOrAgg' => 'value', 'name' => 'Bug数'),
             array('field' => 'plan', 'valOrAgg' => 'value', 'name' => '计划数'),
@@ -3273,7 +3273,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1082,
-    'name'      => '年度新增-产品发布次数年度趋势图',
+    'name'      => '年度新增-服务清单发布次数年度趋势图',
     'code'      => 'annualCreated_releaseTendency',
     'dimension' => '1',
     'type'      => 'line',
@@ -3391,7 +3391,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1085,
-    'name'      => '年度排行-项目集-预算投入榜',
+    'name'      => '年度排行-服务清单-预算投入榜',
     'code'      => 'annualRank_programBudget',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3455,9 +3455,9 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
-        'budget'  => array('zh-cn' => '项目集预算', 'zh-tw' => '', 'en' => 'budget', 'de' => '', 'fr' => '')
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'budget'  => array('zh-cn' => '服务清单预算', 'zh-tw' => '', 'en' => 'budget', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
     'builtin'   => '0'
@@ -3466,7 +3466,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1086,
-    'name'      => '年度排行-项目集-人员投入榜',
+    'name'      => '年度排行-服务清单-人员投入榜',
     'code'      => 'annualRank_programPersonnel',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3516,7 +3516,7 @@ EOT
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
         'number'  => array('zh-cn' => '人员数量', 'zh-tw' => '', 'en' => 'number', 'de' => '', 'fr' => ''),
-        'setName' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'setName', 'de' => '', 'fr' => '')
+        'setName' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'setName', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
     'builtin'   => '0'
@@ -3525,7 +3525,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1087,
-    'name'      => '年度排行-项目集-工时消耗榜',
+    'name'      => '年度排行-服务清单-工时消耗榜',
     'code'      => 'annualRank_programConsumed',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3585,9 +3585,9 @@ EOT
     'langs'     => array
     (
         'year'     => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'       => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program'  => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
-        'consumed' => array('zh-cn' => '项目集总计消耗', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => '')
+        'id'       => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program'  => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'consumed' => array('zh-cn' => '服务清单总计消耗', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
     'builtin'   => '0'
@@ -3596,7 +3596,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1088,
-    'name'      => '年度排行-项目集-新增需求条目榜',
+    'name'      => '年度排行-服务清单-新增需求条目榜',
     'code'      => 'annualRank_programStoryCount_created',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3658,8 +3658,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '新增研发需求计数', 'zh-tw' => '', 'en' => 'story', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -3669,7 +3669,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1089,
-    'name'      => '年度排行-项目集-新增需求规模榜',
+    'name'      => '年度排行-服务清单-新增需求规模榜',
     'code'      => 'annualRank_programStoryEstimate_created',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3734,8 +3734,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '新增研发需求规模', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -3745,7 +3745,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1090,
-    'name'      => '年度排行-项目集-新增Bug条目榜',
+    'name'      => '年度排行-服务清单-新增Bug条目榜',
     'code'      => 'annualRank_programBug_created',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3806,8 +3806,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'bug'     => array('zh-cn' => '新增Bug计数', 'zh-tw' => '', 'en' => 'bug', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -3817,7 +3817,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1091,
-    'name'      => '年度排行-项目集-完成需求条目榜',
+    'name'      => '年度排行-服务清单-完成需求条目榜',
     'code'      => 'annualRank_programStoryCount_finished',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3880,8 +3880,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '项目集编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '完成研发需求求和', 'zh-tw' => '', 'en' => 'story', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -3891,7 +3891,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1092,
-    'name'      => '年度排行-项目集-完成需求规模榜',
+    'name'      => '年度排行-服务清单-完成需求规模榜',
     'code'      => 'annualRank_programStoryEstimate_finished',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -3958,7 +3958,7 @@ EOT
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
         'id'      => array('zh-cn' => '编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '研发需求预计工时求和', 'zh-tw' => '', 'en' => 'story', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -3968,7 +3968,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1093,
-    'name'      => '年度排行-项目集-修复Bug条目榜',
+    'name'      => '年度排行-服务清单-修复Bug条目榜',
     'code'      => 'annualRank_programBug_fixed',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -4032,7 +4032,7 @@ EOT
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
         'id'      => array('zh-cn' => '编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'program' => array('zh-cn' => '项目集名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
+        'program' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'program', 'de' => '', 'fr' => ''),
         'bug'     => array('zh-cn' => 'Bug计数', 'zh-tw' => '', 'en' => 'bug', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -4463,7 +4463,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1101,
-    'name'      => '年度排行-产品-新增需求条目榜',
+    'name'      => '年度排行-服务清单-新增需求条目榜',
     'code'      => 'annualRank_productStoryCount_created',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -4506,8 +4506,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '产品编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'product' => array('zh-cn' => '产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '研发需求计数', 'zh-tw' => '', 'en' => 'story', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -4517,7 +4517,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1102,
-    'name'      => '年度排行-产品-完成需求规模榜',
+    'name'      => '年度排行-服务清单-完成需求规模榜',
     'code'      => 'annualRank_productStoryEstimate_finished',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -4560,8 +4560,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '产品编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'product' => array('zh-cn' => '产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
         'story'   => array('zh-cn' => '研发需求预计工时求和', 'zh-tw' => '', 'en' => 'story', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -4571,7 +4571,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1103,
-    'name'      => '年度排行-产品-新增Bug条目榜',
+    'name'      => '年度排行-服务清单-新增Bug条目榜',
     'code'      => 'annualRank_productBug_created',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -4614,8 +4614,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '产品编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'product' => array('zh-cn' => '产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
         'bug'     => array('zh-cn' => 'Bug计数', 'zh-tw' => '', 'en' => 'bug', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -4625,7 +4625,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 1104,
-    'name'      => '年度排行-产品-修复Bug条目榜',
+    'name'      => '年度排行-服务清单-修复Bug条目榜',
     'code'      => 'annualRank_productBug_fixed',
     'dimension' => '1',
     'type'      => 'cluBarY',
@@ -4668,8 +4668,8 @@ EOT
     'langs'     => array
     (
         'year'    => array('zh-cn' => '年份', 'zh-tw' => '', 'en' => 'year', 'de' => '', 'fr' => ''),
-        'id'      => array('zh-cn' => '产品编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
-        'product' => array('zh-cn' => '产品', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
+        'id'      => array('zh-cn' => '服务清单编号', 'zh-tw' => '', 'en' => 'id', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => 'product', 'de' => '', 'fr' => ''),
         'bug'     => array('zh-cn' => 'Bug计数', 'zh-tw' => '', 'en' => 'bug', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -6437,7 +6437,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级项目集'),
+            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
             array('field' => 'name', 'valOrAgg' => 'value', 'name' => '项目'),
             array('field' => 'begin', 'valOrAgg' => 'value', 'name' => '计划开始日期'),
             array('field' => 'end', 'valOrAgg' => 'value', 'name' => '计划完成日期'),
@@ -6527,7 +6527,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级项目集'),
+            array('field' => 'program', 'valOrAgg' => 'value', 'name' => '一级服务清单'),
             array('field' => 'project', 'valOrAgg' => 'value', 'name' => '项目'),
             array('field' => 'story', 'valOrAgg' => 'value', 'name' => '剩余需求数'),
             array('field' => 'estimate', 'valOrAgg' => 'value', 'name' => '剩余需求规模数'),
@@ -7147,7 +7147,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 10215,
-    'name'      => '质量数据-产品用例数量统计条形图',
+    'name'      => '质量数据-服务清单用例数量统计条形图',
     'code'      => 'quality_productCaseCountChart',
     'dimension' => '3',
     'type'      => 'cluBarY',
@@ -7187,7 +7187,7 @@ EOT
     ),
     'filters'   => array
     (
-        array('field' => 'name', 'type' => 'select', 'name' => '产品')
+        array('field' => 'name', 'type' => 'select', 'name' => '服务清单')
     ),
     'fields'    => array
     (
@@ -7196,7 +7196,7 @@ EOT
     ),
     'langs'     => array
     (
-        'name'  => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => 'Product', 'de' => '', 'fr' => ''),
+        'name'  => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'Product', 'de' => '', 'fr' => ''),
         'count' => array('zh-cn' => '用例计数', 'zh-tw' => '', 'en' => 'Case Count', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -7206,7 +7206,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 10216,
-    'name'      => '质量数据-产品Bug数量统计条形图',
+    'name'      => '质量数据-服务清单Bug数量统计条形图',
     'code'      => 'quality_productBugCountChart',
     'dimension' => '3',
     'type'      => 'cluBarY',
@@ -7247,7 +7247,7 @@ EOT
     ),
     'filters'   => array
     (
-        array('field' => 'name', 'type' => 'select', 'name' => '产品')
+        array('field' => 'name', 'type' => 'select', 'name' => '服务清单')
     ),
     'fields'    => array
     (
@@ -7256,7 +7256,7 @@ EOT
     ),
     'langs'     => array
     (
-        'name' => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => 'Product', 'de' => '', 'fr' => ''),
+        'name' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => 'Product', 'de' => '', 'fr' => ''),
         'bug'  => array('zh-cn' => 'Bug计数', 'zh-tw' => '', 'en' => 'Bug Count', 'de' => '', 'fr' => '')
     ),
     'stage'     => 'published',
@@ -7578,7 +7578,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 20004,
-    'name'      => '应用数据-活跃产品数',
+    'name'      => '应用数据-活跃服务清单数',
     'code'      => 'appData_activeProduct',
     'dimension' => '1',
     'type'      => 'card',
@@ -7607,7 +7607,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 20005,
-    'name'      => '应用数据-本月新增产品数',
+    'name'      => '应用数据-本月新增服务清单数',
     'code'      => 'appData_createdProductCount',
     'dimension' => '1',
     'type'      => 'card',
@@ -7632,7 +7632,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 20006,
-    'name'      => '应用数据-本月新增产品名',
+    'name'      => '应用数据-本月新增服务清单名',
     'code'      => 'appData_createdProductName',
     'dimension' => '1',
     'type'      => 'card',
@@ -7836,7 +7836,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 20011,
-    'name'      => '应用数据-产品测试表',
+    'name'      => '应用数据-服务清单测试表',
     'code'      => 'appData_productTest',
     'dimension' => '1',
     'type'      => 'table',
@@ -7972,7 +7972,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '产品'),
+            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '服务清单'),
             array('field' => 'createdCases', 'valOrAgg' => 'value', 'name' => '新增用例数'),
             array('field' => 'avgBugsOfCase', 'valOrAgg' => 'value', 'name' => '用例平均Bug数'),
             array('field' => 'createdBugs', 'valOrAgg' => 'value', 'name' => '新增Bug数'),
@@ -7989,7 +7989,7 @@ EOT
 $config->bi->builtin->charts[] = array
 (
     'id'        => 20012,
-    'name'      => '应用数据-产品需求概况表',
+    'name'      => '应用数据-服务清单需求概况表',
     'code'      => 'appData_productStoryOverview',
     'dimension' => '1',
     'type'      => 'table',
@@ -8085,7 +8085,7 @@ EOT
         'group'  => array(),
         'column' => array
         (
-            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '产品'),
+            array('field' => 'name', 'valOrAgg' => 'value', 'name' => '服务清单'),
             array('field' => 'createdStories', 'valOrAgg' => 'value', 'name' => '新增研发需求数'),
             array('field' => 'deliveredStories', 'valOrAgg' => 'value', 'name' => '交付需求数')
         ),

@@ -9,6 +9,6 @@ $lang->ci->history  = '执行历史';
 $lang->ci->list     = '列表';
 
 $lang->ci->errors = new stdclass();
-$lang->ci->errors->noProduct   = '产品ID不正确。';
-$lang->ci->errors->noProject   = '产品#%s 下没有关联的项目。';
-$lang->ci->errors->noExecution = '产品#%s 下没有关联的执行。';
+$lang->ci->errors->noProduct   = '服务清单ID不正确。';
+$lang->ci->errors->noProject   = '服务清单#%s 下没有关联的项目。';
+$lang->ci->errors->noExecution = '服务清单#%s 下没有关联的执行。';

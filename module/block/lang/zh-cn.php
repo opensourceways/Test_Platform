@@ -462,7 +462,7 @@ $lang->block->widthOptions['3'] = '超长区块';
 
 $lang->block->flowchart            = array();
 $lang->block->flowchart['admin']   = array('管理员', '维护部门', '添加用户', '维护权限');
-if($config->systemMode == 'ALM') $lang->block->flowchart['program'] = array('项目集负责人', '创建项目集', "关联{$lang->productCommon}", "创建{$lang->projectCommon}", "制定预算和规划", '添加干系人');
+if($config->systemMode == 'ALM') $lang->block->flowchart['program'] = array('服务清单负责人', '创建服务清单', "关联{$lang->productCommon}", "创建{$lang->projectCommon}", "制定预算和规划", '添加干系人');
 $lang->block->flowchart['product'] = array($lang->productCommon . '经理', '创建' . $lang->productCommon, '维护模块', "维护计划", "维护需求", '创建发布');
 $lang->block->flowchart['project'] = array('项目经理', "创建{$lang->projectCommon}、" . $lang->execution->common, '维护团队', "关联需求", '分解任务', '跟踪进度');
 $lang->block->flowchart['dev']     = array('研发人员', '领取任务和Bug', '设计实现方案', '提交代码', '更新状态', '完成任务和Bug');
@@ -520,7 +520,7 @@ $lang->block->visionTitle            = '禅道使用界面分为【研发综合�
 $lang->block->visions['rnd']         = new stdclass();
 $lang->block->visions['rnd']->key    = 'rnd';
 $lang->block->visions['rnd']->title  = '研发综合界面';
-$lang->block->visions['rnd']->text   = "集项目集、{$lang->productCommon}、{$lang->projectCommon}、执行、测试等多维度管理于一体，提供全过程{$lang->projectCommon}管理解决方案。";
+$lang->block->visions['rnd']->text   = "集服务清单、{$lang->projectCommon}、执行、测试等多维度管理于一体，提供全过程{$lang->projectCommon}管理解决方案。";
 $lang->block->visions['lite']        = new stdclass();
 $lang->block->visions['lite']->key   = 'lite';
 $lang->block->visions['lite']->title = '运营管理界面';
@@ -565,7 +565,7 @@ $lang->block->productstatistic->monthDone       = '本月完成 <span class="tex
 $lang->block->productstatistic->monthOpened     = '本月新增 <span class="text-primary font-bold">%s</span>';
 $lang->block->productstatistic->opened          = '新增';
 $lang->block->productstatistic->done            = '完成';
-$lang->block->productstatistic->news            = '产品最新推进';
+$lang->block->productstatistic->news            = '服务清单最新推进';
 $lang->block->productstatistic->newPlan         = '最新计划';
 $lang->block->productstatistic->newExecution    = '最新执行';
 $lang->block->productstatistic->newRelease      = '最新发布';
@@ -658,9 +658,9 @@ $lang->block->executionoverview->statusCount    = "未关闭{$lang->execution->c
 
 $lang->block->productoverview = new stdclass();
 $lang->block->productoverview->overview                = '总览数据';
-$lang->block->productoverview->yearFinished            = '产品年度推进统计';
-$lang->block->productoverview->productLineCount        = '产品线总量';
-$lang->block->productoverview->productCount            = '产品总量';
+$lang->block->productoverview->yearFinished            = '服务清单年度推进统计';
+$lang->block->productoverview->productLineCount        = '服务清单分组总量';
+$lang->block->productoverview->productCount            = '服务清单总量';
 $lang->block->productoverview->releaseCount            = '今年发布';
 $lang->block->productoverview->milestoneCount          = '发布里程碑';
 $lang->block->productoverview->unfinishedPlanCount     = '未完成计划数';

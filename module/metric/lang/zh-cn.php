@@ -79,20 +79,20 @@ $lang->metric->yearMonthFormat = '%s-%s';
 
 $lang->metric->tableHeader = array();
 $lang->metric->tableHeader['project']   = '项目名称';
-$lang->metric->tableHeader['product']   = '产品名称';
+$lang->metric->tableHeader['product']   = '服务清单名称';
 $lang->metric->tableHeader['execution'] = '执行名称';
 $lang->metric->tableHeader['dept']      = '团队名称';
 $lang->metric->tableHeader['user']      = '姓名';
-$lang->metric->tableHeader['program']   = '项目集名称';
+$lang->metric->tableHeader['program']   = '服务清单名称';
 
 $lang->metric->placeholder = new stdclass();
 $lang->metric->placeholder->select    = "请选择";
 $lang->metric->placeholder->project   = "全部项目";
-$lang->metric->placeholder->product   = "全部产品";
+$lang->metric->placeholder->product   = "全部服务清单";
 $lang->metric->placeholder->execution = "全部执行";
 $lang->metric->placeholder->dept      = "全部部门";
 $lang->metric->placeholder->user      = "全部用户";
-$lang->metric->placeholder->program   = "全部项目集";
+$lang->metric->placeholder->program   = "全部服务清单";
 
 $lang->metric->query = new stdclass();
 $lang->metric->query->action = '查询';
@@ -107,11 +107,11 @@ $lang->metric->calcTitleList['inference'] = '%user%于%date%进行重新计算';
 
 $lang->metric->query->scope = array();
 $lang->metric->query->scope['project']   = '项目';
-$lang->metric->query->scope['product']   = '产品';
+$lang->metric->query->scope['product']   = '服务清单';
 $lang->metric->query->scope['execution'] = '执行';
 $lang->metric->query->scope['dept']      = '团队';
 $lang->metric->query->scope['user']      = '姓名';
-$lang->metric->query->scope['program']   = '项目集';
+$lang->metric->query->scope['program']   = '服务清单';
 
 $lang->metric->query->yearLabels = array();
 $lang->metric->query->yearLabels['3']   = '近3年';
@@ -194,10 +194,10 @@ $lang->metric->featureBar['browse']['wait']     = '未发布';
 $lang->metric->featureBar['browse']['released'] = '已发布';
 
 $lang->metric->featureBar['preview']['project']   = '项目';
-$lang->metric->featureBar['preview']['product']   = '产品';
+$lang->metric->featureBar['preview']['product']   = '服务清单';
 $lang->metric->featureBar['preview']['execution'] = '执行';
 $lang->metric->featureBar['preview']['user']      = '个人';
-$lang->metric->featureBar['preview']['program']   = '项目集';
+$lang->metric->featureBar['preview']['program']   = '服务清单';
 $lang->metric->featureBar['preview']['system']    = '系统';
 
 $lang->metric->more        = '更多';
@@ -244,18 +244,18 @@ $lang->metric->purposeList['other'] = "其他";
 
 $lang->metric->scopeList = array();
 $lang->metric->scopeList['project']   = "项目";
-$lang->metric->scopeList['product']   = "产品";
+$lang->metric->scopeList['product']   = "服务清单";
 $lang->metric->scopeList['execution'] = "执行";
 $lang->metric->scopeList['user']      = "个人";
 $lang->metric->scopeList['system']    = "系统";
 $lang->metric->scopeList['other']     = "其他";
-$lang->metric->scopeList['program']   = "项目集";
+$lang->metric->scopeList['program']   = "服务清单";
 
 global $config;
 $lang->metric->objectList = array();
-if(helper::hasFeature('program')) $lang->metric->objectList['program'] = "项目集";
-$lang->metric->objectList['line']          = "产品线";
-$lang->metric->objectList['product']       = "产品";
+if(helper::hasFeature('program')) $lang->metric->objectList['program'] = "服务清单";
+$lang->metric->objectList['line']          = "服务清单分组";
+$lang->metric->objectList['product']       = "服务清单";
 $lang->metric->objectList['project']       = "项目";
 $lang->metric->objectList['productplan']   = "计划";
 $lang->metric->objectList['execution']     = "执行";
@@ -362,7 +362,7 @@ $lang->metric->old = new stdclass();
 
 $lang->metric->old->scopeList = array();
 $lang->metric->old->scopeList['project'] = '项目';
-$lang->metric->old->scopeList['product'] = '产品';
+$lang->metric->old->scopeList['product'] = '服务清单';
 $lang->metric->old->scopeList['sprint']  = '阶段';
 
 $lang->metric->old->purposeList = array();

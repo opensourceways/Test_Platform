@@ -9,7 +9,7 @@ SELECT product.name AS `product_name`,product.id AS `product_id`,project.name AS
 EOT;
 $buildfields = array();
 $buildfields['product_id']     = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$buildfields['product_name']   = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$buildfields['product_name']   = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $buildfields['project_id']     = array('name' => '项目ID', 'field' => 'id', 'object' => 'project', 'type' => 'object');
 $buildfields['project_name']   = array('name' => '所属项目', 'field' => 'name', 'object' => 'project', 'type' => 'object');
 $buildfields['execution_id']   = array('name' => '迭代编号', 'field' => 'id', 'object' => 'execution', 'type' => 'object');
@@ -23,21 +23,21 @@ $buildfields['desc']           = array('name' => '描述', 'field' => 'desc', 'o
 $build['fields'] = $buildfields;
 $config->bi->builtin->dataviews[] = $build;
 
-$product = array('name' => '产品数据', 'code' => 'product', 'view' => 'ztv_product', 'group' => '101', 'mode' => 'text');
+$product = array('name' => '服务清单数据', 'code' => 'product', 'view' => 'ztv_product', 'group' => '101', 'mode' => 'text');
 $product['sql'] = <<<EOT
 SELECT product.id AS `id`,program.name AS `program_name`,program.id AS `program_id`,line.name AS `line_name`,product.name AS `name`,product.code AS `code`,product.type AS `type`,product.status AS `status`,product.desc AS `desc`,product.`PO` AS `PO`,product.`QD` AS `QD`,product.`RD` AS `RD`,product.`createdBy` AS `createdBy`,product.`createdDate` AS `createdDate` FROM zt_product AS `product`  LEFT JOIN zt_project AS `program` ON product.program = program.id  LEFT JOIN zt_module AS `line` ON product.line    = line.id where `product`.deleted = '0' LIMIT 100
 EOT;
 $productfields = array();
 $productfields['id']           = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'number');
 $productfields['program_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'program', 'type' => 'object');
-$productfields['program_name'] = array('name' => '所属项目集', 'field' => 'name', 'object' => 'program', 'type' => 'object');
-$productfields['line_name']    = array('name' => '产品线', 'field' => 'name', 'object' => 'line', 'type' => 'object');
-$productfields['name']         = array('name' => '产品名称', 'field' => 'name', 'object' => 'product', 'type' => 'string');
-$productfields['code']         = array('name' => '产品代号', 'field' => 'code', 'object' => 'product', 'type' => 'string');
-$productfields['type']         = array('name' => '产品类型', 'field' => 'type', 'object' => 'product', 'type' => 'option');
+$productfields['program_name'] = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'program', 'type' => 'object');
+$productfields['line_name']    = array('name' => '服务清单分组', 'field' => 'name', 'object' => 'line', 'type' => 'object');
+$productfields['name']         = array('name' => '服务清单名称', 'field' => 'name', 'object' => 'product', 'type' => 'string');
+$productfields['code']         = array('name' => '服务清单代号', 'field' => 'code', 'object' => 'product', 'type' => 'string');
+$productfields['type']         = array('name' => '服务清单类型', 'field' => 'type', 'object' => 'product', 'type' => 'option');
 $productfields['status']       = array('name' => '状态', 'field' => 'status', 'object' => 'product', 'type' => 'option');
-$productfields['desc']         = array('name' => '产品描述', 'field' => 'desc', 'object' => 'product', 'type' => 'string');
-$productfields['PO']           = array('name' => '产品负责人', 'field' => 'PO', 'object' => 'product', 'type' => 'user');
+$productfields['desc']         = array('name' => '服务清单描述', 'field' => 'desc', 'object' => 'product', 'type' => 'string');
+$productfields['PO']           = array('name' => '服务清单负责人', 'field' => 'PO', 'object' => 'product', 'type' => 'user');
 $productfields['QD']           = array('name' => '测试负责人', 'field' => 'QD', 'object' => 'product', 'type' => 'user');
 $productfields['RD']           = array('name' => '发布负责人', 'field' => 'RD', 'object' => 'product', 'type' => 'user');
 $productfields['createdBy']    = array('name' => '由谁创建', 'field' => 'createdBy', 'object' => 'product', 'type' => 'user');
@@ -45,13 +45,13 @@ $productfields['createdDate']  = array('name' => '创建日期', 'field' => 'cre
 $product['fields'] = $productfields;
 $config->bi->builtin->dataviews[] = $product;
 
-$productplan = array('name' => '产品计划数据', 'code' => 'productplan', 'view' => 'ztv_productplan', 'group' => '101', 'mode' => 'text');
+$productplan = array('name' => '服务清单计划数据', 'code' => 'productplan', 'view' => 'ztv_productplan', 'group' => '101', 'mode' => 'text');
 $productplan['sql'] = <<<EOT
 SELECT product.name AS `product_name`,product.id AS `product_id`,productplan.title AS `title`,productplan.status AS `status`,productplan.desc AS `desc`,productplan.begin AS `begin`,productplan.end AS `end` FROM zt_productplan AS `productplan`  LEFT JOIN zt_product AS `product` ON productplan.product = product.id where `productplan`.deleted = '0' LIMIT 100
 EOT;
 $productplanfields = array();
 $productplanfields['product_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$productplanfields['product_name'] = array('name' => '产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$productplanfields['product_name'] = array('name' => '服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $productplanfields['title']        = array('name' => '名称', 'field' => 'title', 'object' => 'productplan', 'type' => 'string');
 $productplanfields['status']       = array('name' => '状态', 'field' => 'status', 'object' => 'productplan', 'type' => 'option');
 $productplanfields['desc']         = array('name' => '描述', 'field' => 'desc', 'object' => 'productplan', 'type' => 'string');
@@ -60,13 +60,13 @@ $productplanfields['end']          = array('name' => '结束日期', 'field' => 
 $productplan['fields'] = $productplanfields;
 $config->bi->builtin->dataviews[] = $productplan;
 
-$release = array('name' => '产品发布数据', 'code' => 'release', 'view' => 'ztv_release', 'group' => '101', 'mode' => 'text');
+$release = array('name' => '服务清单发布数据', 'code' => 'release', 'view' => 'ztv_release', 'group' => '101', 'mode' => 'text');
 $release['sql'] = <<<EOT
 SELECT product.name AS `product_name`,product.id AS `product_id`,project.name AS `project_name`,project.id AS `project_id`,build.name AS `build_name`,build.id AS `build_id`,`release`.name AS `name`,`release`.status AS `status`,`release`.`desc` AS `desc`,`release`.date AS `date`,`release`.stories AS `stories`,`release`.bugs AS `bugs`,`release`.`leftBugs` AS `leftBugs` FROM zt_release AS `release`  LEFT JOIN zt_product AS `product` ON `release`.product = product.id  LEFT JOIN zt_project AS `project` ON `release`.project = project.id  LEFT JOIN zt_build AS `build` ON `release`.build = build.id where `release`.deleted = '0' LIMIT 100
 EOT;
 $releasefields = array();
 $releasefields['product_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$releasefields['product_name'] = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$releasefields['product_name'] = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $releasefields['project_id']   = array('name' => '项目ID', 'field' => 'id', 'object' => 'project', 'type' => 'object');
 $releasefields['project_name'] = array('name' => '所属项目', 'field' => 'name', 'object' => 'project', 'type' => 'object');
 $releasefields['build_id']     = array('name' => 'ID', 'field' => 'id', 'object' => 'build', 'type' => 'object');
@@ -94,7 +94,7 @@ $projectfields['status']     = array('name' => '状态', 'field' => 'status', 'o
 $projectfields['desc']       = array('name' => '项目描述', 'field' => 'desc', 'object' => 'project', 'type' => 'string');
 $projectfields['begin']      = array('name' => '计划开始', 'field' => 'begin', 'object' => 'project', 'type' => 'date');
 $projectfields['end']        = array('name' => '计划完成', 'field' => 'end', 'object' => 'project', 'type' => 'date');
-$projectfields['PO']         = array('name' => '产品负责人', 'field' => 'PO', 'object' => 'project', 'type' => 'user');
+$projectfields['PO']         = array('name' => '服务清单负责人', 'field' => 'PO', 'object' => 'project', 'type' => 'user');
 $projectfields['PM']         = array('name' => '项目负责人', 'field' => 'PM', 'object' => 'project', 'type' => 'user');
 $projectfields['QD']         = array('name' => '测试负责人', 'field' => 'QD', 'object' => 'project', 'type' => 'user');
 $projectfields['RD']         = array('name' => '发布负责人', 'field' => 'RD', 'object' => 'project', 'type' => 'user');
@@ -117,7 +117,7 @@ $executionfields['status']       = array('name' => '迭代状态', 'field' => 's
 $executionfields['desc']         = array('name' => '迭代描述', 'field' => 'desc', 'object' => 'execution', 'type' => 'string');
 $executionfields['begin']        = array('name' => '计划开始', 'field' => 'begin', 'object' => 'execution', 'type' => 'date');
 $executionfields['end']          = array('name' => '计划完成', 'field' => 'end', 'object' => 'execution', 'type' => 'date');
-$executionfields['PO']           = array('name' => '产品负责人', 'field' => 'PO', 'object' => 'execution', 'type' => 'user');
+$executionfields['PO']           = array('name' => '服务清单负责人', 'field' => 'PO', 'object' => 'execution', 'type' => 'user');
 $executionfields['PM']           = array('name' => '迭代负责人', 'field' => 'PM', 'object' => 'execution', 'type' => 'user');
 $executionfields['QD']           = array('name' => '测试负责人', 'field' => 'QD', 'object' => 'execution', 'type' => 'user');
 $executionfields['RD']           = array('name' => '发布负责人', 'field' => 'RD', 'object' => 'execution', 'type' => 'user');
@@ -169,7 +169,7 @@ $bugfields['status']         = array('name' => 'Bug状态', 'field' => 'status',
 $bugfields['confirmed']      = array('name' => '是否确认', 'field' => 'confirmed', 'object' => 'bug', 'type' => 'option');
 $bugfields['severity']       = array('name' => '严重程度', 'field' => 'severity', 'object' => 'bug', 'type' => 'option');
 $bugfields['product_id']     = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$bugfields['product_name']   = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$bugfields['product_name']   = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $bugfields['project_id']     = array('name' => '项目ID', 'field' => 'id', 'object' => 'project', 'type' => 'object');
 $bugfields['project_name']   = array('name' => '所属项目', 'field' => 'name', 'object' => 'project', 'type' => 'object');
 $bugfields['bugmodule_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'bugmodule', 'type' => 'object');
@@ -197,7 +197,7 @@ $bugbuildfields['status']          = array('name' => 'Bug状态', 'field' => 'st
 $bugbuildfields['confirmed']       = array('name' => '是否确认', 'field' => 'confirmed', 'object' => 'bugbuild', 'type' => 'option');
 $bugbuildfields['severity']        = array('name' => '严重程度', 'field' => 'severity', 'object' => 'bugbuild', 'type' => 'option');
 $bugbuildfields['product_id']      = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$bugbuildfields['product_name']    = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$bugbuildfields['product_name']    = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $bugbuildfields['project_id']      = array('name' => '项目ID', 'field' => 'id', 'object' => 'project', 'type' => 'object');
 $bugbuildfields['project_name']    = array('name' => '所属项目', 'field' => 'name', 'object' => 'project', 'type' => 'object');
 $bugbuildfields['build_id']        = array('name' => 'ID', 'field' => 'id', 'object' => 'build', 'type' => 'object');
@@ -228,7 +228,7 @@ $storyfields['status']           = array('name' => '当前状态', 'field' => 's
 $storyfields['stage']            = array('name' => '所处阶段', 'field' => 'stage', 'object' => 'story', 'type' => 'option');
 $storyfields['pri']              = array('name' => '优先级', 'field' => 'pri', 'object' => 'story', 'type' => 'option');
 $storyfields['product_id']       = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$storyfields['product_name']     = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$storyfields['product_name']     = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $storyfields['storymodule_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'storymodule', 'type' => 'object');
 $storyfields['storymodule_name'] = array('name' => '所属模块', 'field' => 'name', 'object' => 'storymodule', 'type' => 'object');
 $storyfields['closedDate']       = array('name' => '关闭日期', 'field' => 'closedDate', 'object' => 'story', 'type' => 'date');
@@ -251,7 +251,7 @@ $testcasefields['stage']           = array('name' => '适用环节', 'field' => 
 $testcasefields['status']          = array('name' => '用例状态', 'field' => 'status', 'object' => 'testcase', 'type' => 'option');
 $testcasefields['version']         = array('name' => '用例版本', 'field' => 'version', 'object' => 'testcase', 'type' => 'number');
 $testcasefields['product_id']      = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$testcasefields['product_name']    = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$testcasefields['product_name']    = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $testcasefields['story_id']        = array('name' => '编号', 'field' => 'id', 'object' => 'story', 'type' => 'object');
 $testcasefields['story_title']     = array('name' => '相关研发需求', 'field' => 'title', 'object' => 'story', 'type' => 'object');
 $testcasefields['casemodule_id']   = array('name' => '编号', 'field' => 'id', 'object' => 'casemodule', 'type' => 'object');
@@ -281,7 +281,7 @@ SELECT product.name AS `product_name`,product.id AS `product_id`,project.name AS
 EOT;
 $testtaskfields = array();
 $testtaskfields['product_id']     = array('name' => '编号', 'field' => 'id', 'object' => 'product', 'type' => 'object');
-$testtaskfields['product_name']   = array('name' => '所属产品', 'field' => 'name', 'object' => 'product', 'type' => 'object');
+$testtaskfields['product_name']   = array('name' => '所属服务清单', 'field' => 'name', 'object' => 'product', 'type' => 'object');
 $testtaskfields['project_id']     = array('name' => '项目ID', 'field' => 'id', 'object' => 'project', 'type' => 'object');
 $testtaskfields['project_name']   = array('name' => '所属项目', 'field' => 'name', 'object' => 'project', 'type' => 'object');
 $testtaskfields['execution_id']   = array('name' => '迭代编号', 'field' => 'id', 'object' => 'execution', 'type' => 'object');

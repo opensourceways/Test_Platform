@@ -49,9 +49,21 @@ $fields->field('project')
      ->width($noMultipleProject ? '1/2' : '1/4')
      ->className($isShadowProduct  ? 'full:w-1/2' : 'full:w-1/4');
 
+/* 开源社区：选项跟随所选项目仓库，随 project 联动刷新。 Community picker refreshed with the project. */
+$communityItems = $projectID ? $app->control->loadModel('community')->getPairsByProject($projectID) : array();
+
+$fields->field('community')
+    ->label($lang->bug->community)
+    ->control('picker')
+    ->items($communityItems)
+    ->value(0)
+    ->width($noMultipleProject ? '1/2' : '1/4')
+    ->className($isShadowProduct  ? 'full:w-1/2' : 'full:w-1/4');
+$fields->moveAfter('community', 'project');
+
  $fields->field('execution')
      ->label(data('project.model') === 'kanban' ? $lang->bug->kanban : $lang->bug->execution)
-     ->hidden($noMultipleProject)
+     ->hidden(true)
      ->width('1/4')
      ->className($isShadowProduct  ? 'full:w-1/2' : 'full:w-1/4');
 
@@ -105,7 +117,7 @@ $fields->field('story')
     ->value($storyID)
     ->foldable();
 
-$fields->field('task')->foldable();
+$fields->field('task')->hidden(true); /* 隐藏相关任务字段。 */
 
 $fields->field('feedbackBy')->foldable();
 
@@ -119,7 +131,7 @@ $fields->field('mailto')->foldable();
 
 $fields->field('keywords')->foldable();
 
-$fields->field('module')->width($isShadowProduct && $isOriginalProduct ? '1/2' : '1/4')->className('full:w-1/2');
+$fields->field('module')->width($isShadowProduct && $isOriginalProduct ? '1/2' : '1/4')->className('full:w-1/2')->hidden(true); /* 隐藏所属模块字段。 */
 
 $fields->field('openedBuild')->width('1/4')->className('full:w-1/2');
 

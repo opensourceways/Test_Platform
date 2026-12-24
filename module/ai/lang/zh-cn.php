@@ -416,9 +416,9 @@ $lang->ai->moduleDisableTip = '系统根据所选对象自动关联分组';
 /* Data source definition. */
 $lang->ai->moduleList = array();
 
-$lang->ai->moduleList['program']['common']       = '项目集';
-$lang->ai->moduleList['program']['name']         = '项目集名称';
-$lang->ai->moduleList['program']['desc']         = '项目集描述';
+$lang->ai->moduleList['program']['common']       = '服务清单';
+$lang->ai->moduleList['program']['name']         = '服务清单名称';
+$lang->ai->moduleList['program']['desc']         = '服务清单描述';
 $lang->ai->moduleList['program']['begin']        = '开始时间';
 $lang->ai->moduleList['program']['end']          = '结束时间';
 $lang->ai->moduleList['product']['common']       = '产品';
@@ -473,7 +473,7 @@ $lang->ai->moduleList['cm']['common']            = '配置管理';
 
 /* Target form definition. See `$config->ai->targetForm`. */
 $lang->ai->targetForm = array();
-$lang->ai->targetForm['program']['common']        = '项目集';
+$lang->ai->targetForm['program']['common']        = '服务清单';
 $lang->ai->targetForm['charter']['common']        = '立项';
 $lang->ai->targetForm['product']['common']        = '产品';
 $lang->ai->targetForm['epic']['common']           = $lang->ERCommon;
@@ -500,7 +500,7 @@ $lang->ai->targetForm['risk']['common']           = '风险';
 $lang->ai->targetForm['projectchange']['common']  = '变更';
 $lang->ai->targetForm['cm']['common']             = '配置管理';
 
-$lang->ai->targetForm['program']['create'] = '创建项目集';
+$lang->ai->targetForm['program']['create'] = '创建服务清单';
 
 $lang->ai->targetForm['product']['create']           = '创建产品';
 $lang->ai->targetForm['product']['edit']             = '编辑产品';

@@ -93,7 +93,7 @@ $lang->my->auditField->title      = '评审标题';
 $lang->my->auditField->status     = '状态';
 $lang->my->auditField->type       = '评审对象';
 $lang->my->auditField->project    = "所属{$lang->projectCommon}";
-$lang->my->auditField->product    = '所属产品';
+$lang->my->auditField->product    = '所属服务清单';
 $lang->my->auditField->reviewer   = '审批人';
 $lang->my->auditField->opinion    = '审批意见';
 $lang->my->auditField->result     = '评审结果';
@@ -112,7 +112,7 @@ $lang->my->form->lblBasic   = '基本信息';
 $lang->my->form->lblContact = '联系信息';
 $lang->my->form->lblAccount = '帐号信息';
 
-$lang->my->programLink     = '项目集默认着陆页';
+$lang->my->programLink     = '服务清单默认着陆页';
 $lang->my->productLink     = $lang->productCommon .'默认着陆页';
 $lang->my->projectLink     = $lang->projectCommon . '默认着陆页';
 $lang->my->executionLink   = '执行默认着陆页';
@@ -121,9 +121,9 @@ $lang->my->devopsLink      = 'DevOps视图着陆页';
 $lang->my->devopsspaceLink = 'DevOps空间着陆页';
 
 $lang->my->programLinkList = array();
-$lang->my->programLinkList['program-browse']  = '项目集列表/可以查看所有的项目集';
-$lang->my->programLinkList['program-kanban']  = '项目集看板/可以可视化的查看到所有项目集的进展情况';
-$lang->my->programLinkList['program-project'] = "最近一个项目集的{$lang->projectCommon}列表/可以查看当前项目集下所有{$lang->projectCommon}";
+$lang->my->programLinkList['program-browse']  = '服务清单列表/可以查看所有的服务清单';
+$lang->my->programLinkList['program-kanban']  = '服务清单看板/可以可视化的查看到所有服务清单的进展情况';
+$lang->my->programLinkList['program-project'] = "最近一个服务清单的{$lang->projectCommon}列表/可以查看当前服务清单下所有{$lang->projectCommon}";
 
 $lang->my->productLinkList = array();
 $lang->my->productLinkList['product-all']       = "{$lang->productCommon}列表/可以查看所有{$lang->productCommon}";

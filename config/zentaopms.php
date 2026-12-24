@@ -16,7 +16,7 @@ $config->contactUs['qq']     = '1492153927';
 $config->contactUs['wechat'] = '13730922971';
 
 /* Product common list. */
-$config->productCommonList['zh-cn'][0] = '产品';
+$config->productCommonList['zh-cn'][0] = '服务清单';
 $config->productCommonList['zh-cn'][1] = '项目';
 $config->productCommonList['zh-tw'][0] = '產品';
 $config->productCommonList['zh-tw'][1] = '項目';

@@ -115,7 +115,7 @@ $lang->admin->setModule->qa       = '测试';
 $lang->admin->setModule->assetlib = '资产库';
 $lang->admin->setModule->other    = '其他功能';
 
-$lang->admin->setModule->program        = '项目集';
+$lang->admin->setModule->program        = '服务清单';
 $lang->admin->setModule->testsuite      = '套件';
 $lang->admin->setModule->automated      = '自动化';
 $lang->admin->setModule->AI             = 'AI';
@@ -237,7 +237,7 @@ $lang->admin->productFeature['max'][] = '项目管理可视化，精准掌控项
 $lang->admin->productFeature['max'][] = '资产库管理，为项目提供数据支撑';
 $lang->admin->productFeature['max'][] = '严格权限控制，方式灵活安全';
 $lang->admin->productFeature['ipd'][] = '内置需求池管理，用于需求收集分发';
-$lang->admin->productFeature['ipd'][] = '完整支持产品路标规划和立项流程';
+$lang->admin->productFeature['ipd'][] = '完整支持服务清单路标规划和立项流程';
 $lang->admin->productFeature['ipd'][] = '提供完整的市场管理、调研管理和报告管理';
 $lang->admin->productFeature['ipd'][] = '提供完整的IPD研发流程，内置TR和DCP评审';
 
@@ -291,7 +291,7 @@ $lang->admin->community->positionList['全栈开发']    = '全栈开发';
 $lang->admin->community->positionList['测试 / QA']  = '测试 / QA';
 $lang->admin->community->positionList['架构师']      = '架构师';
 
-$lang->admin->community->solvedProblems['产品管理']   = '产品管理';
+$lang->admin->community->solvedProblems['服务清单管理']   = '服务清单管理';
 $lang->admin->community->solvedProblems['项目管理']   = '项目管理';
 $lang->admin->community->solvedProblems['BUG管理']   = 'BUG管理';
 $lang->admin->community->solvedProblems['工作流管理'] = '工作流管理';

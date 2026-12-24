@@ -41,7 +41,7 @@ class bugBasicInfo extends wg
 
     protected function getItems(): array
     {
-        global $lang, $config;
+        global $lang, $config, $app;
 
         $bug = $this->prop('bug', data('bug'));
         if(!$bug) return array();
@@ -92,6 +92,16 @@ class bugBasicInfo extends wg
             'control' => 'breadcrumb',
             'items'   => $this->getModuleItems($bug, $product, $branches)
         );
+
+        /* 开源社区：展示当前 Bug 关联的开源社区。 */
+        $communityLabel = isset($lang->bug->community) ? $lang->bug->community : '开源社区';
+        $communityName  = '';
+        if(!empty($bug->community))
+        {
+            $community = $app->control->loadModel('community')->getByID((int)$bug->community);
+            if($community) $communityName = $community->name;
+        }
+        $items[$communityLabel] = $communityName;
 
         if(empty($product->shadow) || !empty($project->multiple))
         {

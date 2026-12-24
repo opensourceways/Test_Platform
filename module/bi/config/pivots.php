@@ -78,7 +78,7 @@ EOT,
     'langs'     => array
     (
         'name'               => array('zh-cn' => '项目名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
-        'program1'           => array('zh-cn' => '一级项目集', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'program1'           => array('zh-cn' => '一级服务清单', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'begin'              => array('zh-cn' => '计划开始日期', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'end'                => array('zh-cn' => '计划完成日期', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'realBegan'          => array('zh-cn' => '实际开始日期', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
@@ -208,7 +208,7 @@ EOT,
     'langs'     => array
     (
         'projectname'            => array('zh-cn' => '项目名称', 'zh-tw' => '项目名称', 'en' => 'projectname'),
-        'topprogram'             => array('zh-cn' => '一级项目集', 'zh-tw' => '一级项目集', 'en' => 'topprogram'),
+        'topprogram'             => array('zh-cn' => '一级服务清单', 'zh-tw' => '一级服务清单', 'en' => 'topprogram'),
         'estimate'               => array('zh-cn' => '预计工时', 'zh-tw' => '预计工时', 'en' => 'estimate'),
         'consumed'               => array('zh-cn' => '消耗工时', 'zh-tw' => '消耗工时', 'en' => 'consumed'),
         'deviation'              => array('zh-cn' => '工时偏差', 'zh-tw' => '工时偏差', 'en' => 'deviation'),
@@ -226,7 +226,7 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1002,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品缺陷数据汇总表', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+    'name'        => array('zh-cn' => '服务清单缺陷数据汇总表', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
     'code'        => 'productBugSummary',
     'dimension'   => '3',
     'driver'      => 'mysql',
@@ -340,9 +340,9 @@ EOT,
     ),
     'langs'     => array
     (
-        'product'           => array('zh-cn' => '产品', 'zh-tw' => '产品', 'en' => 'product'),
-        'topprogram'        => array('zh-cn' => '一级项目集', 'zh-tw' => '一级项目集', 'en' => 'topprogram'),
-        'productline'       => array('zh-cn' => '产品线', 'zh-tw' => '产品线', 'en' => 'productline'),
+        'product'           => array('zh-cn' => '服务清单', 'zh-tw' => '服务清单', 'en' => 'product'),
+        'topprogram'        => array('zh-cn' => '一级服务清单', 'zh-tw' => '一级服务清单', 'en' => 'topprogram'),
+        'productline'       => array('zh-cn' => '服务清单分组', 'zh-tw' => '服务清单分组', 'en' => 'productline'),
         'exfixedstorys'     => array('zh-cn' => '研发完成需求数', 'zh-tw' => '研发完成需求数', 'en' => 'exfixedstorys'),
         'exfixedstorysmate' => array('zh-cn' => '研发完成需求规模数', 'zh-tw' => '研发完成需求规模数', 'en' => 'exfixedstorysmate'),
         'storycases'        => array('zh-cn' => '需求用例数', 'zh-tw' => '需求用例数', 'en' => 'storycases'),
@@ -363,9 +363,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1003,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品需求交付统计表', 'zh-tw' => '產品完成度統計表', 'en' => 'Product Progress', 'de' => 'Product Progress', 'fr' => 'Product Progress'),
+    'name'        => array('zh-cn' => '服务清单需求交付统计表', 'zh-tw' => '產品完成度統計表', 'en' => 'Product Progress', 'de' => 'Product Progress', 'fr' => 'Product Progress'),
     'code'        => 'productProgress',
-    'desc'        => array('zh-cn' => '按照产品列出需求总数，交付的需求总数(状态是关闭且关闭原因为已完成，或者研发阶段是已发布的需求)。', 'zh-tw' => '按照產品列出需求總數，完成的總數(狀態是關閉，或者研發階段是發布)，完成的百分比。', 'en' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.', 'de' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.', 'fr' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.'),
+    'desc'        => array('zh-cn' => '按照服务清单列出需求总数，交付的需求总数(状态是关闭且关闭原因为已完成，或者研发阶段是已发布的需求)。', 'zh-tw' => '按照產品列出需求總數，完成的總數(狀態是關閉，或者研發階段是發布)，完成的百分比。', 'en' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.', 'de' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.', 'fr' => 'Number of total stories,done stories(state is closed, or stage is released), percent of completion.'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59',
@@ -399,9 +399,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -412,7 +412,7 @@ EOT,
     ),
     'langs'     => array
     (
-        'product' => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'name'    => array('zh-cn' => 'name', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'done'    => array('zh-cn' => '交付需求数', 'zh-tw' => '交付需求数', 'en' => 'delivery', 'de' => '', 'fr' => ''),
         'count'   => array('zh-cn' => '需求数', 'zh-tw' => '需求数', 'en' => 'Stories', 'de' => '', 'fr' => '')
@@ -449,9 +449,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1004,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品需求状态分布表', 'zh-tw' => '產品需求狀態分布表', 'en' => 'Story Status', 'de' => 'Story Status', 'fr' => 'Story Status'),
+    'name'        => array('zh-cn' => '服务清单需求状态分布表', 'zh-tw' => '產品需求狀態分布表', 'en' => 'Story Status', 'de' => 'Story Status', 'fr' => 'Story Status'),
     'code'        => 'productStoryStatus',
-    'desc'        => array('zh-cn' => '按照产品列出需求总数，状态的分布情况。', 'zh-tw' => '按照產品列出需求總數，狀態的分布情況。', 'en' => 'Total number and status distribution of stories.', 'de' => 'Total number and status distribution of stories.', 'fr' => 'Total number and status distribution of stories.'),
+    'desc'        => array('zh-cn' => '按照服务清单列出需求总数，状态的分布情况。', 'zh-tw' => '按照產品列出需求總數，狀態的分布情況。', 'en' => 'Total number and status distribution of stories.', 'de' => 'Total number and status distribution of stories.', 'fr' => 'Total number and status distribution of stories.'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59',
@@ -482,9 +482,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -494,7 +494,7 @@ EOT,
     ),
     'langs'     => array
     (
-        'product'          => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product'          => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'status'           => array('zh-cn' => '不同状态需求', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'name'             => array('zh-cn' => 'name', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
@@ -521,9 +521,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1005,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品需求阶段分布表', 'zh-tw' => '產品需求階段分布表', 'en' => 'Story Stage', 'de' => 'Story Stage', 'fr' => 'Story Stage'),
+    'name'        => array('zh-cn' => '服务清单需求阶段分布表', 'zh-tw' => '產品需求階段分布表', 'en' => 'Story Stage', 'de' => 'Story Stage', 'fr' => 'Story Stage'),
     'code'        => 'productStoryStage',
-    'desc'        => array('zh-cn' => '按照产品列出需求总数，研发阶段的分布情况。', 'zh-tw' => '按照產品列出需求總數，研發階段的分布情況。', 'en' => 'Total number and stage distribution of stories ', 'de' => 'Total number and stage distribution of stories ', 'fr' => 'Total number and stage distribution of stories '),
+    'desc'        => array('zh-cn' => '按照服务清单列出需求总数，研发阶段的分布情况。', 'zh-tw' => '按照產品列出需求總數，研發階段的分布情況。', 'en' => 'Total number and stage distribution of stories ', 'de' => 'Total number and stage distribution of stories ', 'fr' => 'Total number and stage distribution of stories '),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59',
@@ -555,9 +555,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -567,7 +567,7 @@ EOT,
     ),
     'langs'     => array
     (
-        'product'          => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product'          => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'stage'            => array('zh-cn' => '不同阶段需求', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'name'             => array('zh-cn' => 'name', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
@@ -594,9 +594,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1006,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品发布数量统计表', 'zh-tw' => '產品發布數量統計表', 'en' => 'Product Release', 'de' => 'Product Release', 'fr' => 'Product Release'),
+    'name'        => array('zh-cn' => '服务清单发布数量统计表', 'zh-tw' => '產品發布數量統計表', 'en' => 'Product Release', 'de' => 'Product Release', 'fr' => 'Product Release'),
     'code'        => 'productRelease',
-    'desc'        => array('zh-cn' => '按照产品列出发布的数量。', 'zh-tw' => '按照產品列出發布的數量。', 'en' => 'Product Release.', 'de' => 'Product Release.', 'fr' => 'Product Release.'),
+    'desc'        => array('zh-cn' => '按照服务清单列出发布的数量。', 'zh-tw' => '按照產品列出發布的數量。', 'en' => 'Product Release.', 'de' => 'Product Release.', 'fr' => 'Product Release.'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59',
@@ -629,9 +629,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -641,8 +641,8 @@ EOT,
     ),
     'langs'     => array
     (
-        'product'  => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
-        'name'     => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product'  => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'name'     => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'releases' => array('zh-cn' => '发布', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
     'vars'      => array(),
@@ -2098,9 +2098,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1020,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品Bug类型统计表', 'zh-tw' => '產品Bug類型統計表', 'en' => 'Bug Type of Product', 'de' => 'Bug Type of Product', 'fr' => 'Bug Type of Product'),
+    'name'        => array('zh-cn' => '服务清单Bug类型统计表', 'zh-tw' => '產品Bug類型統計表', 'en' => 'Bug Type of Product', 'de' => 'Bug Type of Product', 'fr' => 'Bug Type of Product'),
     'code'        => 'productBugType',
-    'desc'        => array('zh-cn' => '按照产品统计Bug的类型分布情况。', 'zh-tw' => '按照產品統計Bug的類型分布情況。', 'en' => 'Type distribution of Bugs.', 'de' => 'Type distribution of Bugs.', 'fr' => 'Type distribution of Bugs.'),
+    'desc'        => array('zh-cn' => '按照服务清单统计Bug的类型分布情况。', 'zh-tw' => '按照產品統計Bug的類型分布情況。', 'en' => 'Type distribution of Bugs.', 'de' => 'Type distribution of Bugs.', 'fr' => 'Type distribution of Bugs.'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59,61',
@@ -2134,9 +2134,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -2147,8 +2147,8 @@ EOT,
     ),
     'langs'     => array
     (
-        'product' => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
-        'name'    => array('zh-cn' => '产品', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product' => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'name'    => array('zh-cn' => '服务清单', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'bugID'   => array('zh-cn' => 'bugID', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'type'    => array('zh-cn' => '不同类型Bug', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
@@ -2175,9 +2175,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1021,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品质量表', 'zh-tw' => '產品質量表', 'en' => 'Product Quality', 'de' => 'Product Quality', 'fr' => 'Product Quality'),
+    'name'        => array('zh-cn' => '服务清单质量表', 'zh-tw' => '產品質量表', 'en' => 'Product Quality', 'de' => 'Product Quality', 'fr' => 'Product Quality'),
     'code'        => 'productQuality',
-    'desc'        => array('zh-cn' => '列出产品的需求数，完成的需求总数，Bug数，解决的Bug总数，Bug/需求，重要Bug数量(严重程度小于3)。', 'zh-tw' => '列出產品的需求數，完成的需求總數，Bug數，解決的Bug總數，Bug/需求，重要Bug數量(嚴重程度小於3)。', 'en' => 'Serious Bug (severity is less than 3).', 'de' => 'Serious Bug (severity is less than 3).', 'fr' => 'Serious Bug (severity is less than 3).'),
+    'desc'        => array('zh-cn' => '列出服务清单的需求数，完成的需求总数，Bug数，解决的Bug总数，Bug/需求，重要Bug数量(严重程度小于3)。', 'zh-tw' => '列出產品的需求數，完成的需求總數，Bug數，解決的Bug總數，Bug/需求，重要Bug數量(嚴重程度小於3)。', 'en' => 'Serious Bug (severity is less than 3).', 'de' => 'Serious Bug (severity is less than 3).', 'fr' => 'Serious Bug (severity is less than 3).'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59',
@@ -2220,9 +2220,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -2237,8 +2237,8 @@ EOT,
     ),
     'langs'     => array
     (
-        'id'           => array('zh-cn' => '产品ID', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
-        'name'         => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'id'           => array('zh-cn' => '服务清单ID', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'name'         => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'stories'      => array('zh-cn' => '需求总数', 'zh-tw' => '需求总数', 'en' => 'Stories', 'de' => '', 'fr' => ''),
         'doneStory'    => array('zh-cn' => '关闭需求数', 'zh-tw' => '关闭需求数', 'en' => 'Closed Stories', 'de' => '', 'fr' => ''),
         'bugs'         => array('zh-cn' => 'Bug数', 'zh-tw' => 'Bug数', 'en' => 'Bugs', 'de' => '', 'fr' => ''),
@@ -2676,7 +2676,7 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'product', 'name' => '产品', 'type' => 'select', 'typeOption' => 'product', 'default' => '0'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单', 'type' => 'select', 'typeOption' => 'product', 'default' => '0'),
         array('from' => 'query', 'field' => 'startDate', 'name' => '解决日期开始', 'type' => 'date', 'typeOption' => '', 'default' => '$MONTHBEGIN'),
         array('from' => 'query', 'field' => 'endDate', 'name' => '解决日期结束', 'type' => 'date', 'typeOption' => '', 'default' => '$MONTHEND')
     ),
@@ -2693,7 +2693,7 @@ EOT,
     'vars'      => array
     (
         'varName'     => array('product', 'startDate', 'endDate'),
-        'showName'    => array('产品', '解决日期开始', '解决日期结束'),
+        'showName'    => array('服务清单', '解决日期开始', '解决日期结束'),
         'requestType' => array('select', 'date', 'date'),
         'selectList'  => array('product', 'user', 'user'),
         'default'     => array('', '$MONTHBEGIN', '$MONTHEND')
@@ -2986,9 +2986,9 @@ $config->bi->builtin->pivots[] = array
 (
     'id'          => 1028,
     'version'     => '1',
-    'name'        => array('zh-cn' => '产品Bug解决方案统计表', 'zh-tw' => '産品Bug解決方案統計表', 'en' => 'Bug Solution of Product'),
+    'name'        => array('zh-cn' => '服务清单Bug解决方案统计表', 'zh-tw' => '産品Bug解決方案統計表', 'en' => 'Bug Solution of Product'),
     'code'        => 'productBugSolution',
-    'desc'        => array('zh-cn' => '按照产品统计Bug的解决方案分布情况。', 'zh-tw' => '按照産品統計Bug的解決方案分布情況。', 'en' => 'Solution distribution of bugs.'),
+    'desc'        => array('zh-cn' => '按照服务清单统计Bug的解决方案分布情况。', 'zh-tw' => '按照産品統計Bug的解決方案分布情況。', 'en' => 'Solution distribution of bugs.'),
     'dimension'   => '1',
     'driver'      => 'mysql',
     'group'       => '59,61',
@@ -3017,9 +3017,9 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'productStatus', 'name' => '产品状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'productType', 'name' => '产品类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
-        array('from' => 'query', 'field' => 'product', 'name' => '产品列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
+        array('from' => 'query', 'field' => 'productStatus', 'name' => '服务清单状态', 'type' => 'select', 'typeOption' => 'product.status', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'productType', 'name' => '服务清单类型', 'type' => 'select', 'typeOption' => 'product.type', 'default' => 'normal'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单列表', 'type' => 'select', 'typeOption' => 'product', 'default' => '0')
     ),
     'fields'    => array
     (
@@ -3030,8 +3030,8 @@ EOT,
     ),
     'langs'     => array
     (
-        'product'    => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
-        'name'       => array('zh-cn' => '产品名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'product'    => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
+        'name'       => array('zh-cn' => '服务清单名称', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'bugID'      => array('zh-cn' => 'bugID', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => ''),
         'resolution' => array('zh-cn' => '解决方案', 'zh-tw' => '', 'en' => '', 'de' => '', 'fr' => '')
     ),
@@ -3090,7 +3090,7 @@ EOT,
     ),
     'filters'   => array
     (
-        array('from' => 'query', 'field' => 'product', 'name' => '产品', 'type' => 'select', 'typeOption' => 'product', 'default' => '0'),
+        array('from' => 'query', 'field' => 'product', 'name' => '服务清单', 'type' => 'select', 'typeOption' => 'product', 'default' => '0'),
         array('from' => 'query', 'field' => 'startDate', 'name' => '解决日期开始', 'type' => 'date', 'typeOption' => '', 'default' => '$MONTHBEGIN'),
         array('from' => 'query', 'field' => 'endDate', 'name' => '解决日期结束', 'type' => 'date', 'typeOption' => '', 'default' => '$MONTHEND')
     ),
@@ -3107,7 +3107,7 @@ EOT,
     'vars'      => array
     (
         'varName'     => array('product', 'startDate', 'endDate'),
-        'showName'    => array('产品', '解决日期开始', '解决日期结束'),
+        'showName'    => array('服务清单', '解决日期开始', '解决日期结束'),
         'requestType' => array('select', 'date', 'date'),
         'selectList'  => array('product', 'user', 'user'),
         'default'     => array('', '$MONTHBEGIN', '$MONTHEND')
