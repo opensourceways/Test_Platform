@@ -21,6 +21,7 @@ unset($lang->testcase->typeList['unit']);
 
 $fields->field('product')
     ->hidden(data('product.shadow'))
+    ->label('所属' . $lang->projectCommon) /* 服务清单为分组展示，此处选项为项目仓库。 */
     ->control('inputGroup')
     ->required(true)
     ->items(false)
@@ -28,6 +29,7 @@ $fields->field('product')
     ->item(data('product.type') == 'normal' ? null : field('branch')->control('picker', array('required' => true))->width('100px')->items(data('branches'))->value((int)data('branch')));
 
 $fields->field('module')
+    ->hidden(true) /* 隐藏所属模块字段。 */
     ->controlBegin('modulePicker')
     ->type('modulePicker')
     ->items(data('moduleOptionMenu'))

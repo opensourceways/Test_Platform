@@ -250,11 +250,13 @@ $fields->field('product')
     ->position('basic')
     ->group($lang->testcase->legendBasicInfo)
     ->hidden(data('isLibCase') || !empty(data('product.shadow')))
+    ->label('所属' . $lang->projectCommon) /* 服务清单为分组展示，此处选项为项目仓库。 */
     ->control($buildProduct);
 
 $fields->field('module')
     ->position('basic')
     ->group($lang->testcase->legendBasicInfo)
+    ->hidden(true) /* 隐藏所属模块字段。 */
     ->required(strpos(",{$config->testcase->edit->requiredFields},", ",module,") !== false)
     ->control($buildModule);
 
