@@ -12,7 +12,7 @@ $searchBox = ($projectID || $keyword !== '') ? ' show' : '';
     <a class='btn btn-link querybox-toggle' id='bysearchTab'><i class='icon icon-search muted'></i> <?php echo $lang->reqtest->search;?></a>
   </div>
   <div class='btn-toolbar pull-right'>
-    <?php if(common::hasPriv('reqtest', 'syncGitHub')) echo html::a($this->createLink('reqtest', 'syncGitHub'), "<i class='icon icon-refresh'></i> " . $lang->reqtest->syncGitHub, '', "class='btn btn-secondary' data-toggle='modal' data-title='" . $lang->reqtest->syncGitHub . "' onclick=\"return confirm('" . $lang->reqtest->syncGitHubConfirm . "');\"");?>
+    <?php if(common::hasPriv('reqtest', 'syncGitHub')) echo html::a($this->createLink('reqtest', 'syncGitHub'), "<i class='icon icon-refresh'></i> " . $lang->reqtest->syncGitHub, '', "class='btn btn-secondary' data-toggle='modal' data-title='" . $lang->reqtest->syncGitHub . "' onclick=\"if(!confirm('" . $lang->reqtest->syncGitHubConfirm . "')){event.stopPropagation();event.stopImmediatePropagation();return false;}\"");?>
     <?php if(common::hasPriv('reqtest', 'create')) echo html::a($this->createLink('reqtest', 'create'), "<i class='icon icon-plus'></i> " . $lang->reqtest->create, '', "class='btn btn-primary'");?>
   </div>
 </div>

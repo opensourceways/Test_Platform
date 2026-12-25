@@ -219,7 +219,7 @@ toolbar
         'data-toggle' => 'modal',
         'data-size' => 'md',
         'data-title' => $lang->program->syncGitHub,
-        'onclick' => "return confirm('" . $lang->program->syncGitHubConfirm . "');"
+        'onclick' => "if(!confirm('" . $lang->program->syncGitHubConfirm . "')){event.stopPropagation();event.stopImmediatePropagation();return false;}"
     ])) : null,
     $canCreateProject ? item(set
     ([
