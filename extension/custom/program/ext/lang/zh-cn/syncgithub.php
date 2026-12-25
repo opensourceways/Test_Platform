@@ -5,3 +5,4 @@ $lang->program->syncGitHubConfirm = '将从 GitHub 同步服务清单：仓库�
 $lang->program->syncGitHubResult  = 'GitHub 服务清单同步完成：新增 %d 条，跳过（已存在） %d 条。';
 $lang->program->syncGitHubFail    = 'GitHub 服务清单同步失败：';
 $lang->program->syncGitHubEmpty   = 'GitHub 仓库的 .ai-flow/services 目录下未找到任何 yaml 文件。';
+$lang->program->syncGitHubCreatedList = '本次新增的服务清单：';

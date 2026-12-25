@@ -66,7 +66,7 @@ public function syncGitHubServices()
 {
     $error = '';
     $names = $this->getGitHubServiceNames($error);
-    if($names === false) return array('success' => false, 'message' => $error, 'created' => 0, 'skipped' => 0);
+    if($names === false) return array('success' => false, 'message' => $error, 'created' => 0, 'skipped' => 0, 'names' => array());
 
     /* 现有的服务清单名称集合（含父子层级下所有未删除的 program），用于跳过重复。 */
     $existing = $this->dao->select('name')->from(TABLE_PROGRAM)
@@ -80,6 +80,7 @@ public function syncGitHubServices()
 
     $created = 0;
     $skipped = 0;
+    $createdNames = array();   /* 本次新增的服务清单名称，供弹窗展示。 */
     foreach($names as $name)
     {
         if(isset($existing[$name]))
@@ -105,7 +106,7 @@ public function syncGitHubServices()
         $this->dao->insert(TABLE_PROGRAM)->data($program)->exec();
         if(dao::isError())
         {
-            return array('success' => false, 'message' => dao::getError(), 'created' => $created, 'skipped' => $skipped);
+            return array('success' => false, 'message' => dao::getError(), 'created' => $created, 'skipped' => $skipped, 'names' => $createdNames);
         }
 
         $programID = $this->dao->lastInsertId();
@@ -113,7 +114,8 @@ public function syncGitHubServices()
         $this->setTreePath($programID);
 
         $created++;
+        $createdNames[] = $name;
     }
 
-    return array('success' => true, 'message' => '', 'created' => $created, 'skipped' => $skipped);
+    return array('success' => true, 'message' => '', 'created' => $created, 'skipped' => $skipped, 'names' => $createdNames);
 }

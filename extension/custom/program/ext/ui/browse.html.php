@@ -216,6 +216,9 @@ toolbar
         'icon' => 'refresh',
         'class'=> 'btn secondary sync-github-btn',
         'url'  => createLink('program', 'syncGitHub'),
+        'data-toggle' => 'modal',
+        'data-size' => 'md',
+        'data-title' => $lang->program->syncGitHub,
         'onclick' => "return confirm('" . $lang->program->syncGitHubConfirm . "');"
     ])) : null,
     $canCreateProject ? item(set
