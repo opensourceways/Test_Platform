@@ -44,6 +44,7 @@ public function getGitHubServiceNames(&$error = '')
     {
         if(empty($item->type) || $item->type != 'file') continue;
         if(!preg_match('/\.(yaml|yml)$/i', $item->name)) continue;
+        if(strtolower($item->name) === '_template.yaml') continue;   /* 示例模板文件，不纳入服务清单。 */
 
         $name = preg_replace('/\.(yaml|yml)$/i', '', $item->name);
         if($name === '') continue;
