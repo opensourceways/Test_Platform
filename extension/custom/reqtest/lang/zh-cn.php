@@ -36,3 +36,11 @@ $lang->reqtest->noData        = '暂无需求提测记录。';
 $lang->reqtest->notFound      = '该需求提测记录不存在或已删除。';
 $lang->reqtest->deleted       = '已删除';
 $lang->reqtest->confirmDelete = '确认删除该需求提测记录？';
+
+/* GitHub issue 同步。 */
+$lang->reqtest->syncGitHub            = '同步需求提测 Issue';
+$lang->reqtest->syncGitHubConfirm     = '确认从 GitHub 同步所有带 need_itest 标签的 open issue 吗？';
+$lang->reqtest->syncGitHubResult      = 'GitHub issue 同步完成：新增 %d 条，跳过（已存在） %d 条。';
+$lang->reqtest->syncGitHubFail        = '同步失败：%s';
+$lang->reqtest->syncGitHubEmpty       = '没有需要同步的 issue。';
+$lang->reqtest->syncGitHubCreatedList = '本次新增的 issue：';

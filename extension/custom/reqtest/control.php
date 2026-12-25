@@ -69,6 +69,21 @@ class reqtest extends control
     }
 
     /**
+     * 同步 GitHub 带 need_itest 标签的 open issue 到需求提测列表，结果弹窗展示。
+     * Sync GitHub open issues with the need_itest label into the reqtest list.
+     *
+     * @access public
+     * @return void
+     */
+    public function syncGitHub()
+    {
+        $this->view->title  = $this->lang->reqtest->syncGitHub;
+        $this->view->result = $this->reqtest->syncGitHubIssues();
+
+        $this->display();
+    }
+
+    /**
      * 新建需求提测。
      * Create a requirement test record.
      *

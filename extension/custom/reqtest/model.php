@@ -231,4 +231,121 @@ class reqtestModel extends model
 
         return true;
     }
+
+    /**
+     * 从 GitHub 获取带 need_itest 标签的全部 open issue（自动分页）。
+     * Get all open issues with the need_itest label from GitHub.
+     *
+     * @param  string $error  失败时的错误信息
+     * @access public
+     * @return array|false
+     */
+    public function getGitHubNeedItestIssues(&$error = '')
+    {
+        $error  = '';
+        $github = $this->config->reqtest->github;
+
+        /* 禅道按模块惰性加载 config，reqtest 请求里 prodissue 配置默认未加载，需显式加载后再复用其 token。 */
+        if(empty($this->config->prodissue->github->token)) $this->app->loadModuleConfig('prodissue');
+
+        $token = '';
+        if(!empty($github->token)) $token = $github->token;
+        if($token === '' && !empty($this->config->prodissue->github->token)) $token = $this->config->prodissue->github->token;
+
+        $headers = array('Accept: application/vnd.github+json', 'X-GitHub-Api-Version: 2022-11-28', 'User-Agent: ZenTao-PMS');
+        if($token !== '') $headers[] = 'Authorization: Bearer ' . $token;
+
+        $issues = array();
+        $page   = 1;
+
+        do
+        {
+            $url = sprintf('%s/repos/%s/issues?labels=%s&state=open&per_page=100&page=%d', rtrim($github->api, '/'), $github->repo, $github->label, $page);
+
+            $response = commonModel::http($url, null, array(), $headers, 'data', 'GET', 60, true);
+            $body     = isset($response['body']) ? $response['body'] : '';
+            $data     = json_decode($body);
+
+            if(!is_array($data))
+            {
+                $error = 'GitHub API 返回异常：' . (is_string($body) && $body !== '' ? mb_substr($body, 0, 200) : '无响应内容');
+                $this->log('sync.github.fail', 'fetch need_itest issues failed', array('url' => $url, 'error' => $error));
+                return false;
+            }
+
+            foreach($data as $item)
+            {
+                if(isset($item->pull_request)) continue; /* issues API 同时返回 PR，跳过。 */
+
+                $issue = new stdclass();
+                $issue->url       = isset($item->html_url)   ? $item->html_url   : '';
+                $issue->title     = isset($item->title)      ? $item->title      : '';
+                $issue->createdAt = isset($item->created_at) ? $item->created_at : '';
+                $issues[] = $issue;
+            }
+
+            $page++;
+        }
+        while(count($data) == 100);
+
+        return $issues;
+    }
+
+    /**
+     * 同步 GitHub need_itest issue 到需求提测列表，issue 链接相同的已存在记录跳过。
+     * Sync GitHub need_itest issues into the reqtest list, skip existing ones.
+     *
+     * @access public
+     * @return array
+     */
+    public function syncGitHubIssues()
+    {
+        $error  = '';
+        $issues = $this->getGitHubNeedItestIssues($error);
+        if($issues === false) return array('success' => false, 'message' => $error, 'created' => 0, 'skipped' => 0, 'names' => array());
+
+        $existing = $this->dao->select('issue')->from(TABLE_REQTEST)->where('deleted')->eq('0')->fetchPairs('issue', 'issue');
+
+        $created = 0;
+        $skipped = 0;
+        $names   = array();
+        $now     = helper::now();
+        $account = $this->app->user->account;
+
+        foreach($issues as $issue)
+        {
+            if($issue->url === '' || $issue->title === '') continue;
+            if(isset($existing[$issue->url])) { $skipped++; continue; }
+
+            $data = new stdclass();
+            $data->project     = 0;
+            $data->issue       = $issue->url;
+            $data->title       = mb_substr($issue->title, 0, 255);
+            $data->submitDate  = $issue->createdAt !== '' ? substr($issue->createdAt, 0, 10) : null;
+            $data->finished    = '0';
+            $data->finishDate  = null;
+            $data->createdBy   = $account;
+            $data->createdDate = $now;
+            $data->editedBy    = '';
+            $data->editedDate  = null;
+
+            $this->dao->insert(TABLE_REQTEST)->data($data)->exec();
+            if(dao::isError())
+            {
+                $error = dao::getError();
+                $this->log('sync.insert.fail', 'insert synced issue failed', array('issue' => $issue->url, 'error' => $error));
+                return array('success' => false, 'message' => is_string($error) ? $error : json_encode($error), 'created' => $created, 'skipped' => $skipped, 'names' => $names);
+            }
+
+            $itemID = $this->dao->lastInsertID();
+            $this->loadModel('action')->create('reqtest', $itemID, 'opened');
+
+            $created++;
+            $names[] = $data->title;
+        }
+
+        $this->log('sync.success', 'sync need_itest issues success', array('created' => $created, 'skipped' => $skipped));
+
+        return array('success' => true, 'message' => '', 'created' => $created, 'skipped' => $skipped, 'names' => $names);
+    }
 }

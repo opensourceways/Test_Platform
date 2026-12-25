@@ -16,4 +16,5 @@ $config->group->package->manageReqtest->subset = 'reqtest';
 $config->group->package->manageReqtest->privs  = array();
 $config->group->package->manageReqtest->privs['reqtest-create'] = array('edition' => 'open,biz,max,ipd', 'vision' => 'rnd', 'order' => 5,  'depend' => array('reqtest-browse'), 'recommend' => array('reqtest-edit'));
 $config->group->package->manageReqtest->privs['reqtest-edit']   = array('edition' => 'open,biz,max,ipd', 'vision' => 'rnd', 'order' => 10, 'depend' => array('reqtest-browse'), 'recommend' => array());
-$config->group->package->manageReqtest->privs['reqtest-delete'] = array('edition' => 'open,biz,max,ipd', 'vision' => 'rnd', 'order' => 15, 'depend' => array('reqtest-browse'), 'recommend' => array());
+$config->group->package->manageReqtest->privs['reqtest-delete']     = array('edition' => 'open,biz,max,ipd', 'vision' => 'rnd', 'order' => 15, 'depend' => array('reqtest-browse'), 'recommend' => array());
+$config->group->package->manageReqtest->privs['reqtest-syncGitHub'] = array('edition' => 'open,biz,max,ipd', 'vision' => 'rnd', 'order' => 20, 'depend' => array('reqtest-browse'), 'recommend' => array());
