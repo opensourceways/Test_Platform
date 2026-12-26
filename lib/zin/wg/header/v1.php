@@ -142,6 +142,18 @@ class header extends wg
                 'data-id'     => 'profile'
             );
 
+            /* 三方绑定入口：跳转 OneID Workbench（经 nginx 反代的路径），置空 workbenchUrl 则不显示。 */
+            if(!empty($config->oidc->workbenchUrl))
+            {
+                $items[] = array
+                (
+                    'url'    => $config->oidc->workbenchUrl,
+                    'icon'   => 'link',
+                    'text'   => isset($lang->thirdPartyBind) ? $lang->thirdPartyBind : '三方绑定',
+                    'target' => '_blank'
+                );
+            }
+
             if(common::hasPriv('my', 'changePassword'))
             {
                 $items[] = array

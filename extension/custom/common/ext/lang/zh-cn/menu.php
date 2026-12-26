@@ -1,4 +1,7 @@
 <?php
+/* 用户头像菜单“三方绑定”入口。 Label of third-party binding entry in user menu. */
+$lang->thirdPartyBind = '三方绑定';
+
 /* 在主导航增加“现网问题”入口。 Add prodissue to main nav. */
 $lang->mainNav->prodissue = "<i class='icon icon-bug'></i> 现网问题|prodissue|browse|";
 $lang->mainNav->menuOrder[32] = 'prodissue';

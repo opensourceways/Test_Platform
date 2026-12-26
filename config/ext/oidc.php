@@ -18,6 +18,7 @@ $config->oidc->stateTTL     = 600;              // 登录 state 的有效期，�
 $config->oidc->autoCreate   = null;             // OneID 用户在禅道不存在时是否自动创建账号，未配置时默认自动创建。
 $config->oidc->defaultGroup = null;             // 自动创建账号时加入的权限分组 ID，见 zt_group 表，未配置时默认加入 Dev(2)，0 表示不分组。
 $config->oidc->defaultPassword = 'Huawei@123';  // 自动创建账号时使用的统一默认密码。
+$config->oidc->workbenchUrl    = '/zh/my';      // OneID Workbench 三方绑定入口地址（经 nginx 反代的路径），置空则隐藏用户菜单中的“三方绑定”入口。
 
 /* 密钥相关参数优先读环境变量，其次读 Vault Agent 挂载的密钥文件，避免把密钥写入仓库；已显式配置的字段不覆盖。 */
 $oidcSecretValues = array();
