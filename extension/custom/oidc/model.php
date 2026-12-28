@@ -228,6 +228,30 @@ class oidcModel extends model
     }
 
     /**
+     * 同步 OneID 绑定的 GitHub 用户名到禅道账号的 github_id 字段，返回更新后的用户对象。
+     * Sync the GitHub username bound to OneID into the github_id field, return the updated user.
+     *
+     * @param  object $user
+     * @param  string $githubUsername
+     * @access public
+     * @return object
+     */
+    public function syncGithubID(object $user, string $githubUsername): object
+    {
+        $githubUsername = trim($githubUsername);
+        if($githubUsername === '') return $user;
+
+        /* 字段未变更时不写库；列不存在（db 脚本未执行）时保持原值不阻塞登录。 */
+        /* Skip when unchanged; keep the original value without blocking login if the column is missing. */
+        if(isset($user->github_id) && $user->github_id === $githubUsername) return $user;
+
+        $this->dao->update(TABLE_USER)->set('github_id')->eq($githubUsername)->where('id')->eq($user->id)->exec();
+        if(!dao::isError()) $user->github_id = $githubUsername;
+
+        return $user;
+    }
+
+    /**
      * 把外部用户名（如 GitHub 用户名）转换成合法的禅道账号名，连字符等非法字符转为下划线。
      * Sanitize an external username to a valid ZenTao account name.
      *

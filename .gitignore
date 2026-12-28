@@ -27,6 +27,7 @@ extension/custom/*
 !extension/custom/common/
 !extension/custom/index/
 !extension/custom/group/
+!extension/custom/my/
 test/data/sql/
 skills-lock.json
 .agents

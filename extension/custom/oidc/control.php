@@ -10,15 +10,19 @@ class oidc extends control
      * Locate to the OneID authorize page.
      *
      * @param  string $referer
+     * @param  int    $force   强制重新授权（忽略已登录状态），用于个人档案页手动同步 GitHub 绑定信息。
      * @access public
      * @return void
      */
-    public function authorize(string $referer = '')
+    public function authorize(string $referer = '', int $force = 0)
     {
         if(!$this->oidc->isEnabled()) return $this->locate($this->createLink('user', 'login'));
 
         $redirect = $this->oidc->checkRedirect($referer);
-        if($this->loadModel('user')->isLogon()) return $this->locate($redirect);
+
+        /* 默认已登录直接跳转；force=1 时强制重走 OneID 授权流程，经 SSO 静默刷新 UserInfo 中的 GitHub 绑定信息。 */
+        /* Logged-on users are redirected directly by default; force=1 reruns the OneID flow to refresh the GitHub binding silently via SSO. */
+        if($this->loadModel('user')->isLogon() && empty($force)) return $this->locate($redirect);
 
         $state = $this->oidc->createState($redirect);
         if(empty($state)) return $this->showError($this->lang->oidc->stateError);
@@ -65,6 +69,10 @@ class oidc extends control
             $this->dao->update(TABLE_USER)->set('email')->eq($result['email'])->where('id')->eq($user->id)->exec();
             $user->email = $result['email'];
         }
+
+        /* 同步 OneID 绑定的 GitHub 用户名到 github_id 字段，供个人档案展示。 */
+        /* Sync the GitHub username bound to OneID into github_id for the profile page. */
+        if(!empty($result['githubUsername'])) $user = $this->oidc->syncGithubID($user, $result['githubUsername']);
 
         /* 记录登录时间与次数后写入登录状态，单点登录不校验禅道密码。 */
         /* Record the login time and count, then set the login state. */
